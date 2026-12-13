@@ -1,0 +1,5662 @@
+{
+  "planes": {
+    "A": {
+      "lowerLevel": [
+        0,
+        40,
+        10,
+        60
+      ],
+      "level1": [
+        3,
+        42,
+        15,
+        55
+      ],
+      "level2": [
+        5,
+        40,
+        18,
+        60
+      ],
+      "level3": [
+        5,
+        40,
+        30,
+        75
+      ],
+      "level4": [
+        5,
+        45,
+        25,
+        75
+      ],
+      "level5": [
+        5,
+        45,
+        25,
+        75
+      ]
+    },
+    "B": {
+      "lowerLevel": [
+        0,
+        40,
+        -80,
+        -30
+      ],
+      "level1": [
+        0,
+        40,
+        -80,
+        -30
+      ],
+      "level3": [
+        0,
+        40,
+        -80,
+        -30
+      ]
+    },
+    "C": {
+      "lowerLevel": [
+        65,
+        110,
+        23,
+        73
+      ],
+      "level1": [
+        65,
+        110,
+        23,
+        73
+      ],
+      "level2": [
+        65,
+        110,
+        23,
+        73
+      ],
+      "level3": [
+        65,
+        110,
+        23,
+        73
+      ]
+    },
+    "Gate": {
+      "level1": [
+        -40,
+        -20,
+        -40,
+        -20
+      ]
+    }
+  },
+  "locations": {
+    "A-classroom-A005@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "A005",
+      "kind": "classroom",
+      "coordinates": [
+        25,
+        30,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p3@lowerLevel": 3.0
+      },
+      "tie_break": 126
+    },
+    "A-classroom-A008@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "A008",
+      "kind": "classroom",
+      "coordinates": [
+        25,
+        50,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p7@lowerLevel": 3.0
+      },
+      "tie_break": 23
+    },
+    "A-classroom-A010@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "A010",
+      "kind": "classroom",
+      "coordinates": [
+        15,
+        50,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p1@lowerLevel": 5.0
+      },
+      "tie_break": 173
+    },
+    "A-classroom-PRACTICE@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "PRACTICE",
+      "kind": "classroom",
+      "coordinates": [
+        20,
+        50,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p7@lowerLevel": 2.0
+      },
+      "tie_break": 139
+    },
+    "A-stair-Stairs1@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "Stairs1",
+      "kind": "stair",
+      "coordinates": [
+        35,
+        30,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p3@lowerLevel": 13.0,
+        "A-stair-Stairs1@level1": 56.57583690279023
+      },
+      "tie_break": 239
+    },
+    "A-corr-corridor1-p0@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor1-p0",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        15,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p1@lowerLevel": 5.0
+      },
+      "tie_break": 331
+    },
+    "A-corr-corridor1-p1@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor1-p1",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        20,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p0@lowerLevel": 5.0,
+        "A-corr-corridor1-p2@lowerLevel": 5.0
+      },
+      "tie_break": 90
+    },
+    "A-corr-corridor1-p2@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor1-p2",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        25,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p1@lowerLevel": 5.0,
+        "A-corr-corridor1-p3@lowerLevel": 5.0
+      },
+      "tie_break": 36
+    },
+    "A-corr-corridor1-p3@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor1-p3",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        30,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p2@lowerLevel": 5.0,
+        "A-corr-corridor1-p4@lowerLevel": 5.0,
+        "A-classroom-A005@lowerLevel": 3.0,
+        "A-stair-Stairs1@lowerLevel": 13.0
+      },
+      "tie_break": 257
+    },
+    "A-corr-corridor1-p4@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor1-p4",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        35,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p3@lowerLevel": 5.0,
+        "A-corr-corridor1-p5@lowerLevel": 5.0
+      },
+      "tie_break": 80
+    },
+    "A-corr-corridor1-p5@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor1-p5",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        40,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p4@lowerLevel": 5.0,
+        "A-corr-corridor1-p6@lowerLevel": 5.0
+      },
+      "tie_break": 106
+    },
+    "A-corr-corridor1-p6@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor1-p6",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        45,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p5@lowerLevel": 5.0,
+        "A-corr-corridor1-p7@lowerLevel": 5.0,
+        "A-corr-corridor2-p2@lowerLevel": 2.0
+      },
+      "tie_break": 200
+    },
+    "A-corr-corridor1-p7@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor1-p7",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        50,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p6@lowerLevel": 5.0,
+        "A-classroom-A008@lowerLevel": 3.0,
+        "A-classroom-PRACTICE@lowerLevel": 2.0
+      },
+      "tie_break": 102
+    },
+    "A-corr-corridor2-p0@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor2-p0",
+      "kind": "corridor",
+      "coordinates": [
+        10,
+        45,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p1@lowerLevel": 5.0
+      },
+      "tie_break": 110
+    },
+    "A-corr-corridor2-p1@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor2-p1",
+      "kind": "corridor",
+      "coordinates": [
+        15,
+        45,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p0@lowerLevel": 5.0,
+        "A-corr-corridor2-p2@lowerLevel": 5.0,
+        "A-classroom-A010@lowerLevel": 5.0
+      },
+      "tie_break": 333
+    },
+    "A-corr-corridor2-p2@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor2-p2",
+      "kind": "corridor",
+      "coordinates": [
+        20,
+        45,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p1@lowerLevel": 5.0,
+        "A-corr-corridor2-p3@lowerLevel": 5.0,
+        "A-corr-corridor1-p6@lowerLevel": 2.0
+      },
+      "tie_break": 87
+    },
+    "A-corr-corridor2-p3@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor2-p3",
+      "kind": "corridor",
+      "coordinates": [
+        25,
+        45,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p2@lowerLevel": 5.0,
+        "A-corr-corridor2-p4@lowerLevel": 5.0
+      },
+      "tie_break": 30
+    },
+    "A-corr-corridor2-p4@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor2-p4",
+      "kind": "corridor",
+      "coordinates": [
+        30,
+        45,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p3@lowerLevel": 5.0,
+        "A-corr-corridor2-p5@lowerLevel": 5.0
+      },
+      "tie_break": 285
+    },
+    "A-corr-corridor2-p5@lowerLevel": {
+      "building": "A",
+      "floor": "lowerLevel",
+      "name": "corridor2-p5",
+      "kind": "corridor",
+      "coordinates": [
+        35,
+        45,
+        -6
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@lowerLevel": 5.0
+      },
+      "tie_break": 75
+    },
+    "A-classroom-CAFE@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "CAFE",
+      "kind": "classroom",
+      "coordinates": [
+        10,
+        30,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p0@level1": 15.620499351813308
+      },
+      "tie_break": 337
+    },
+    "A-classroom-WELCOMECENTER@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "WELCOMECENTER",
+      "kind": "classroom",
+      "coordinates": [
+        22,
+        40,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p0@level1": 20.0
+      },
+      "tie_break": 71
+    },
+    "A-classroom-ENTRANCE@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "ENTRANCE",
+      "kind": "classroom",
+      "coordinates": [
+        22,
+        18,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingB-p0@level1": 0.0,
+        "A-corr-mainCorridor-p0@level1": 2.0,
+        "Gate-corr-gateToA-p1@level1": 0.0
+      },
+      "tie_break": 143
+    },
+    "A-stair-Stairs1@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "Stairs1",
+      "kind": "stair",
+      "coordinates": [
+        40,
+        20,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p4@level1": 2.0,
+        "A-stair-Stairs1@lowerLevel": 56.57583690279023,
+        "A-stair-Stairs1@level2": 82.07106781186548
+      },
+      "tie_break": 142
+    },
+    "A-corr-mainCorridor-p0@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "mainCorridor-p0",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        20,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p1@level1": 5.0,
+        "A-corr-connectToBuildingB-p0@level1": 2.0,
+        "A-classroom-CAFE@level1": 15.620499351813308,
+        "A-classroom-WELCOMECENTER@level1": 20.0,
+        "A-classroom-ENTRANCE@level1": 2.0
+      },
+      "tie_break": 303
+    },
+    "A-corr-mainCorridor-p1@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "mainCorridor-p1",
+      "kind": "corridor",
+      "coordinates": [
+        27,
+        20,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p0@level1": 5.0,
+        "A-corr-mainCorridor-p2@level1": 5.0
+      },
+      "tie_break": 315
+    },
+    "A-corr-mainCorridor-p2@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "mainCorridor-p2",
+      "kind": "corridor",
+      "coordinates": [
+        32,
+        20,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p1@level1": 5.0,
+        "A-corr-mainCorridor-p3@level1": 5.0
+      },
+      "tie_break": 203
+    },
+    "A-corr-mainCorridor-p3@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "mainCorridor-p3",
+      "kind": "corridor",
+      "coordinates": [
+        37,
+        20,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p2@level1": 5.0,
+        "A-corr-mainCorridor-p4@level1": 5.0
+      },
+      "tie_break": 255
+    },
+    "A-corr-mainCorridor-p4@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "mainCorridor-p4",
+      "kind": "corridor",
+      "coordinates": [
+        42,
+        20,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p3@level1": 5.0,
+        "A-corr-connectToBuildingC-p0@level1": 0.0,
+        "A-stair-Stairs1@level1": 2.0
+      },
+      "tie_break": 328
+    },
+    "A-corr-connectToBuildingC-p0@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "connectToBuildingC-p0",
+      "kind": "corridor",
+      "coordinates": [
+        42,
+        20,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p1@level1": 5.0,
+        "A-corr-mainCorridor-p4@level1": 0.0
+      },
+      "tie_break": 89
+    },
+    "A-corr-connectToBuildingC-p1@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "connectToBuildingC-p1",
+      "kind": "corridor",
+      "coordinates": [
+        47,
+        20,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p0@level1": 5.0,
+        "A-corr-connectToBuildingC-p2@level1": 3.0
+      },
+      "tie_break": 273
+    },
+    "A-corr-connectToBuildingC-p2@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "connectToBuildingC-p2",
+      "kind": "corridor",
+      "coordinates": [
+        50,
+        20,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p1@level1": 3.0,
+        "A-corr-connectToBuildingC-p3@level1": 3.0
+      },
+      "tie_break": 280
+    },
+    "A-corr-connectToBuildingC-p3@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "connectToBuildingC-p3",
+      "kind": "corridor",
+      "coordinates": [
+        53,
+        20,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p2@level1": 3.0,
+        "C-corr-connectToBuildingA-p0@level1": 0.0
+      },
+      "tie_break": 247
+    },
+    "A-corr-connectToBuildingB-p0@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "connectToBuildingB-p0",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        18,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingB-p1@level1": 48.0,
+        "A-corr-mainCorridor-p0@level1": 2.0,
+        "A-classroom-ENTRANCE@level1": 0.0,
+        "B-corr-connectToBuildingAAndC-p1@level1": 68.0
+      },
+      "tie_break": 288
+    },
+    "A-corr-connectToBuildingB-p1@level1": {
+      "building": "A",
+      "floor": "level1",
+      "name": "connectToBuildingB-p1",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -30,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingB-p0@level1": 48.0,
+        "B-corr-connectToBuildingAAndC-p1@level1": 20.0,
+        "B-corr-connectToBuildingAAndC-p0@level1": 0.0
+      },
+      "tie_break": 155
+    },
+    "A-classroom-A205@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "A205",
+      "kind": "classroom",
+      "coordinates": [
+        30,
+        50,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p4@level2": 5.0
+      },
+      "tie_break": 234
+    },
+    "A-classroom-A206@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "A206",
+      "kind": "classroom",
+      "coordinates": [
+        25,
+        50,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p0@level2": 3.0
+      },
+      "tie_break": 201
+    },
+    "A-classroom-A207@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "A207",
+      "kind": "classroom",
+      "coordinates": [
+        20,
+        50,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p0@level2": 2.0
+      },
+      "tie_break": 276
+    },
+    "A-classroom-A208@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "A208",
+      "kind": "classroom",
+      "coordinates": [
+        15,
+        50,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p1@level2": 5.0
+      },
+      "tie_break": 174
+    },
+    "A-classroom-A203@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "A203",
+      "kind": "classroom",
+      "coordinates": [
+        25,
+        30,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level2": 3.0
+      },
+      "tie_break": 278
+    },
+    "A-classroom-A204@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "A204",
+      "kind": "classroom",
+      "coordinates": [
+        30,
+        30,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level2": 8.0
+      },
+      "tie_break": 159
+    },
+    "A-classroom-A210@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "A210",
+      "kind": "classroom",
+      "coordinates": [
+        15,
+        30,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level2": 7.0
+      },
+      "tie_break": 11
+    },
+    "A-classroom-A202@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "A202",
+      "kind": "classroom",
+      "coordinates": [
+        10,
+        20,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p6@level2": 12.0
+      },
+      "tie_break": 207
+    },
+    "A-stair-Stairs1@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "Stairs1",
+      "kind": "stair",
+      "coordinates": [
+        35,
+        20,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p6@level2": 13.0,
+        "A-stair-Stairs1@level1": 82.07106781186548,
+        "A-stair-Stairs1@level3": 87.24744871391589
+      },
+      "tie_break": 302
+    },
+    "A-corr-corridor1-p0@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor1-p0",
+      "kind": "corridor",
+      "coordinates": [
+        10,
+        45,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p1@level2": 5.0
+      },
+      "tie_break": 121
+    },
+    "A-corr-corridor1-p1@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor1-p1",
+      "kind": "corridor",
+      "coordinates": [
+        15,
+        45,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p0@level2": 5.0,
+        "A-corr-corridor1-p2@level2": 5.0,
+        "A-classroom-A208@level2": 5.0
+      },
+      "tie_break": 298
+    },
+    "A-corr-corridor1-p2@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor1-p2",
+      "kind": "corridor",
+      "coordinates": [
+        20,
+        45,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p1@level2": 5.0,
+        "A-corr-corridor1-p3@level2": 5.0,
+        "A-corr-corridor2-p1@level2": 2.0
+      },
+      "tie_break": 245
+    },
+    "A-corr-corridor1-p3@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor1-p3",
+      "kind": "corridor",
+      "coordinates": [
+        25,
+        45,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p2@level2": 5.0,
+        "A-corr-corridor1-p4@level2": 5.0
+      },
+      "tie_break": 157
+    },
+    "A-corr-corridor1-p4@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor1-p4",
+      "kind": "corridor",
+      "coordinates": [
+        30,
+        45,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p3@level2": 5.0,
+        "A-corr-corridor1-p5@level2": 5.0,
+        "A-classroom-A205@level2": 5.0
+      },
+      "tie_break": 202
+    },
+    "A-corr-corridor1-p5@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor1-p5",
+      "kind": "corridor",
+      "coordinates": [
+        35,
+        45,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p4@level2": 5.0,
+        "A-corr-connectToBuildingC-p0@level2": 0.0
+      },
+      "tie_break": 176
+    },
+    "A-corr-corridor2-p0@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor2-p0",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        50,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p1@level2": 5.0,
+        "A-classroom-A206@level2": 3.0,
+        "A-classroom-A207@level2": 2.0
+      },
+      "tie_break": 259
+    },
+    "A-corr-corridor2-p1@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor2-p1",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        45,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p0@level2": 5.0,
+        "A-corr-corridor2-p2@level2": 5.0,
+        "A-corr-corridor1-p2@level2": 2.0
+      },
+      "tie_break": 17
+    },
+    "A-corr-corridor2-p2@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor2-p2",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        40,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p1@level2": 5.0,
+        "A-corr-corridor2-p3@level2": 5.0
+      },
+      "tie_break": 113
+    },
+    "A-corr-corridor2-p3@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor2-p3",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        35,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p2@level2": 5.0,
+        "A-corr-corridor2-p4@level2": 5.0
+      },
+      "tie_break": 219
+    },
+    "A-corr-corridor2-p4@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor2-p4",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        30,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p3@level2": 5.0,
+        "A-corr-corridor2-p5@level2": 5.0,
+        "A-classroom-A203@level2": 3.0,
+        "A-classroom-A204@level2": 8.0,
+        "A-classroom-A210@level2": 7.0
+      },
+      "tie_break": 253
+    },
+    "A-corr-corridor2-p5@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor2-p5",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        25,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level2": 5.0,
+        "A-corr-corridor2-p6@level2": 5.0
+      },
+      "tie_break": 225
+    },
+    "A-corr-corridor2-p6@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "corridor2-p6",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        20,
+        2
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p5@level2": 5.0,
+        "A-classroom-A202@level2": 12.0,
+        "A-stair-Stairs1@level2": 13.0
+      },
+      "tie_break": 31
+    },
+    "A-corr-connectToBuildingC-p0@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "connectToBuildingC-p0",
+      "kind": "corridor",
+      "coordinates": [
+        35,
+        45,
+        2
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p1@level2": 5.385164807134504,
+        "A-corr-corridor1-p5@level2": 0.0
+      },
+      "tie_break": 256
+    },
+    "A-corr-connectToBuildingC-p1@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "connectToBuildingC-p1",
+      "kind": "corridor",
+      "coordinates": [
+        40,
+        47,
+        2
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p0@level2": 5.385164807134504,
+        "A-corr-connectToBuildingC-p2@level2": 5.385164807134504
+      },
+      "tie_break": 141
+    },
+    "A-corr-connectToBuildingC-p2@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "connectToBuildingC-p2",
+      "kind": "corridor",
+      "coordinates": [
+        45,
+        49,
+        2
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p1@level2": 5.385164807134504,
+        "A-corr-connectToBuildingC-p3@level2": 5.385164807134504
+      },
+      "tie_break": 59
+    },
+    "A-corr-connectToBuildingC-p3@level2": {
+      "building": "A",
+      "floor": "level2",
+      "name": "connectToBuildingC-p3",
+      "kind": "corridor",
+      "coordinates": [
+        50,
+        51,
+        2
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p2@level2": 5.385164807134504,
+        "C-corr-connectToBuildingA-p0@level2": 0.0
+      },
+      "tie_break": 197
+    },
+    "A-classroom-A303@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "A303",
+      "kind": "classroom",
+      "coordinates": [
+        10,
+        60,
+        7
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p0@level3": 5.0
+      },
+      "tie_break": 132
+    },
+    "A-classroom-A304@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "A304",
+      "kind": "classroom",
+      "coordinates": [
+        20,
+        60,
+        7
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p2@level3": 5.0
+      },
+      "tie_break": 129
+    },
+    "A-classroom-A305@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "A305",
+      "kind": "classroom",
+      "coordinates": [
+        30,
+        60,
+        7
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p4@level3": 5.0
+      },
+      "tie_break": 101
+    },
+    "A-classroom-A306@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "A306",
+      "kind": "classroom",
+      "coordinates": [
+        30,
+        40,
+        7
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level3": 5.0
+      },
+      "tie_break": 38
+    },
+    "A-classroom-A307@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "A307",
+      "kind": "classroom",
+      "coordinates": [
+        15,
+        30,
+        7
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p6@level3": 10.0
+      },
+      "tie_break": 162
+    },
+    "A-classroom-A308@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "A308",
+      "kind": "classroom",
+      "coordinates": [
+        15,
+        40,
+        7
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level3": 10.0
+      },
+      "tie_break": 178
+    },
+    "A-classroom-A309@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "A309",
+      "kind": "classroom",
+      "coordinates": [
+        10,
+        40,
+        7
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p0@level3": 15.0
+      },
+      "tie_break": 254
+    },
+    "A-classroom-A310@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "A310",
+      "kind": "classroom",
+      "coordinates": [
+        10,
+        30,
+        7
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p6@level3": 15.0
+      },
+      "tie_break": 187
+    },
+    "A-stair-Stairs1@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "Stairs1",
+      "kind": "stair",
+      "coordinates": [
+        30,
+        30,
+        7
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p6@level3": 5.0,
+        "A-stair-Stairs1@level2": 87.24744871391589,
+        "A-stair-Stairs1@level4": 80.0
+      },
+      "tie_break": 295
+    },
+    "A-corr-mainCorridor-p0@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "mainCorridor-p0",
+      "kind": "corridor",
+      "coordinates": [
+        10,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p1@level3": 5.0,
+        "A-classroom-A303@level3": 5.0,
+        "A-classroom-A309@level3": 15.0
+      },
+      "tie_break": 153
+    },
+    "A-corr-mainCorridor-p1@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "mainCorridor-p1",
+      "kind": "corridor",
+      "coordinates": [
+        15,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p0@level3": 5.0,
+        "A-corr-mainCorridor-p2@level3": 5.0
+      },
+      "tie_break": 39
+    },
+    "A-corr-mainCorridor-p2@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "mainCorridor-p2",
+      "kind": "corridor",
+      "coordinates": [
+        20,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p1@level3": 5.0,
+        "A-corr-mainCorridor-p3@level3": 5.0,
+        "A-classroom-A304@level3": 5.0
+      },
+      "tie_break": 238
+    },
+    "A-corr-mainCorridor-p3@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "mainCorridor-p3",
+      "kind": "corridor",
+      "coordinates": [
+        25,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p2@level3": 5.0,
+        "A-corr-mainCorridor-p4@level3": 5.0,
+        "A-corr-corridor2-p1@level3": 0.0
+      },
+      "tie_break": 291
+    },
+    "A-corr-mainCorridor-p4@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "mainCorridor-p4",
+      "kind": "corridor",
+      "coordinates": [
+        30,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p3@level3": 5.0,
+        "A-corr-mainCorridor-p5@level3": 5.0,
+        "A-classroom-A305@level3": 5.0
+      },
+      "tie_break": 77
+    },
+    "A-corr-mainCorridor-p5@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "mainCorridor-p5",
+      "kind": "corridor",
+      "coordinates": [
+        35,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p4@level3": 5.0,
+        "A-corr-mainCorridor-p6@level3": 5.0
+      },
+      "tie_break": 244
+    },
+    "A-corr-mainCorridor-p6@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "mainCorridor-p6",
+      "kind": "corridor",
+      "coordinates": [
+        40,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-mainCorridor-p5@level3": 5.0,
+        "A-corr-connectToBuildingC-p0@level3": 0.0
+      },
+      "tie_break": 240
+    },
+    "A-corr-corridor2-p0@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "corridor2-p0",
+      "kind": "corridor",
+      "coordinates": [
+        25,
+        60,
+        7
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p1@level3": 5.0
+      },
+      "tie_break": 1
+    },
+    "A-corr-corridor2-p1@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "corridor2-p1",
+      "kind": "corridor",
+      "coordinates": [
+        25,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p0@level3": 5.0,
+        "A-corr-corridor2-p2@level3": 5.0,
+        "A-corr-mainCorridor-p3@level3": 0.0
+      },
+      "tie_break": 99
+    },
+    "A-corr-corridor2-p2@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "corridor2-p2",
+      "kind": "corridor",
+      "coordinates": [
+        25,
+        50,
+        7
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p1@level3": 5.0,
+        "A-corr-corridor2-p3@level3": 5.0
+      },
+      "tie_break": 100
+    },
+    "A-corr-corridor2-p3@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "corridor2-p3",
+      "kind": "corridor",
+      "coordinates": [
+        25,
+        45,
+        7
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p2@level3": 5.0,
+        "A-corr-corridor2-p4@level3": 5.0
+      },
+      "tie_break": 220
+    },
+    "A-corr-corridor2-p4@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "corridor2-p4",
+      "kind": "corridor",
+      "coordinates": [
+        25,
+        40,
+        7
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p3@level3": 5.0,
+        "A-corr-corridor2-p5@level3": 5.0,
+        "A-classroom-A306@level3": 5.0,
+        "A-classroom-A308@level3": 10.0
+      },
+      "tie_break": 72
+    },
+    "A-corr-corridor2-p5@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "corridor2-p5",
+      "kind": "corridor",
+      "coordinates": [
+        25,
+        35,
+        7
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level3": 5.0,
+        "A-corr-corridor2-p6@level3": 5.0
+      },
+      "tie_break": 35
+    },
+    "A-corr-corridor2-p6@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "corridor2-p6",
+      "kind": "corridor",
+      "coordinates": [
+        25,
+        30,
+        7
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p5@level3": 5.0,
+        "A-classroom-A307@level3": 10.0,
+        "A-classroom-A310@level3": 15.0,
+        "A-stair-Stairs1@level3": 5.0
+      },
+      "tie_break": 339
+    },
+    "A-corr-connectToBuildingC-p0@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "connectToBuildingC-p0",
+      "kind": "corridor",
+      "coordinates": [
+        40,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p1@level3": 5.0,
+        "A-corr-mainCorridor-p6@level3": 0.0
+      },
+      "tie_break": 183
+    },
+    "A-corr-connectToBuildingC-p1@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "connectToBuildingC-p1",
+      "kind": "corridor",
+      "coordinates": [
+        45,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p0@level3": 5.0,
+        "A-corr-connectToBuildingC-p2@level3": 5.0
+      },
+      "tie_break": 231
+    },
+    "A-corr-connectToBuildingC-p2@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "connectToBuildingC-p2",
+      "kind": "corridor",
+      "coordinates": [
+        50,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p1@level3": 5.0,
+        "A-corr-connectToBuildingC-p3@level3": 3.0,
+        "C-corr-connectToBuildingA-p0@level3": 3.0
+      },
+      "tie_break": 279
+    },
+    "A-corr-connectToBuildingC-p3@level3": {
+      "building": "A",
+      "floor": "level3",
+      "name": "connectToBuildingC-p3",
+      "kind": "corridor",
+      "coordinates": [
+        53,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p2@level3": 3.0
+      },
+      "tie_break": 151
+    },
+    "A-classroom-A403@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A403",
+      "kind": "classroom",
+      "coordinates": [
+        10,
+        60,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p0@level4": 5.0
+      },
+      "tie_break": 209
+    },
+    "A-classroom-A404@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A404",
+      "kind": "classroom",
+      "coordinates": [
+        15,
+        60,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p1@level4": 5.0
+      },
+      "tie_break": 292
+    },
+    "A-classroom-A405@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A405",
+      "kind": "classroom",
+      "coordinates": [
+        20,
+        60,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p2@level4": 5.0
+      },
+      "tie_break": 138
+    },
+    "A-classroom-A406@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A406",
+      "kind": "classroom",
+      "coordinates": [
+        25,
+        60,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p0@level4": 2.0
+      },
+      "tie_break": 83
+    },
+    "A-classroom-A407@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A407",
+      "kind": "classroom",
+      "coordinates": [
+        30,
+        60,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p0@level4": 3.0
+      },
+      "tie_break": 341
+    },
+    "A-classroom-A408@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A408",
+      "kind": "classroom",
+      "coordinates": [
+        35,
+        60,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p5@level4": 5.0
+      },
+      "tie_break": 326
+    },
+    "A-classroom-A414@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A414",
+      "kind": "classroom",
+      "coordinates": [
+        12,
+        40,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level4": 15.0
+      },
+      "tie_break": 13
+    },
+    "A-classroom-A413@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A413",
+      "kind": "classroom",
+      "coordinates": [
+        16,
+        40,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level4": 11.0
+      },
+      "tie_break": 213
+    },
+    "A-classroom-A412@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A412",
+      "kind": "classroom",
+      "coordinates": [
+        20,
+        40,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level4": 7.0
+      },
+      "tie_break": 277
+    },
+    "A-classroom-A410@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A410",
+      "kind": "classroom",
+      "coordinates": [
+        30,
+        40,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level4": 3.0
+      },
+      "tie_break": 335
+    },
+    "A-classroom-A409@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A409",
+      "kind": "classroom",
+      "coordinates": [
+        35,
+        40,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level4": 8.0
+      },
+      "tie_break": 74
+    },
+    "A-classroom-A415@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A415",
+      "kind": "classroom",
+      "coordinates": [
+        12,
+        30,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p6@level4": 15.0
+      },
+      "tie_break": 12
+    },
+    "A-classroom-A411@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "A411",
+      "kind": "classroom",
+      "coordinates": [
+        17,
+        30,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p6@level4": 10.0
+      },
+      "tie_break": 251
+    },
+    "A-stair-Stairs1@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "Stairs1",
+      "kind": "stair",
+      "coordinates": [
+        30,
+        30,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p6@level4": 3.0,
+        "A-stair-Stairs1@level3": 80.0,
+        "A-stair-Stairs1@level5": 80.0
+      },
+      "tie_break": 194
+    },
+    "A-corr-corridor1-p0@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor1-p0",
+      "kind": "corridor",
+      "coordinates": [
+        10,
+        55,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p1@level4": 5.0,
+        "A-classroom-A403@level4": 5.0
+      },
+      "tie_break": 199
+    },
+    "A-corr-corridor1-p1@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor1-p1",
+      "kind": "corridor",
+      "coordinates": [
+        15,
+        55,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p0@level4": 5.0,
+        "A-corr-corridor1-p2@level4": 5.0,
+        "A-classroom-A404@level4": 5.0
+      },
+      "tie_break": 206
+    },
+    "A-corr-corridor1-p2@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor1-p2",
+      "kind": "corridor",
+      "coordinates": [
+        20,
+        55,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p1@level4": 5.0,
+        "A-corr-corridor1-p3@level4": 5.0,
+        "A-classroom-A405@level4": 5.0
+      },
+      "tie_break": 40
+    },
+    "A-corr-corridor1-p3@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor1-p3",
+      "kind": "corridor",
+      "coordinates": [
+        25,
+        55,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p2@level4": 5.0,
+        "A-corr-corridor1-p4@level4": 5.0,
+        "A-corr-corridor2-p1@level4": 2.0
+      },
+      "tie_break": 269
+    },
+    "A-corr-corridor1-p4@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor1-p4",
+      "kind": "corridor",
+      "coordinates": [
+        30,
+        55,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p3@level4": 5.0,
+        "A-corr-corridor1-p5@level4": 5.0
+      },
+      "tie_break": 169
+    },
+    "A-corr-corridor1-p5@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor1-p5",
+      "kind": "corridor",
+      "coordinates": [
+        35,
+        55,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p4@level4": 5.0,
+        "A-corr-corridor1-p6@level4": 5.0,
+        "A-classroom-A408@level4": 5.0
+      },
+      "tie_break": 222
+    },
+    "A-corr-corridor1-p6@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor1-p6",
+      "kind": "corridor",
+      "coordinates": [
+        40,
+        55,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p5@level4": 5.0
+      },
+      "tie_break": 312
+    },
+    "A-corr-corridor2-p0@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor2-p0",
+      "kind": "corridor",
+      "coordinates": [
+        27,
+        60,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p1@level4": 5.0,
+        "A-classroom-A406@level4": 2.0,
+        "A-classroom-A407@level4": 3.0
+      },
+      "tie_break": 163
+    },
+    "A-corr-corridor2-p1@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor2-p1",
+      "kind": "corridor",
+      "coordinates": [
+        27,
+        55,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p0@level4": 5.0,
+        "A-corr-corridor2-p2@level4": 5.0,
+        "A-corr-corridor1-p3@level4": 2.0
+      },
+      "tie_break": 41
+    },
+    "A-corr-corridor2-p2@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor2-p2",
+      "kind": "corridor",
+      "coordinates": [
+        27,
+        50,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p1@level4": 5.0,
+        "A-corr-corridor2-p3@level4": 5.0
+      },
+      "tie_break": 325
+    },
+    "A-corr-corridor2-p3@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor2-p3",
+      "kind": "corridor",
+      "coordinates": [
+        27,
+        45,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p2@level4": 5.0,
+        "A-corr-corridor2-p4@level4": 5.0
+      },
+      "tie_break": 43
+    },
+    "A-corr-corridor2-p4@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor2-p4",
+      "kind": "corridor",
+      "coordinates": [
+        27,
+        40,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p3@level4": 5.0,
+        "A-corr-corridor2-p5@level4": 5.0,
+        "A-classroom-A414@level4": 15.0,
+        "A-classroom-A413@level4": 11.0,
+        "A-classroom-A412@level4": 7.0,
+        "A-classroom-A410@level4": 3.0,
+        "A-classroom-A409@level4": 8.0
+      },
+      "tie_break": 70
+    },
+    "A-corr-corridor2-p5@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor2-p5",
+      "kind": "corridor",
+      "coordinates": [
+        27,
+        35,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p4@level4": 5.0,
+        "A-corr-corridor2-p6@level4": 5.0
+      },
+      "tie_break": 236
+    },
+    "A-corr-corridor2-p6@level4": {
+      "building": "A",
+      "floor": "level4",
+      "name": "corridor2-p6",
+      "kind": "corridor",
+      "coordinates": [
+        27,
+        30,
+        12
+      ],
+      "neighbors": {
+        "A-corr-corridor2-p5@level4": 5.0,
+        "A-classroom-A415@level4": 15.0,
+        "A-classroom-A411@level4": 10.0,
+        "A-stair-Stairs1@level4": 3.0
+      },
+      "tie_break": 300
+    },
+    "A-classroom-US Gym@level5": {
+      "building": "A",
+      "floor": "level5",
+      "name": "US Gym",
+      "kind": "classroom",
+      "coordinates": [
+        10,
+        30,
+        17
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p0@level5": 25.0
+      },
+      "tie_break": 214
+    },
+    "A-stair-Stairs1@level5": {
+      "building": "A",
+      "floor": "level5",
+      "name": "Stairs1",
+      "kind": "stair",
+      "coordinates": [
+        30,
+        30,
+        17
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p4@level5": 25.0,
+        "A-stair-Stairs1@level4": 80.0
+      },
+      "tie_break": 54
+    },
+    "A-corr-corridor1-p0@level5": {
+      "building": "A",
+      "floor": "level5",
+      "name": "corridor1-p0",
+      "kind": "corridor",
+      "coordinates": [
+        10,
+        55,
+        17
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p1@level5": 5.0,
+        "A-classroom-US Gym@level5": 25.0
+      },
+      "tie_break": 307
+    },
+    "A-corr-corridor1-p1@level5": {
+      "building": "A",
+      "floor": "level5",
+      "name": "corridor1-p1",
+      "kind": "corridor",
+      "coordinates": [
+        15,
+        55,
+        17
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p0@level5": 5.0,
+        "A-corr-corridor1-p2@level5": 5.0
+      },
+      "tie_break": 130
+    },
+    "A-corr-corridor1-p2@level5": {
+      "building": "A",
+      "floor": "level5",
+      "name": "corridor1-p2",
+      "kind": "corridor",
+      "coordinates": [
+        20,
+        55,
+        17
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p1@level5": 5.0,
+        "A-corr-corridor1-p3@level5": 5.0
+      },
+      "tie_break": 18
+    },
+    "A-corr-corridor1-p3@level5": {
+      "building": "A",
+      "floor": "level5",
+      "name": "corridor1-p3",
+      "kind": "corridor",
+      "coordinates": [
+        25,
+        55,
+        17
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p2@level5": 5.0,
+        "A-corr-corridor1-p4@level5": 5.0
+      },
+      "tie_break": 215
+    },
+    "A-corr-corridor1-p4@level5": {
+      "building": "A",
+      "floor": "level5",
+      "name": "corridor1-p4",
+      "kind": "corridor",
+      "coordinates": [
+        30,
+        55,
+        17
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p3@level5": 5.0,
+        "A-corr-corridor1-p5@level5": 5.0,
+        "A-stair-Stairs1@level5": 25.0
+      },
+      "tie_break": 0
+    },
+    "A-corr-corridor1-p5@level5": {
+      "building": "A",
+      "floor": "level5",
+      "name": "corridor1-p5",
+      "kind": "corridor",
+      "coordinates": [
+        35,
+        55,
+        17
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p4@level5": 5.0,
+        "A-corr-corridor1-p6@level5": 5.0
+      },
+      "tie_break": 294
+    },
+    "A-corr-corridor1-p6@level5": {
+      "building": "A",
+      "floor": "level5",
+      "name": "corridor1-p6",
+      "kind": "corridor",
+      "coordinates": [
+        40,
+        55,
+        17
+      ],
+      "neighbors": {
+        "A-corr-corridor1-p5@level5": 5.0
+      },
+      "tie_break": 160
+    },
+    "B-classroom-CANTEEN@lowerLevel": {
+      "building": "B",
+      "floor": "lowerLevel",
+      "name": "CANTEEN",
+      "kind": "classroom",
+      "coordinates": [
+        10,
+        -70,
+        -9
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p0@lowerLevel": 12.0
+      },
+      "tie_break": 267
+    },
+    "B-elevator-ElevatorB1@lowerLevel": {
+      "building": "B",
+      "floor": "lowerLevel",
+      "name": "ElevatorB1",
+      "kind": "elevator",
+      "coordinates": [
+        31,
+        -60,
+        -9
+      ],
+      "neighbors": {
+        "B-elevator-ElevatorB1@level1": 96.0,
+        "B-corr-corridor1-p2@lowerLevel": 9.0
+      },
+      "tie_break": 117
+    },
+    "B-stair-StairsB1@lowerLevel": {
+      "building": "B",
+      "floor": "lowerLevel",
+      "name": "StairsB1",
+      "kind": "stair",
+      "coordinates": [
+        35,
+        -60,
+        -9
+      ],
+      "neighbors": {
+        "B-stair-StairsB1@level1": 96.0,
+        "B-corr-corridor1-p2@lowerLevel": 13.0
+      },
+      "tie_break": 230
+    },
+    "B-stair-StairsB2@lowerLevel": {
+      "building": "B",
+      "floor": "lowerLevel",
+      "name": "StairsB2",
+      "kind": "stair",
+      "coordinates": [
+        5,
+        -60,
+        -9
+      ],
+      "neighbors": {
+        "B-stair-StairsB2@level1": 96.0,
+        "B-corr-corridor1-p2@lowerLevel": 17.0
+      },
+      "tie_break": 61
+    },
+    "B-corr-corridor1-p0@lowerLevel": {
+      "building": "B",
+      "floor": "lowerLevel",
+      "name": "corridor1-p0",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -70,
+        -9
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p1@lowerLevel": 5.0,
+        "B-classroom-CANTEEN@lowerLevel": 12.0
+      },
+      "tie_break": 124
+    },
+    "B-corr-corridor1-p1@lowerLevel": {
+      "building": "B",
+      "floor": "lowerLevel",
+      "name": "corridor1-p1",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -65,
+        -9
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p0@lowerLevel": 5.0,
+        "B-corr-corridor1-p2@lowerLevel": 5.0
+      },
+      "tie_break": 131
+    },
+    "B-corr-corridor1-p2@lowerLevel": {
+      "building": "B",
+      "floor": "lowerLevel",
+      "name": "corridor1-p2",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -60,
+        -9
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p1@lowerLevel": 5.0,
+        "B-corr-corridor1-p3@lowerLevel": 5.0,
+        "B-stair-StairsB1@lowerLevel": 13.0,
+        "B-stair-StairsB2@lowerLevel": 17.0,
+        "B-elevator-ElevatorB1@lowerLevel": 9.0
+      },
+      "tie_break": 122
+    },
+    "B-corr-corridor1-p3@lowerLevel": {
+      "building": "B",
+      "floor": "lowerLevel",
+      "name": "corridor1-p3",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -55,
+        -9
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p2@lowerLevel": 5.0,
+        "B-corr-corridor1-p4@lowerLevel": 5.0
+      },
+      "tie_break": 68
+    },
+    "B-corr-corridor1-p4@lowerLevel": {
+      "building": "B",
+      "floor": "lowerLevel",
+      "name": "corridor1-p4",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -50,
+        -9
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p3@lowerLevel": 5.0
+      },
+      "tie_break": 114
+    },
+    "B-classroom-CANTEEN@level1": {
+      "building": "B",
+      "floor": "level1",
+      "name": "CANTEEN",
+      "kind": "classroom",
+      "coordinates": [
+        10,
+        -70,
+        -3
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p0@level1": 12.0
+      },
+      "tie_break": 73
+    },
+    "B-elevator-ElevatorB1@level1": {
+      "building": "B",
+      "floor": "level1",
+      "name": "ElevatorB1",
+      "kind": "elevator",
+      "coordinates": [
+        31,
+        -60,
+        -3
+      ],
+      "neighbors": {
+        "B-elevator-ElevatorB1@lowerLevel": 96.0,
+        "B-elevator-ElevatorB1@level3": 80.0,
+        "B-corr-corridor1-p2@level1": 9.0
+      },
+      "tie_break": 166
+    },
+    "B-stair-StairsB1@level1": {
+      "building": "B",
+      "floor": "level1",
+      "name": "StairsB1",
+      "kind": "stair",
+      "coordinates": [
+        35,
+        -60,
+        -3
+      ],
+      "neighbors": {
+        "B-stair-StairsB1@lowerLevel": 96.0,
+        "B-stair-StairsB1@level3": 80.0,
+        "B-corr-corridor1-p2@level1": 13.0
+      },
+      "tie_break": 308
+    },
+    "B-stair-StairsB2@level1": {
+      "building": "B",
+      "floor": "level1",
+      "name": "StairsB2",
+      "kind": "stair",
+      "coordinates": [
+        5,
+        -60,
+        -3
+      ],
+      "neighbors": {
+        "B-stair-StairsB2@lowerLevel": 96.0,
+        "B-stair-StairsB2@level3": 80.0,
+        "B-corr-corridor1-p2@level1": 17.0
+      },
+      "tie_break": 88
+    },
+    "B-corr-corridor1-p0@level1": {
+      "building": "B",
+      "floor": "level1",
+      "name": "corridor1-p0",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -70,
+        -3
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p1@level1": 5.0,
+        "B-classroom-CANTEEN@level1": 12.0
+      },
+      "tie_break": 242
+    },
+    "B-corr-corridor1-p1@level1": {
+      "building": "B",
+      "floor": "level1",
+      "name": "corridor1-p1",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -65,
+        -3
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p0@level1": 5.0,
+        "B-corr-corridor1-p2@level1": 5.0
+      },
+      "tie_break": 252
+    },
+    "B-corr-corridor1-p2@level1": {
+      "building": "B",
+      "floor": "level1",
+      "name": "corridor1-p2",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -60,
+        -3
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p1@level1": 5.0,
+        "B-corr-corridor1-p3@level1": 5.0,
+        "B-stair-StairsB1@level1": 13.0,
+        "B-stair-StairsB2@level1": 17.0,
+        "B-elevator-ElevatorB1@level1": 9.0
+      },
+      "tie_break": 195
+    },
+    "B-corr-corridor1-p3@level1": {
+      "building": "B",
+      "floor": "level1",
+      "name": "corridor1-p3",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -55,
+        -3
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p2@level1": 5.0,
+        "B-corr-corridor1-p4@level1": 5.0
+      },
+      "tie_break": 229
+    },
+    "B-corr-corridor1-p4@level1": {
+      "building": "B",
+      "floor": "level1",
+      "name": "corridor1-p4",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -50,
+        -3
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p3@level1": 5.0,
+        "B-corr-connectToBuildingAAndC-p1@level1": 0.0
+      },
+      "tie_break": 9
+    },
+    "B-corr-connectToBuildingAAndC-p0@level1": {
+      "building": "B",
+      "floor": "level1",
+      "name": "connectToBuildingAAndC-p0",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -30,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingB-p1@level1": 0.0,
+        "B-corr-connectToBuildingAAndC-p1@level1": 20.0,
+        "A-corr-connectToBuildingB-p1@level1": 0.0
+      },
+      "tie_break": 211
+    },
+    "B-corr-connectToBuildingAAndC-p1@level1": {
+      "building": "B",
+      "floor": "level1",
+      "name": "connectToBuildingAAndC-p1",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -50,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingB-p0@level1": 68.0,
+        "A-corr-connectToBuildingB-p1@level1": 20.0,
+        "B-corr-connectToBuildingAAndC-p0@level1": 20.0,
+        "B-corr-corridor1-p4@level1": 0.0,
+        "C-corr-connectToBuildingB-p0@level1": 87.8179936004006,
+        "Gate-corr-gateToB-p1@level1": 20.0
+      },
+      "tie_break": 2
+    },
+    "B-classroom-THEATER@level3": {
+      "building": "B",
+      "floor": "level3",
+      "name": "THEATER",
+      "kind": "classroom",
+      "coordinates": [
+        10,
+        -70,
+        2
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p0@level3": 12.0
+      },
+      "tie_break": 62
+    },
+    "B-elevator-ElevatorB1@level3": {
+      "building": "B",
+      "floor": "level3",
+      "name": "ElevatorB1",
+      "kind": "elevator",
+      "coordinates": [
+        31,
+        -60,
+        2
+      ],
+      "neighbors": {
+        "B-elevator-ElevatorB1@level1": 80.0,
+        "B-corr-corridor1-p2@level3": 9.0
+      },
+      "tie_break": 189
+    },
+    "B-stair-StairsB1@level3": {
+      "building": "B",
+      "floor": "level3",
+      "name": "StairsB1",
+      "kind": "stair",
+      "coordinates": [
+        35,
+        -60,
+        2
+      ],
+      "neighbors": {
+        "B-stair-StairsB1@level1": 80.0,
+        "B-corr-corridor1-p2@level3": 13.0
+      },
+      "tie_break": 241
+    },
+    "B-stair-StairsB2@level3": {
+      "building": "B",
+      "floor": "level3",
+      "name": "StairsB2",
+      "kind": "stair",
+      "coordinates": [
+        5,
+        -60,
+        2
+      ],
+      "neighbors": {
+        "B-stair-StairsB2@level1": 80.0,
+        "B-corr-corridor1-p2@level3": 17.0
+      },
+      "tie_break": 5
+    },
+    "B-corr-corridor1-p0@level3": {
+      "building": "B",
+      "floor": "level3",
+      "name": "corridor1-p0",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -70,
+        2
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p1@level3": 5.0,
+        "B-classroom-THEATER@level3": 12.0
+      },
+      "tie_break": 336
+    },
+    "B-corr-corridor1-p1@level3": {
+      "building": "B",
+      "floor": "level3",
+      "name": "corridor1-p1",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -65,
+        2
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p0@level3": 5.0,
+        "B-corr-corridor1-p2@level3": 5.0
+      },
+      "tie_break": 184
+    },
+    "B-corr-corridor1-p2@level3": {
+      "building": "B",
+      "floor": "level3",
+      "name": "corridor1-p2",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -60,
+        2
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p1@level3": 5.0,
+        "B-corr-corridor1-p3@level3": 5.0,
+        "B-stair-StairsB1@level3": 13.0,
+        "B-stair-StairsB2@level3": 17.0,
+        "B-elevator-ElevatorB1@level3": 9.0
+      },
+      "tie_break": 322
+    },
+    "B-corr-corridor1-p3@level3": {
+      "building": "B",
+      "floor": "level3",
+      "name": "corridor1-p3",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -55,
+        2
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p2@level3": 5.0,
+        "B-corr-corridor1-p4@level3": 5.0
+      },
+      "tie_break": 112
+    },
+    "B-corr-corridor1-p4@level3": {
+      "building": "B",
+      "floor": "level3",
+      "name": "corridor1-p4",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -50,
+        2
+      ],
+      "neighbors": {
+        "B-corr-corridor1-p3@level3": 5.0
+      },
+      "tie_break": 274
+    },
+    "C-classroom-C009@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C009",
+      "kind": "classroom",
+      "coordinates": [
+        66,
+        60,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p0@lowerLevel": 2.0
+      },
+      "tie_break": 249
+    },
+    "C-classroom-C011@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C011",
+      "kind": "classroom",
+      "coordinates": [
+        70,
+        60,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p1@lowerLevel": 2.0
+      },
+      "tie_break": 227
+    },
+    "C-classroom-C013@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C013",
+      "kind": "classroom",
+      "coordinates": [
+        75,
+        60,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p2@lowerLevel": 2.0
+      },
+      "tie_break": 235
+    },
+    "C-classroom-C015@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C015",
+      "kind": "classroom",
+      "coordinates": [
+        85,
+        60,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p4@lowerLevel": 2.0
+      },
+      "tie_break": 26
+    },
+    "C-classroom-C017@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C017",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        60,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p5@lowerLevel": 2.0
+      },
+      "tie_break": 92
+    },
+    "C-classroom-C019AB@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C019AB",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        60,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p7@lowerLevel": 2.0
+      },
+      "tie_break": 4
+    },
+    "C-classroom-C021@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C021",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        48,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p2@lowerLevel": 3.605551275463989
+      },
+      "tie_break": 304
+    },
+    "C-classroom-C025@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C025",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        34,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p5@lowerLevel": 3.1622776601683795
+      },
+      "tie_break": 181
+    },
+    "C-classroom-C020@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C020",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        48,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p2@lowerLevel": 7.280109889280518
+      },
+      "tie_break": 208
+    },
+    "C-classroom-C024@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C024",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        34,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p5@lowerLevel": 7.0710678118654755
+      },
+      "tie_break": 248
+    },
+    "C-classroom-C007@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C007",
+      "kind": "classroom",
+      "coordinates": [
+        66,
+        48,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p2@lowerLevel": 2.8284271247461903
+      },
+      "tie_break": 146
+    },
+    "C-classroom-C005@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C005",
+      "kind": "classroom",
+      "coordinates": [
+        66,
+        42,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p4@lowerLevel": 2.8284271247461903
+      },
+      "tie_break": 168
+    },
+    "C-classroom-C003@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C003",
+      "kind": "classroom",
+      "coordinates": [
+        66,
+        34,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p5@lowerLevel": 2.23606797749979
+      },
+      "tie_break": 287
+    },
+    "C-classroom-C001@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C001",
+      "kind": "classroom",
+      "coordinates": [
+        66,
+        26,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p6@lowerLevel": 4.47213595499958
+      },
+      "tie_break": 119
+    },
+    "C-classroom-C006@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C006",
+      "kind": "classroom",
+      "coordinates": [
+        72,
+        42,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p4@lowerLevel": 4.47213595499958
+      },
+      "tie_break": 250
+    },
+    "C-classroom-C004@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C004",
+      "kind": "classroom",
+      "coordinates": [
+        72,
+        34,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p5@lowerLevel": 4.123105625617661
+      },
+      "tie_break": 237
+    },
+    "C-classroom-C002@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C002",
+      "kind": "classroom",
+      "coordinates": [
+        72,
+        26,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p6@lowerLevel": 5.656854249492381
+      },
+      "tie_break": 258
+    },
+    "C-classroom-C012@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "C012",
+      "kind": "classroom",
+      "coordinates": [
+        75,
+        48,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p2@lowerLevel": 7.280109889280518
+      },
+      "tie_break": 261
+    },
+    "C-stair-Stairs2@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "Stairs2",
+      "kind": "stair",
+      "coordinates": [
+        98,
+        26,
+        -9
+      ],
+      "neighbors": {
+        "C-stair-Stairs2@level1": 96.0,
+        "C-corr-corridor2-p6@lowerLevel": 4.123105625617661
+      },
+      "tie_break": 268
+    },
+    "C-stair-Stairs3@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "Stairs3",
+      "kind": "stair",
+      "coordinates": [
+        68,
+        60,
+        -9
+      ],
+      "neighbors": {
+        "C-stair-Stairs3@level1": 96.0,
+        "C-corr-corridor3-p0@lowerLevel": 0.0
+      },
+      "tie_break": 15
+    },
+    "C-stair-Stairs4@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "Stairs4",
+      "kind": "stair",
+      "coordinates": [
+        98,
+        60,
+        -9
+      ],
+      "neighbors": {
+        "C-stair-Stairs4@level1": 96.0,
+        "C-corr-corridor2-p0@lowerLevel": 1.0
+      },
+      "tie_break": 175
+    },
+    "C-stair-Stairs5@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "Stairs5",
+      "kind": "stair",
+      "coordinates": [
+        68,
+        26,
+        -9
+      ],
+      "neighbors": {
+        "C-stair-Stairs5@level1": 96.0,
+        "C-corr-corridor3-p6@lowerLevel": 4.0
+      },
+      "tie_break": 182
+    },
+    "C-corr-corridor1-p0@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor1-p0",
+      "kind": "corridor",
+      "coordinates": [
+        66,
+        58,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p1@lowerLevel": 4.0,
+        "C-corr-corridor3-p0@lowerLevel": 2.8284271247461903,
+        "C-classroom-C009@lowerLevel": 2.0
+      },
+      "tie_break": 3
+    },
+    "C-corr-corridor1-p1@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor1-p1",
+      "kind": "corridor",
+      "coordinates": [
+        70,
+        58,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p0@lowerLevel": 4.0,
+        "C-corr-corridor1-p2@lowerLevel": 5.0,
+        "C-corr-corridor3-p0@lowerLevel": 2.8284271247461903,
+        "C-classroom-C011@lowerLevel": 2.0
+      },
+      "tie_break": 270
+    },
+    "C-corr-corridor1-p2@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor1-p2",
+      "kind": "corridor",
+      "coordinates": [
+        75,
+        58,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p1@lowerLevel": 5.0,
+        "C-corr-corridor1-p3@lowerLevel": 5.0,
+        "C-classroom-C013@lowerLevel": 2.0
+      },
+      "tie_break": 144
+    },
+    "C-corr-corridor1-p3@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor1-p3",
+      "kind": "corridor",
+      "coordinates": [
+        80,
+        58,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p2@lowerLevel": 5.0,
+        "C-corr-corridor1-p4@lowerLevel": 5.0
+      },
+      "tie_break": 98
+    },
+    "C-corr-corridor1-p4@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor1-p4",
+      "kind": "corridor",
+      "coordinates": [
+        85,
+        58,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p3@lowerLevel": 5.0,
+        "C-corr-corridor1-p5@lowerLevel": 5.0,
+        "C-classroom-C015@lowerLevel": 2.0
+      },
+      "tie_break": 84
+    },
+    "C-corr-corridor1-p5@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor1-p5",
+      "kind": "corridor",
+      "coordinates": [
+        90,
+        58,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p4@lowerLevel": 5.0,
+        "C-corr-corridor1-p6@lowerLevel": 5.0,
+        "C-classroom-C017@lowerLevel": 2.0
+      },
+      "tie_break": 78
+    },
+    "C-corr-corridor1-p6@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor1-p6",
+      "kind": "corridor",
+      "coordinates": [
+        95,
+        58,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p5@lowerLevel": 5.0,
+        "C-corr-corridor1-p7@lowerLevel": 5.0,
+        "C-corr-corridor2-p0@lowerLevel": 2.8284271247461903
+      },
+      "tie_break": 150
+    },
+    "C-corr-corridor1-p7@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor1-p7",
+      "kind": "corridor",
+      "coordinates": [
+        100,
+        58,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p6@lowerLevel": 5.0,
+        "C-classroom-C019AB@lowerLevel": 2.0
+      },
+      "tie_break": 246
+    },
+    "C-corr-corridor2-p0@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor2-p0",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        60,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p1@lowerLevel": 5.0,
+        "C-corr-corridor1-p6@lowerLevel": 2.8284271247461903,
+        "C-stair-Stairs4@lowerLevel": 1.0
+      },
+      "tie_break": 42
+    },
+    "C-corr-corridor2-p1@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor2-p1",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        55,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p0@lowerLevel": 5.0,
+        "C-corr-corridor2-p2@lowerLevel": 5.0
+      },
+      "tie_break": 93
+    },
+    "C-corr-corridor2-p2@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor2-p2",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        50,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p1@lowerLevel": 5.0,
+        "C-corr-corridor2-p3@lowerLevel": 5.0,
+        "C-classroom-C021@lowerLevel": 3.605551275463989,
+        "C-classroom-C020@lowerLevel": 7.280109889280518
+      },
+      "tie_break": 283
+    },
+    "C-corr-corridor2-p3@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor2-p3",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        45,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p2@lowerLevel": 5.0,
+        "C-corr-corridor2-p4@lowerLevel": 5.0
+      },
+      "tie_break": 109
+    },
+    "C-corr-corridor2-p4@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor2-p4",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        40,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p3@lowerLevel": 5.0,
+        "C-corr-corridor2-p5@lowerLevel": 5.0
+      },
+      "tie_break": 14
+    },
+    "C-corr-corridor2-p5@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor2-p5",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        35,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p4@lowerLevel": 5.0,
+        "C-corr-corridor2-p6@lowerLevel": 5.0,
+        "C-classroom-C025@lowerLevel": 3.1622776601683795,
+        "C-classroom-C024@lowerLevel": 7.0710678118654755
+      },
+      "tie_break": 44
+    },
+    "C-corr-corridor2-p6@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor2-p6",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        30,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p5@lowerLevel": 5.0,
+        "C-stair-Stairs2@lowerLevel": 4.123105625617661
+      },
+      "tie_break": 63
+    },
+    "C-corr-corridor3-p0@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor3-p0",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        60,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p1@lowerLevel": 5.0,
+        "C-corr-corridor1-p0@lowerLevel": 2.8284271247461903,
+        "C-corr-corridor1-p1@lowerLevel": 2.8284271247461903,
+        "C-stair-Stairs3@lowerLevel": 0.0
+      },
+      "tie_break": 212
+    },
+    "C-corr-corridor3-p1@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor3-p1",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        55,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p0@lowerLevel": 5.0,
+        "C-corr-corridor3-p2@lowerLevel": 5.0
+      },
+      "tie_break": 299
+    },
+    "C-corr-corridor3-p2@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor3-p2",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        50,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p1@lowerLevel": 5.0,
+        "C-corr-corridor3-p3@lowerLevel": 5.0,
+        "C-classroom-C007@lowerLevel": 2.8284271247461903,
+        "C-classroom-C012@lowerLevel": 7.280109889280518
+      },
+      "tie_break": 156
+    },
+    "C-corr-corridor3-p3@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor3-p3",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        45,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p2@lowerLevel": 5.0,
+        "C-corr-corridor3-p4@lowerLevel": 5.0
+      },
+      "tie_break": 296
+    },
+    "C-corr-corridor3-p4@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor3-p4",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        40,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p3@lowerLevel": 5.0,
+        "C-corr-corridor3-p5@lowerLevel": 5.0,
+        "C-classroom-C005@lowerLevel": 2.8284271247461903,
+        "C-classroom-C006@lowerLevel": 4.47213595499958
+      },
+      "tie_break": 271
+    },
+    "C-corr-corridor3-p5@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor3-p5",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        35,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p4@lowerLevel": 5.0,
+        "C-corr-corridor3-p6@lowerLevel": 5.0,
+        "C-classroom-C003@lowerLevel": 2.23606797749979,
+        "C-classroom-C004@lowerLevel": 4.123105625617661
+      },
+      "tie_break": 228
+    },
+    "C-corr-corridor3-p6@lowerLevel": {
+      "building": "C",
+      "floor": "lowerLevel",
+      "name": "corridor3-p6",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        30,
+        -9
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p5@lowerLevel": 5.0,
+        "C-classroom-C001@lowerLevel": 4.47213595499958,
+        "C-classroom-C002@lowerLevel": 5.656854249492381,
+        "C-stair-Stairs5@lowerLevel": 4.0
+      },
+      "tie_break": 140
+    },
+    "C-classroom-PLAZA@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "PLAZA",
+      "kind": "classroom",
+      "coordinates": [
+        66,
+        68,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p0@level1": 8.246211251235321
+      },
+      "tie_break": 152
+    },
+    "C-classroom-C109@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C109",
+      "kind": "classroom",
+      "coordinates": [
+        72,
+        60,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p1@level1": 2.8284271247461903
+      },
+      "tie_break": 6
+    },
+    "C-classroom-C111@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C111",
+      "kind": "classroom",
+      "coordinates": [
+        77,
+        60,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p2@level1": 2.8284271247461903
+      },
+      "tie_break": 25
+    },
+    "C-classroom-C113@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C113",
+      "kind": "classroom",
+      "coordinates": [
+        82,
+        60,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p3@level1": 2.8284271247461903
+      },
+      "tie_break": 317
+    },
+    "C-classroom-C115@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C115",
+      "kind": "classroom",
+      "coordinates": [
+        87,
+        60,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p4@level1": 2.8284271247461903
+      },
+      "tie_break": 232
+    },
+    "C-classroom-C117@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C117",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        60,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p5@level1": 2.0
+      },
+      "tie_break": 134
+    },
+    "C-classroom-C119@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C119",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        60,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p7@level1": 2.0
+      },
+      "tie_break": 342
+    },
+    "C-classroom-C129@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C129",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        48,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p2@level1": 3.605551275463989
+      },
+      "tie_break": 116
+    },
+    "C-classroom-C131@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C131",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        40,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p4@level1": 3.0
+      },
+      "tie_break": 154
+    },
+    "C-classroom-C133@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C133",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        32,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p6@level1": 3.605551275463989
+      },
+      "tie_break": 318
+    },
+    "C-classroom-C135@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C135",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        24,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p6@level1": 6.708203932499369
+      },
+      "tie_break": 309
+    },
+    "C-classroom-C134@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C134",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        40,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p4@level1": 7.0
+      },
+      "tie_break": 46
+    },
+    "C-classroom-C138@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C138",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        24,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p6@level1": 9.219544457292887
+      },
+      "tie_break": 177
+    },
+    "C-classroom-SCHOOL CLINIC@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "SCHOOL CLINIC",
+      "kind": "classroom",
+      "coordinates": [
+        66,
+        26,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingB-p0@level1": 0.0,
+        "C-corr-corridor3-p7@level1": 2.0,
+        "Gate-corr-gateToC-p1@level1": 0.0
+      },
+      "tie_break": 313
+    },
+    "C-classroom-LOWER SCHOOL LIBRATY@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "LOWER SCHOOL LIBRATY",
+      "kind": "classroom",
+      "coordinates": [
+        72,
+        26,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p7@level1": 4.0
+      },
+      "tie_break": 51
+    },
+    "C-classroom-C112@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C112",
+      "kind": "classroom",
+      "coordinates": [
+        77,
+        48,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p2@level1": 9.219544457292887
+      },
+      "tie_break": 104
+    },
+    "C-classroom-C114@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C114",
+      "kind": "classroom",
+      "coordinates": [
+        82,
+        48,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p3@level1": 10.198039027185569
+      },
+      "tie_break": 79
+    },
+    "C-classroom-C116@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "C116",
+      "kind": "classroom",
+      "coordinates": [
+        84,
+        48,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p4@level1": 10.04987562112089
+      },
+      "tie_break": 282
+    },
+    "C-stair-Stairs2@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "Stairs2",
+      "kind": "stair",
+      "coordinates": [
+        98,
+        26,
+        -3
+      ],
+      "neighbors": {
+        "C-stair-Stairs2@lowerLevel": 96.0,
+        "C-stair-Stairs2@level2": 80.0,
+        "C-corr-corridor2-p6@level1": 4.123105625617661
+      },
+      "tie_break": 338
+    },
+    "C-stair-Stairs3@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "Stairs3",
+      "kind": "stair",
+      "coordinates": [
+        68,
+        60,
+        -3
+      ],
+      "neighbors": {
+        "C-stair-Stairs3@lowerLevel": 96.0,
+        "C-stair-Stairs3@level2": 80.0,
+        "C-corr-corridor3-p0@level1": 0.0
+      },
+      "tie_break": 281
+    },
+    "C-stair-Stairs4@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "Stairs4",
+      "kind": "stair",
+      "coordinates": [
+        98,
+        60,
+        -3
+      ],
+      "neighbors": {
+        "C-stair-Stairs4@lowerLevel": 96.0,
+        "C-stair-Stairs4@level2": 80.0,
+        "C-corr-corridor2-p0@level1": 1.0
+      },
+      "tie_break": 180
+    },
+    "C-stair-Stairs5@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "Stairs5",
+      "kind": "stair",
+      "coordinates": [
+        68,
+        26,
+        -3
+      ],
+      "neighbors": {
+        "C-stair-Stairs5@lowerLevel": 96.0,
+        "C-stair-Stairs5@level2": 80.0,
+        "C-corr-corridor3-p7@level1": 0.0
+      },
+      "tie_break": 22
+    },
+    "C-corr-corridor1-p0@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor1-p0",
+      "kind": "corridor",
+      "coordinates": [
+        66,
+        58,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p1@level1": 4.0,
+        "C-corr-corridor3-p0@level1": 2.8284271247461903
+      },
+      "tie_break": 76
+    },
+    "C-corr-corridor1-p1@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor1-p1",
+      "kind": "corridor",
+      "coordinates": [
+        70,
+        58,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p0@level1": 4.0,
+        "C-corr-corridor1-p2@level1": 5.0,
+        "C-corr-corridor3-p0@level1": 2.8284271247461903,
+        "C-classroom-C109@level1": 2.8284271247461903
+      },
+      "tie_break": 37
+    },
+    "C-corr-corridor1-p2@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor1-p2",
+      "kind": "corridor",
+      "coordinates": [
+        75,
+        58,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p1@level1": 5.0,
+        "C-corr-corridor1-p3@level1": 5.0,
+        "C-classroom-C111@level1": 2.8284271247461903
+      },
+      "tie_break": 127
+    },
+    "C-corr-corridor1-p3@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor1-p3",
+      "kind": "corridor",
+      "coordinates": [
+        80,
+        58,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p2@level1": 5.0,
+        "C-corr-corridor1-p4@level1": 5.0,
+        "C-classroom-C113@level1": 2.8284271247461903,
+        "C-classroom-C114@level1": 10.198039027185569
+      },
+      "tie_break": 334
+    },
+    "C-corr-corridor1-p4@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor1-p4",
+      "kind": "corridor",
+      "coordinates": [
+        85,
+        58,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p3@level1": 5.0,
+        "C-corr-corridor1-p5@level1": 5.0,
+        "C-classroom-C115@level1": 2.8284271247461903,
+        "C-classroom-C116@level1": 10.04987562112089
+      },
+      "tie_break": 332
+    },
+    "C-corr-corridor1-p5@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor1-p5",
+      "kind": "corridor",
+      "coordinates": [
+        90,
+        58,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p4@level1": 5.0,
+        "C-corr-corridor1-p6@level1": 5.0,
+        "C-classroom-C117@level1": 2.0
+      },
+      "tie_break": 191
+    },
+    "C-corr-corridor1-p6@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor1-p6",
+      "kind": "corridor",
+      "coordinates": [
+        95,
+        58,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p5@level1": 5.0,
+        "C-corr-corridor1-p7@level1": 5.0,
+        "C-corr-corridor2-p0@level1": 2.8284271247461903
+      },
+      "tie_break": 120
+    },
+    "C-corr-corridor1-p7@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor1-p7",
+      "kind": "corridor",
+      "coordinates": [
+        100,
+        58,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p6@level1": 5.0,
+        "C-classroom-C119@level1": 2.0
+      },
+      "tie_break": 217
+    },
+    "C-corr-corridor2-p0@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor2-p0",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        60,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p1@level1": 5.0,
+        "C-corr-corridor1-p6@level1": 2.8284271247461903,
+        "C-stair-Stairs4@level1": 1.0
+      },
+      "tie_break": 226
+    },
+    "C-corr-corridor2-p1@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor2-p1",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        55,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p0@level1": 5.0,
+        "C-corr-corridor2-p2@level1": 5.0
+      },
+      "tie_break": 49
+    },
+    "C-corr-corridor2-p2@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor2-p2",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        50,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p1@level1": 5.0,
+        "C-corr-corridor2-p3@level1": 5.0,
+        "C-classroom-C129@level1": 3.605551275463989
+      },
+      "tie_break": 321
+    },
+    "C-corr-corridor2-p3@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor2-p3",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        45,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p2@level1": 5.0,
+        "C-corr-corridor2-p4@level1": 5.0
+      },
+      "tie_break": 289
+    },
+    "C-corr-corridor2-p4@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor2-p4",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        40,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p3@level1": 5.0,
+        "C-corr-corridor2-p5@level1": 5.0,
+        "C-classroom-C131@level1": 3.0,
+        "C-classroom-C134@level1": 7.0
+      },
+      "tie_break": 7
+    },
+    "C-corr-corridor2-p5@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor2-p5",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        35,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p4@level1": 5.0,
+        "C-corr-corridor2-p6@level1": 5.0
+      },
+      "tie_break": 329
+    },
+    "C-corr-corridor2-p6@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor2-p6",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        30,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p5@level1": 5.0,
+        "C-classroom-C133@level1": 3.605551275463989,
+        "C-classroom-C135@level1": 6.708203932499369,
+        "C-classroom-C138@level1": 9.219544457292887,
+        "C-stair-Stairs2@level1": 4.123105625617661
+      },
+      "tie_break": 320
+    },
+    "C-corr-corridor3-p0@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor3-p0",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        60,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p1@level1": 5.0,
+        "C-corr-corridor1-p0@level1": 2.8284271247461903,
+        "C-corr-corridor1-p1@level1": 2.8284271247461903,
+        "C-classroom-PLAZA@level1": 8.246211251235321,
+        "C-stair-Stairs3@level1": 0.0
+      },
+      "tie_break": 53
+    },
+    "C-corr-corridor3-p1@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor3-p1",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        55,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p0@level1": 5.0,
+        "C-corr-corridor3-p2@level1": 5.0
+      },
+      "tie_break": 164
+    },
+    "C-corr-corridor3-p2@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor3-p2",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        50,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p1@level1": 5.0,
+        "C-corr-corridor3-p3@level1": 5.0,
+        "C-classroom-C112@level1": 9.219544457292887
+      },
+      "tie_break": 57
+    },
+    "C-corr-corridor3-p3@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor3-p3",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        45,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p2@level1": 5.0,
+        "C-corr-corridor3-p4@level1": 5.0
+      },
+      "tie_break": 301
+    },
+    "C-corr-corridor3-p4@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor3-p4",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        40,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p3@level1": 5.0,
+        "C-corr-corridor3-p5@level1": 5.0
+      },
+      "tie_break": 27
+    },
+    "C-corr-corridor3-p5@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor3-p5",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        35,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p4@level1": 5.0,
+        "C-corr-corridor3-p6@level1": 5.0
+      },
+      "tie_break": 323
+    },
+    "C-corr-corridor3-p6@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor3-p6",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        30,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p5@level1": 5.0,
+        "C-corr-corridor3-p7@level1": 4.0
+      },
+      "tie_break": 16
+    },
+    "C-corr-corridor3-p7@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "corridor3-p7",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        26,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p6@level1": 4.0,
+        "C-corr-connectToBuildingA-p4@level1": 0.0,
+        "C-corr-connectToBuildingB-p0@level1": 2.0,
+        "C-classroom-LOWER SCHOOL LIBRATY@level1": 4.0,
+        "C-stair-Stairs5@level1": 0.0,
+        "C-classroom-SCHOOL CLINIC@level1": 2.0
+      },
+      "tie_break": 324
+    },
+    "C-corr-connectToBuildingA-p0@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "connectToBuildingA-p0",
+      "kind": "corridor",
+      "coordinates": [
+        53,
+        20,
+        -3
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p3@level1": 0.0,
+        "C-corr-connectToBuildingA-p1@level1": 5.385164807134504
+      },
+      "tie_break": 204
+    },
+    "C-corr-connectToBuildingA-p1@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "connectToBuildingA-p1",
+      "kind": "corridor",
+      "coordinates": [
+        58,
+        22,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingA-p0@level1": 5.385164807134504,
+        "C-corr-connectToBuildingA-p2@level1": 5.385164807134504
+      },
+      "tie_break": 45
+    },
+    "C-corr-connectToBuildingA-p2@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "connectToBuildingA-p2",
+      "kind": "corridor",
+      "coordinates": [
+        63,
+        24,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingA-p1@level1": 5.385164807134504,
+        "C-corr-connectToBuildingA-p3@level1": 2.8284271247461903
+      },
+      "tie_break": 105
+    },
+    "C-corr-connectToBuildingA-p3@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "connectToBuildingA-p3",
+      "kind": "corridor",
+      "coordinates": [
+        65,
+        26,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingA-p2@level1": 2.8284271247461903,
+        "C-corr-connectToBuildingA-p4@level1": 3.0,
+        "C-corr-connectToBuildingB-p0@level1": 1.0
+      },
+      "tie_break": 260
+    },
+    "C-corr-connectToBuildingA-p4@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "connectToBuildingA-p4",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        26,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingA-p3@level1": 3.0,
+        "C-corr-corridor3-p7@level1": 0.0,
+        "C-corr-connectToBuildingB-p0@level1": 2.0
+      },
+      "tie_break": 108
+    },
+    "C-corr-connectToBuildingB-p0@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "connectToBuildingB-p0",
+      "kind": "corridor",
+      "coordinates": [
+        66,
+        26,
+        -3
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingB-p1@level1": 71.21797525905943,
+        "C-corr-corridor3-p7@level1": 2.0,
+        "C-corr-connectToBuildingA-p3@level1": 1.0,
+        "C-corr-connectToBuildingA-p4@level1": 2.0,
+        "C-classroom-SCHOOL CLINIC@level1": 0.0,
+        "B-corr-connectToBuildingAAndC-p1@level1": 87.8179936004006
+      },
+      "tie_break": 218
+    },
+    "C-corr-connectToBuildingB-p1@level1": {
+      "building": "C",
+      "floor": "level1",
+      "name": "connectToBuildingB-p1",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -30,
+        -3
+      ],
+      "neighbors": {
+        "B-corr-connectToBuildingAAndC-p0@level1": 0.0,
+        "C-corr-connectToBuildingB-p0@level1": 71.21797525905943
+      },
+      "tie_break": 65
+    },
+    "C-classroom-C209@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C209",
+      "kind": "classroom",
+      "coordinates": [
+        66,
+        60,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p0@level2": 2.0
+      },
+      "tie_break": 327
+    },
+    "C-classroom-C211@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C211",
+      "kind": "classroom",
+      "coordinates": [
+        68,
+        60,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p0@level2": 0.0
+      },
+      "tie_break": 221
+    },
+    "C-classroom-C213@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C213",
+      "kind": "classroom",
+      "coordinates": [
+        72,
+        60,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p1@level2": 2.8284271247461903
+      },
+      "tie_break": 64
+    },
+    "C-classroom-C215@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C215",
+      "kind": "classroom",
+      "coordinates": [
+        77,
+        60,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p2@level2": 2.8284271247461903
+      },
+      "tie_break": 297
+    },
+    "C-classroom-C218@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C218",
+      "kind": "classroom",
+      "coordinates": [
+        77,
+        48,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p2@level2": 9.219544457292887
+      },
+      "tie_break": 111
+    },
+    "C-classroom-C223,227@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C223,227",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        60,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p7@level2": 2.0
+      },
+      "tie_break": 158
+    },
+    "C-classroom-C229@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C229",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        48,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p2@level2": 3.605551275463989
+      },
+      "tie_break": 316
+    },
+    "C-classroom-C231@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C231",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        40,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p4@level2": 3.0
+      },
+      "tie_break": 55
+    },
+    "C-classroom-C234@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C234",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        40,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p4@level2": 7.0
+      },
+      "tie_break": 60
+    },
+    "C-classroom-C235@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C235",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        26,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p6@level2": 5.0
+      },
+      "tie_break": 262
+    },
+    "C-classroom-C238@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C238",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        26,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p6@level2": 8.06225774829855
+      },
+      "tie_break": 286
+    },
+    "C-classroom-C207@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C207",
+      "kind": "classroom",
+      "coordinates": [
+        66,
+        48,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p2@level2": 2.8284271247461903
+      },
+      "tie_break": 58
+    },
+    "C-classroom-C205@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C205",
+      "kind": "classroom",
+      "coordinates": [
+        66,
+        42,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p4@level2": 2.8284271247461903
+      },
+      "tie_break": 193
+    },
+    "C-classroom-C203@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C203",
+      "kind": "classroom",
+      "coordinates": [
+        66,
+        34,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p5@level2": 2.23606797749979
+      },
+      "tie_break": 263
+    },
+    "C-classroom-C201@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C201",
+      "kind": "classroom",
+      "coordinates": [
+        66,
+        26,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p6@level2": 4.47213595499958
+      },
+      "tie_break": 293
+    },
+    "C-classroom-C206@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C206",
+      "kind": "classroom",
+      "coordinates": [
+        72,
+        42,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p4@level2": 4.47213595499958
+      },
+      "tie_break": 8
+    },
+    "C-classroom-C204@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C204",
+      "kind": "classroom",
+      "coordinates": [
+        72,
+        34,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p5@level2": 4.123105625617661
+      },
+      "tie_break": 167
+    },
+    "C-classroom-C202@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C202",
+      "kind": "classroom",
+      "coordinates": [
+        72,
+        26,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p6@level2": 5.656854249492381
+      },
+      "tie_break": 196
+    },
+    "C-classroom-C219@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C219",
+      "kind": "classroom",
+      "coordinates": [
+        85,
+        60,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p4@level2": 2.0
+      },
+      "tie_break": 52
+    },
+    "C-classroom-C222@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C222",
+      "kind": "classroom",
+      "coordinates": [
+        85,
+        48,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p4@level2": 10.0
+      },
+      "tie_break": 47
+    },
+    "C-classroom-C221@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "C221",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        60,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p5@level2": 2.0
+      },
+      "tie_break": 284
+    },
+    "C-stair-Stairs2@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "Stairs2",
+      "kind": "stair",
+      "coordinates": [
+        98,
+        26,
+        2
+      ],
+      "neighbors": {
+        "C-stair-Stairs2@level1": 80.0,
+        "C-stair-Stairs2@level3": 80.0,
+        "C-corr-corridor2-p6@level2": 4.123105625617661
+      },
+      "tie_break": 34
+    },
+    "C-stair-Stairs3@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "Stairs3",
+      "kind": "stair",
+      "coordinates": [
+        68,
+        60,
+        2
+      ],
+      "neighbors": {
+        "C-stair-Stairs3@level1": 80.0,
+        "C-stair-Stairs3@level3": 80.0,
+        "C-corr-corridor3-p0@level2": 0.0
+      },
+      "tie_break": 123
+    },
+    "C-stair-Stairs4@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "Stairs4",
+      "kind": "stair",
+      "coordinates": [
+        98,
+        60,
+        2
+      ],
+      "neighbors": {
+        "C-stair-Stairs4@level1": 80.0,
+        "C-stair-Stairs4@level3": 80.0,
+        "C-corr-corridor2-p0@level2": 1.0
+      },
+      "tie_break": 67
+    },
+    "C-stair-Stairs5@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "Stairs5",
+      "kind": "stair",
+      "coordinates": [
+        68,
+        26,
+        2
+      ],
+      "neighbors": {
+        "C-stair-Stairs5@level1": 80.0,
+        "C-stair-Stairs5@level3": 80.0,
+        "C-corr-corridor3-p6@level2": 4.0
+      },
+      "tie_break": 85
+    },
+    "C-corr-corridor1-p0@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor1-p0",
+      "kind": "corridor",
+      "coordinates": [
+        66,
+        58,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p1@level2": 4.0,
+        "C-corr-corridor3-p0@level2": 2.8284271247461903,
+        "C-corr-connectToBuildingA-p3@level2": 0.0,
+        "C-classroom-C209@level2": 2.0
+      },
+      "tie_break": 275
+    },
+    "C-corr-corridor1-p1@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor1-p1",
+      "kind": "corridor",
+      "coordinates": [
+        70,
+        58,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p0@level2": 4.0,
+        "C-corr-corridor1-p2@level2": 5.0,
+        "C-corr-corridor3-p0@level2": 2.8284271247461903,
+        "C-classroom-C213@level2": 2.8284271247461903
+      },
+      "tie_break": 81
+    },
+    "C-corr-corridor1-p2@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor1-p2",
+      "kind": "corridor",
+      "coordinates": [
+        75,
+        58,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p1@level2": 5.0,
+        "C-corr-corridor1-p3@level2": 5.0,
+        "C-classroom-C215@level2": 2.8284271247461903
+      },
+      "tie_break": 137
+    },
+    "C-corr-corridor1-p3@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor1-p3",
+      "kind": "corridor",
+      "coordinates": [
+        80,
+        58,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p2@level2": 5.0,
+        "C-corr-corridor1-p4@level2": 5.0
+      },
+      "tie_break": 19
+    },
+    "C-corr-corridor1-p4@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor1-p4",
+      "kind": "corridor",
+      "coordinates": [
+        85,
+        58,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p3@level2": 5.0,
+        "C-corr-corridor1-p5@level2": 5.0,
+        "C-classroom-C219@level2": 2.0,
+        "C-classroom-C222@level2": 10.0
+      },
+      "tie_break": 264
+    },
+    "C-corr-corridor1-p5@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor1-p5",
+      "kind": "corridor",
+      "coordinates": [
+        90,
+        58,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p4@level2": 5.0,
+        "C-corr-corridor1-p6@level2": 5.0,
+        "C-classroom-C221@level2": 2.0
+      },
+      "tie_break": 66
+    },
+    "C-corr-corridor1-p6@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor1-p6",
+      "kind": "corridor",
+      "coordinates": [
+        95,
+        58,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p5@level2": 5.0,
+        "C-corr-corridor1-p7@level2": 5.0,
+        "C-corr-corridor2-p0@level2": 2.8284271247461903
+      },
+      "tie_break": 82
+    },
+    "C-corr-corridor1-p7@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor1-p7",
+      "kind": "corridor",
+      "coordinates": [
+        100,
+        58,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor1-p6@level2": 5.0,
+        "C-classroom-C223,227@level2": 2.0
+      },
+      "tie_break": 148
+    },
+    "C-corr-corridor2-p0@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor2-p0",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        60,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p1@level2": 5.0,
+        "C-corr-corridor1-p6@level2": 2.8284271247461903,
+        "C-stair-Stairs4@level2": 1.0
+      },
+      "tie_break": 224
+    },
+    "C-corr-corridor2-p1@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor2-p1",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        55,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p0@level2": 5.0,
+        "C-corr-corridor2-p2@level2": 5.0
+      },
+      "tie_break": 223
+    },
+    "C-corr-corridor2-p2@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor2-p2",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        50,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p1@level2": 5.0,
+        "C-corr-corridor2-p3@level2": 5.0,
+        "C-classroom-C229@level2": 3.605551275463989
+      },
+      "tie_break": 186
+    },
+    "C-corr-corridor2-p3@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor2-p3",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        45,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p2@level2": 5.0,
+        "C-corr-corridor2-p4@level2": 5.0
+      },
+      "tie_break": 145
+    },
+    "C-corr-corridor2-p4@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor2-p4",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        40,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p3@level2": 5.0,
+        "C-corr-corridor2-p5@level2": 5.0,
+        "C-classroom-C231@level2": 3.0,
+        "C-classroom-C234@level2": 7.0
+      },
+      "tie_break": 179
+    },
+    "C-corr-corridor2-p5@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor2-p5",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        35,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p4@level2": 5.0,
+        "C-corr-corridor2-p6@level2": 5.0
+      },
+      "tie_break": 48
+    },
+    "C-corr-corridor2-p6@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor2-p6",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        30,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p5@level2": 5.0,
+        "C-classroom-C235@level2": 5.0,
+        "C-classroom-C238@level2": 8.06225774829855,
+        "C-stair-Stairs2@level2": 4.123105625617661
+      },
+      "tie_break": 330
+    },
+    "C-corr-corridor3-p0@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor3-p0",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        60,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p1@level2": 5.0,
+        "C-corr-corridor1-p0@level2": 2.8284271247461903,
+        "C-corr-corridor1-p1@level2": 2.8284271247461903,
+        "C-corr-connectToBuildingA-p3@level2": 2.8284271247461903,
+        "C-classroom-C211@level2": 0.0,
+        "C-stair-Stairs3@level2": 0.0
+      },
+      "tie_break": 115
+    },
+    "C-corr-corridor3-p1@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor3-p1",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        55,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p0@level2": 5.0,
+        "C-corr-corridor3-p2@level2": 5.0
+      },
+      "tie_break": 118
+    },
+    "C-corr-corridor3-p2@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor3-p2",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        50,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p1@level2": 5.0,
+        "C-corr-corridor3-p3@level2": 5.0,
+        "C-classroom-C218@level2": 9.219544457292887,
+        "C-classroom-C207@level2": 2.8284271247461903
+      },
+      "tie_break": 216
+    },
+    "C-corr-corridor3-p3@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor3-p3",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        45,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p2@level2": 5.0,
+        "C-corr-corridor3-p4@level2": 5.0
+      },
+      "tie_break": 188
+    },
+    "C-corr-corridor3-p4@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor3-p4",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        40,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p3@level2": 5.0,
+        "C-corr-corridor3-p5@level2": 5.0,
+        "C-classroom-C205@level2": 2.8284271247461903,
+        "C-classroom-C206@level2": 4.47213595499958
+      },
+      "tie_break": 96
+    },
+    "C-corr-corridor3-p5@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor3-p5",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        35,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p4@level2": 5.0,
+        "C-corr-corridor3-p6@level2": 5.0,
+        "C-classroom-C203@level2": 2.23606797749979,
+        "C-classroom-C204@level2": 4.123105625617661
+      },
+      "tie_break": 128
+    },
+    "C-corr-corridor3-p6@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "corridor3-p6",
+      "kind": "corridor",
+      "coordinates": [
+        68,
+        30,
+        2
+      ],
+      "neighbors": {
+        "C-corr-corridor3-p5@level2": 5.0,
+        "C-classroom-C201@level2": 4.47213595499958,
+        "C-classroom-C202@level2": 5.656854249492381,
+        "C-stair-Stairs5@level2": 4.0
+      },
+      "tie_break": 147
+    },
+    "C-corr-connectToBuildingA-p0@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "connectToBuildingA-p0",
+      "kind": "corridor",
+      "coordinates": [
+        50,
+        51,
+        2
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p3@level2": 0.0,
+        "C-corr-connectToBuildingA-p1@level2": 5.385164807134504
+      },
+      "tie_break": 205
+    },
+    "C-corr-connectToBuildingA-p1@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "connectToBuildingA-p1",
+      "kind": "corridor",
+      "coordinates": [
+        55,
+        53,
+        2
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingA-p0@level2": 5.385164807134504,
+        "C-corr-connectToBuildingA-p2@level2": 5.385164807134504
+      },
+      "tie_break": 306
+    },
+    "C-corr-connectToBuildingA-p2@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "connectToBuildingA-p2",
+      "kind": "corridor",
+      "coordinates": [
+        60,
+        55,
+        2
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingA-p1@level2": 5.385164807134504,
+        "C-corr-connectToBuildingA-p3@level2": 6.708203932499369
+      },
+      "tie_break": 91
+    },
+    "C-corr-connectToBuildingA-p3@level2": {
+      "building": "C",
+      "floor": "level2",
+      "name": "connectToBuildingA-p3",
+      "kind": "corridor",
+      "coordinates": [
+        66,
+        58,
+        2
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingA-p2@level2": 6.708203932499369,
+        "C-corr-corridor1-p0@level2": 0.0,
+        "C-corr-corridor3-p0@level2": 2.8284271247461903
+      },
+      "tie_break": 20
+    },
+    "C-classroom-C311@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "C311",
+      "kind": "classroom",
+      "coordinates": [
+        70,
+        60,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p1@level3": 5.0
+      },
+      "tie_break": 310
+    },
+    "C-classroom-C313@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "C313",
+      "kind": "classroom",
+      "coordinates": [
+        75,
+        60,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p2@level3": 5.0
+      },
+      "tie_break": 103
+    },
+    "C-classroom-C315@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "C315",
+      "kind": "classroom",
+      "coordinates": [
+        85,
+        60,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p4@level3": 5.0
+      },
+      "tie_break": 210
+    },
+    "C-classroom-C317@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "C317",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        60,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p5@level3": 5.0
+      },
+      "tie_break": 69
+    },
+    "C-classroom-C319@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "C319",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        60,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p0@level3": 3.0
+      },
+      "tie_break": 21
+    },
+    "C-classroom-C322@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "C322",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        42,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p4@level3": 7.280109889280518
+      },
+      "tie_break": 135
+    },
+    "C-classroom-C324@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "C324",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        34,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p5@level3": 7.0710678118654755
+      },
+      "tie_break": 172
+    },
+    "C-classroom-C326@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "C326",
+      "kind": "classroom",
+      "coordinates": [
+        90,
+        26,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p6@level3": 8.06225774829855
+      },
+      "tie_break": 272
+    },
+    "C-classroom-C321@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "C321",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        48,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p2@level3": 3.605551275463989
+      },
+      "tie_break": 94
+    },
+    "C-classroom-C323@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "C323",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        42,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p4@level3": 3.605551275463989
+      },
+      "tie_break": 343
+    },
+    "C-classroom-C325@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "C325",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        34,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p5@level3": 3.1622776601683795
+      },
+      "tie_break": 198
+    },
+    "C-classroom-C327@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "C327",
+      "kind": "classroom",
+      "coordinates": [
+        100,
+        26,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p6@level3": 5.0
+      },
+      "tie_break": 149
+    },
+    "C-classroom-Lower School Gym@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "Lower School Gym",
+      "kind": "classroom",
+      "coordinates": [
+        68,
+        26,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p1@level3": 29.068883707497267
+      },
+      "tie_break": 290
+    },
+    "C-stair-Stairs2@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "Stairs2",
+      "kind": "stair",
+      "coordinates": [
+        98,
+        26,
+        7
+      ],
+      "neighbors": {
+        "C-stair-Stairs2@level2": 80.0,
+        "C-corr-corridor2-p6@level3": 4.123105625617661
+      },
+      "tie_break": 305
+    },
+    "C-stair-Stairs3@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "Stairs3",
+      "kind": "stair",
+      "coordinates": [
+        68,
+        60,
+        7
+      ],
+      "neighbors": {
+        "C-stair-Stairs3@level2": 80.0,
+        "C-corr-mainCorridor-p1@level3": 5.385164807134504
+      },
+      "tie_break": 340
+    },
+    "C-stair-Stairs4@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "Stairs4",
+      "kind": "stair",
+      "coordinates": [
+        98,
+        60,
+        7
+      ],
+      "neighbors": {
+        "C-stair-Stairs4@level2": 80.0,
+        "C-corr-corridor2-p0@level3": 1.0
+      },
+      "tie_break": 24
+    },
+    "C-stair-Stairs5@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "Stairs5",
+      "kind": "stair",
+      "coordinates": [
+        68,
+        26,
+        7
+      ],
+      "neighbors": {
+        "C-stair-Stairs5@level2": 80.0,
+        "C-corr-mainCorridor-p1@level3": 29.068883707497267
+      },
+      "tie_break": 171
+    },
+    "C-corr-mainCorridor-p0@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "mainCorridor-p0",
+      "kind": "corridor",
+      "coordinates": [
+        65,
+        55,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p1@level3": 5.0,
+        "C-corr-connectToBuildingA-p2@level3": 2.0,
+        "C-corr-connectToBuildingA-p3@level3": 0.0
+      },
+      "tie_break": 56
+    },
+    "C-corr-mainCorridor-p1@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "mainCorridor-p1",
+      "kind": "corridor",
+      "coordinates": [
+        70,
+        55,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p0@level3": 5.0,
+        "C-corr-mainCorridor-p2@level3": 5.0,
+        "C-classroom-C311@level3": 5.0,
+        "C-classroom-Lower School Gym@level3": 29.068883707497267,
+        "C-stair-Stairs3@level3": 5.385164807134504,
+        "C-stair-Stairs5@level3": 29.068883707497267
+      },
+      "tie_break": 233
+    },
+    "C-corr-mainCorridor-p2@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "mainCorridor-p2",
+      "kind": "corridor",
+      "coordinates": [
+        75,
+        55,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p1@level3": 5.0,
+        "C-corr-mainCorridor-p3@level3": 5.0,
+        "C-classroom-C313@level3": 5.0
+      },
+      "tie_break": 319
+    },
+    "C-corr-mainCorridor-p3@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "mainCorridor-p3",
+      "kind": "corridor",
+      "coordinates": [
+        80,
+        55,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p2@level3": 5.0,
+        "C-corr-mainCorridor-p4@level3": 5.0
+      },
+      "tie_break": 136
+    },
+    "C-corr-mainCorridor-p4@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "mainCorridor-p4",
+      "kind": "corridor",
+      "coordinates": [
+        85,
+        55,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p3@level3": 5.0,
+        "C-corr-mainCorridor-p5@level3": 5.0,
+        "C-classroom-C315@level3": 5.0
+      },
+      "tie_break": 29
+    },
+    "C-corr-mainCorridor-p5@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "mainCorridor-p5",
+      "kind": "corridor",
+      "coordinates": [
+        90,
+        55,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p4@level3": 5.0,
+        "C-corr-mainCorridor-p6@level3": 5.0,
+        "C-classroom-C317@level3": 5.0
+      },
+      "tie_break": 165
+    },
+    "C-corr-mainCorridor-p6@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "mainCorridor-p6",
+      "kind": "corridor",
+      "coordinates": [
+        95,
+        55,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p5@level3": 5.0,
+        "C-corr-mainCorridor-p7@level3": 5.0,
+        "C-corr-corridor2-p1@level3": 2.0
+      },
+      "tie_break": 265
+    },
+    "C-corr-mainCorridor-p7@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "mainCorridor-p7",
+      "kind": "corridor",
+      "coordinates": [
+        100,
+        55,
+        7
+      ],
+      "neighbors": {
+        "C-corr-mainCorridor-p6@level3": 5.0
+      },
+      "tie_break": 243
+    },
+    "C-corr-corridor2-p0@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "corridor2-p0",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        60,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p1@level3": 5.0,
+        "C-classroom-C319@level3": 3.0,
+        "C-stair-Stairs4@level3": 1.0
+      },
+      "tie_break": 32
+    },
+    "C-corr-corridor2-p1@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "corridor2-p1",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        55,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p0@level3": 5.0,
+        "C-corr-corridor2-p2@level3": 5.0,
+        "C-corr-mainCorridor-p6@level3": 2.0
+      },
+      "tie_break": 10
+    },
+    "C-corr-corridor2-p2@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "corridor2-p2",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        50,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p1@level3": 5.0,
+        "C-corr-corridor2-p3@level3": 5.0,
+        "C-classroom-C321@level3": 3.605551275463989
+      },
+      "tie_break": 86
+    },
+    "C-corr-corridor2-p3@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "corridor2-p3",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        45,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p2@level3": 5.0,
+        "C-corr-corridor2-p4@level3": 5.0
+      },
+      "tie_break": 50
+    },
+    "C-corr-corridor2-p4@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "corridor2-p4",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        40,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p3@level3": 5.0,
+        "C-corr-corridor2-p5@level3": 5.0,
+        "C-classroom-C322@level3": 7.280109889280518,
+        "C-classroom-C323@level3": 3.605551275463989
+      },
+      "tie_break": 107
+    },
+    "C-corr-corridor2-p5@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "corridor2-p5",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        35,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p4@level3": 5.0,
+        "C-corr-corridor2-p6@level3": 5.0,
+        "C-classroom-C324@level3": 7.0710678118654755,
+        "C-classroom-C325@level3": 3.1622776601683795
+      },
+      "tie_break": 190
+    },
+    "C-corr-corridor2-p6@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "corridor2-p6",
+      "kind": "corridor",
+      "coordinates": [
+        97,
+        30,
+        7
+      ],
+      "neighbors": {
+        "C-corr-corridor2-p5@level3": 5.0,
+        "C-classroom-C326@level3": 8.06225774829855,
+        "C-classroom-C327@level3": 5.0,
+        "C-stair-Stairs2@level3": 4.123105625617661
+      },
+      "tie_break": 311
+    },
+    "C-corr-connectToBuildingA-p0@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "connectToBuildingA-p0",
+      "kind": "corridor",
+      "coordinates": [
+        53,
+        55,
+        7
+      ],
+      "neighbors": {
+        "A-corr-connectToBuildingC-p2@level3": 3.0,
+        "C-corr-connectToBuildingA-p1@level3": 5.0
+      },
+      "tie_break": 266
+    },
+    "C-corr-connectToBuildingA-p1@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "connectToBuildingA-p1",
+      "kind": "corridor",
+      "coordinates": [
+        58,
+        55,
+        7
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingA-p0@level3": 5.0,
+        "C-corr-connectToBuildingA-p2@level3": 5.0
+      },
+      "tie_break": 97
+    },
+    "C-corr-connectToBuildingA-p2@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "connectToBuildingA-p2",
+      "kind": "corridor",
+      "coordinates": [
+        63,
+        55,
+        7
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingA-p1@level3": 5.0,
+        "C-corr-connectToBuildingA-p3@level3": 2.0,
+        "C-corr-mainCorridor-p0@level3": 2.0
+      },
+      "tie_break": 185
+    },
+    "C-corr-connectToBuildingA-p3@level3": {
+      "building": "C",
+      "floor": "level3",
+      "name": "connectToBuildingA-p3",
+      "kind": "corridor",
+      "coordinates": [
+        65,
+        55,
+        7
+      ],
+      "neighbors": {
+        "C-corr-connectToBuildingA-p2@level3": 2.0,
+        "C-corr-mainCorridor-p0@level3": 0.0
+      },
+      "tie_break": 133
+    },
+    "Gate-classroom-Main Gate@level1": {
+      "building": "Gate",
+      "floor": "level1",
+      "name": "Main Gate",
+      "kind": "classroom",
+      "coordinates": [
+        -30,
+        -30,
+        -3
+      ],
+      "neighbors": {
+        "Gate-corr-gateToA-p0@level1": 0.0
+      },
+      "tie_break": 95
+    },
+    "Gate-stair-GateStairs@level1": {
+      "building": "Gate",
+      "floor": "level1",
+      "name": "GateStairs",
+      "kind": "stair",
+      "coordinates": [
+        -30,
+        -30,
+        -3
+      ],
+      "neighbors": {
+        "Gate-corr-gateToA-p0@level1": 0.0
+      },
+      "tie_break": 192
+    },
+    "Gate-corr-gateToA-p0@level1": {
+      "building": "Gate",
+      "floor": "level1",
+      "name": "gateToA-p0",
+      "kind": "corridor",
+      "coordinates": [
+        -30,
+        -30,
+        -3
+      ],
+      "neighbors": {
+        "Gate-corr-gateToA-p1@level1": 70.76722405181653,
+        "Gate-corr-gateToB-p0@level1": 0.0,
+        "Gate-corr-gateToC-p0@level1": 0.0,
+        "Gate-classroom-Main Gate@level1": 0.0,
+        "Gate-stair-GateStairs@level1": 0.0
+      },
+      "tie_break": 314
+    },
+    "Gate-corr-gateToA-p1@level1": {
+      "building": "Gate",
+      "floor": "level1",
+      "name": "gateToA-p1",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        18,
+        -3
+      ],
+      "neighbors": {
+        "Gate-corr-gateToA-p0@level1": 70.76722405181653,
+        "A-classroom-ENTRANCE@level1": 0.0
+      },
+      "tie_break": 170
+    },
+    "Gate-corr-gateToB-p0@level1": {
+      "building": "Gate",
+      "floor": "level1",
+      "name": "gateToB-p0",
+      "kind": "corridor",
+      "coordinates": [
+        -30,
+        -30,
+        -3
+      ],
+      "neighbors": {
+        "Gate-corr-gateToB-p1@level1": 52.0,
+        "Gate-corr-gateToA-p0@level1": 0.0,
+        "Gate-corr-gateToC-p0@level1": 0.0
+      },
+      "tie_break": 33
+    },
+    "Gate-corr-gateToB-p1@level1": {
+      "building": "Gate",
+      "floor": "level1",
+      "name": "gateToB-p1",
+      "kind": "corridor",
+      "coordinates": [
+        22,
+        -30,
+        -3
+      ],
+      "neighbors": {
+        "Gate-corr-gateToB-p0@level1": 52.0,
+        "B-corr-connectToBuildingAAndC-p1@level1": 20.0
+      },
+      "tie_break": 28
+    },
+    "Gate-corr-gateToC-p0@level1": {
+      "building": "Gate",
+      "floor": "level1",
+      "name": "gateToC-p0",
+      "kind": "corridor",
+      "coordinates": [
+        -30,
+        -30,
+        -3
+      ],
+      "neighbors": {
+        "Gate-corr-gateToC-p1@level1": 111.13955191559843,
+        "Gate-corr-gateToA-p0@level1": 0.0,
+        "Gate-corr-gateToB-p0@level1": 0.0
+      },
+      "tie_break": 161
+    },
+    "Gate-corr-gateToC-p1@level1": {
+      "building": "Gate",
+      "floor": "level1",
+      "name": "gateToC-p1",
+      "kind": "corridor",
+      "coordinates": [
+        66,
+        26,
+        -3
+      ],
+      "neighbors": {
+        "Gate-corr-gateToC-p0@level1": 111.13955191559843,
+        "C-classroom-SCHOOL CLINIC@level1": 0.0
+      },
+      "tie_break": 125
+    }
+  }
+}

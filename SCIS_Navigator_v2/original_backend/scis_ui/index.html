@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SCIS Campus Navigator</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="icons.js"></script>
+<script defer src="words.js"></script>
+<script defer src="campus.js"></script>
+<script defer src="journey.js"></script>
+<script defer src="atlas.js"></script>
+<script defer src="render.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header id="header"></header>
+<main>
+ <aside id="sheet">
+  <button id="handle" data-action="expand"></button>
+  <div id="panel"></div>
+ </aside>
+ <section id="map">
+   <canvas id="model" tabindex="0"></canvas>
+   <div id="markers"></div>
+   <div id="toolbar"></div>
+   <div id="maptools"></div>
+   <div id="guidance"></div>
+   <section id="atlas" hidden></section>
+   <div id="popup" hidden></div>
+ </section>
+</main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
