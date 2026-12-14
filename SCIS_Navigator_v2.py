@@ -2,6 +2,9 @@
 # -*- coding: utf-8 -*-
 """SCIS Hongqiao Campus Navigator | Python edition
 
+Streamlit Cloud: select this file as the app main file. All assets are embedded.
+To preview with Streamlit locally, run streamlit run SCIS_Hongqiao.py
+
 In PyCharm, open this file and click Run. Python checks the map, builds
 scis_site/index.html next to this script and opens it in your browser.
 Python 3.9+ is enough. All resources are included. No pip install is needed.
@@ -5122,5 +5125,41 @@ FONT_BOLD = (
 )
 
 
+
+def run_streamlit():
+    """Display the map directly in the visitor's session."""
+    import streamlit as st
+    st.set_page_config(page_title="SCIS Hongqiao Campus Navigator", layout="wide", page_icon="🧭")
+    st.markdown("""
+    <style>
+    [data-testid="stMainBlockContainer"], .block-container {
+        padding:3.8rem 0 0 !important;
+        max-width:100% !important;
+    }
+    [data-testid="stVerticalBlock"] { gap:0 !important }
+    .block-container iframe[srcdoc] {
+        display:block; width:100%; border:none;
+        height:calc(100vh - 3.8rem) !important;
+        height:calc(100dvh - 3.8rem) !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    page = build_html()
+    if hasattr(st, "iframe"):
+        st.iframe(page, height=800)
+    else:
+        from streamlit.components.v1 import html
+        html(page, height=800, scrolling=False)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "streamlit" in sys.modules:
+        from streamlit.runtime.scriptrunner import get_script_run_ctx
+        running_in_streamlit = get_script_run_ctx() is not None
+    else:
+        running_in_streamlit = False
+    if running_in_streamlit:
+        run_streamlit()
+    else:
+        main()
