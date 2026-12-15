@@ -5,7 +5,10 @@
   SCIS Hongqiao Campus Navigator | Single-file edition
   Open this file directly in a browser, or serve it as the GitHub Pages homepage.
   The fonts, icons, map and route planner are included in the file.
+  The shared button counter needs Internet access. Local previews use a
+  separate device tally. No shared total is built into this source code.
   To customize, search for these sections in your editor
+    VISIT_KEY         Preserve the same shared count across deployments
     :root             Interface colors and layout
     const poi         Place names, icons and search terms
     HONGQIAO MAP DATA Rooms, coordinates and connections
@@ -460,6 +463,117 @@ input::placeholder{color:#6c83a1;opacity:1;font-weight:400}
 @media(max-width:830px){
   main:has(#map.touring) #sheet{transition:none}
 }
+
+/* SCIS welcome screen */
+body.on-home{background:#06204a}
+body.on-home #header,body.on-home main,body.on-home #toast{display:none}
+#welcome{
+  --aqua:#73e2fd;--faint:#afc6e2;
+  height:100%;position:relative;isolation:isolate;overflow:auto;overflow-x:hidden;
+  background:radial-gradient(ellipse 65% 95% at 83% 43%,#124475 0%,#0b305f 46%,#07234b00 90%),
+    linear-gradient(117deg,#071d41 0%,#062550 51%,#061d42 97%);color:white;
+}
+.cover-lines,.campus-glow{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.cover-lines{overflow:hidden;mask-image:linear-gradient(170deg,#000 0%,#000b 32%,#0006 56%,#000 95%)}
+.cover-lines svg{position:absolute;width:100%;height:100%;inset:0;stroke:#78cef4;stroke-width:1;opacity:.14}
+.welcome-wrap{width:min(87.5%,1620px);margin:auto;min-height:100%;position:relative;display:flex;flex-direction:column}
+.welcome-head,.welcome-foot,.scis-wordmark,.site-location,.project-by,#visits{display:flex;align-items:center}
+.welcome-head,.welcome-foot{justify-content:space-between;gap:18px}
+.welcome-head{padding-top:max(env(safe-area-inset-top),clamp(26px,4.4vh,60px));padding-bottom:12px}
+.scis-wordmark{gap:12px}
+.scis-wordmark .school-mark{width:47px;height:47px}
+.scis-wordmark b{font-size:2.06rem;line-height:1;letter-spacing:-.043em}
+.scis-wordmark span{padding-left:17px;border-left:1px solid #cfe6ff54;margin-left:6px;line-height:1.23;letter-spacing:.001em;color:#e4eef9;font-size:.87rem}
+#welcome .lang{padding:10px 14px;gap:10px;font-size:.95rem;border:1px solid #cde8ff53;background:#89bcff0d;border-radius:50px;color:#fff;transition:background-color .18s ease}
+#welcome .lang:hover{background:#b9dfff1a}
+#welcome .lang svg{width:18px;height:18px}
+#welcome .lang svg:last-of-type{width:15px}
+#welcome .lang:focus-within,#welcome button:focus-visible{outline:3px solid #adf6ff;outline-offset:4px}
+.welcome-hero{display:grid;grid-template-columns:40% 60%;grid-template-rows:1fr auto auto 1fr;flex:1;align-items:center;position:relative;padding:clamp(35px,6vh,116px) 0}
+.welcome-copy{grid-column:1;grid-row:2;z-index:1}
+.site-location{font-weight:700;letter-spacing:.155em;color:var(--aqua);font-size:clamp(.8rem,.985vw,1.1rem);text-transform:uppercase;gap:8px}
+.site-location svg{width:1.35em;height:1.35em;stroke-width:2.4}
+#welcome h1{font-size:clamp(56px,6.78vw,126px);line-height:.99;letter-spacing:-.069em;margin:.25em 0 .26em -.048em;font-weight:700;max-width:100%;color:#fff}
+#welcome h1 span{display:block;color:#79e0fb;background:linear-gradient(99deg,#83eafc 0%,#60caff 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 .06em .12em 0;margin-bottom:-.1em}
+#intro-text{font-size:clamp(17px,1.39vw,24px);line-height:1.52;color:#d0dff0;max-width:23em;letter-spacing:-.016em;text-wrap:pretty}
+.campus-art{grid-column:2;grid-row:1/5;align-self:center;position:relative;width:110%;margin-left:-4.1%;pointer-events:none;isolation:isolate}
+.campus-glow{background:radial-gradient(ellipse at 50% 59%,#40a8e847 0%,#298dc62e 38%,#1484bf00 70%);inset:-16% -14%}
+#campus-cover{width:100%;height:auto;aspect-ratio:1130/704;display:block;filter:drop-shadow(0 22px 22px #02133242)}
+.welcome-actions{grid-row:3;grid-column:1;position:relative;align-self:start;z-index:1;margin-top:clamp(25px,4.3vh,48px);width:fit-content}
+#start-map{font-size:clamp(17px,1.25vw,23px);color:#032249;font-weight:700;padding:1.02em 1.36em;gap:.7em;background:linear-gradient(110deg,#86edff,#64d9fa);border-radius:15px;box-shadow:0 8px 32px #0794dd33,inset 0 1px 0 #ffffff87;transition:filter .18s,transform .18s,box-shadow .18s}
+#start-map svg{width:1.31em;height:1.31em;stroke-width:2}
+#start-map svg:first-child{fill:#032249;stroke-width:1.6}
+#start-map svg:last-child{margin-left:.8em;transition:transform .18s}
+#start-map:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 11px 34px #0ba2ee55}
+#start-map:hover svg:last-child{transform:translateX(4px)}
+#start-map:active{transform:translateY(1px)}
+#visits{font-size:clamp(.88rem,1.06vw,1.13rem);margin-top:1.35em;line-height:1.5;gap:8px;color:var(--faint);justify-content:center}
+#visits b{color:white;font-variant-numeric:tabular-nums}
+#visits svg{width:1.27em;height:1.27em;stroke-width:1.7}
+.welcome-foot{padding:20px 0 max(23px,calc(2.7vh + env(safe-area-inset-bottom)));font-size:.9rem;border-top:1px solid #bed9fa30;color:var(--faint)}
+.project-by{gap:.34em;flex-wrap:wrap}
+.project-by b{font-weight:600;color:#e0eefb}
+#welcome-help{color:#d3e7fa;font-size:inherit;gap:8px;padding:8px 0;white-space:nowrap}
+#welcome-help svg{width:18px;height:18px}
+#welcome-help:hover{color:var(--aqua)}
+@media(min-width:901px) and (max-height:710px){
+ .welcome-head{padding-top:23px}.welcome-foot{padding:12px 0 17px}
+ .welcome-hero{padding:25px 0}
+ .campus-art{max-width:110vh;justify-self:center}
+ #welcome h1{font-size:min(6.8vw,12vh)}
+ #intro-text{font-size:17px}.welcome-actions{margin-top:25px}
+}
+@media(max-width:1050px) and (min-width:761px){
+ .welcome-wrap{width:90%}.welcome-hero{grid-template-columns:43% 57%}
+ #welcome h1{font-size:7.04vw}
+ #intro-text{font-size:16px}.campus-art{width:114%;margin-left:-5%}
+}
+@media(max-width:760px),(max-aspect-ratio:5/6){
+ .welcome-wrap{width:min(89%,650px)}
+ .welcome-head{padding-top:max(23px,calc(env(safe-area-inset-top) + 10px));padding-bottom:4px}
+ .scis-wordmark{gap:8px}.scis-wordmark .school-mark{width:35px;height:36px}
+ .scis-wordmark b{font-size:1.61rem}.scis-wordmark span{display:none}
+ #welcome .lang{font-size:.875rem;gap:7px;padding:8px 12px}
+ #welcome .lang svg{width:16px;height:16px}
+ .welcome-hero{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:clamp(21px,3.3vh,48px) 0 24px}
+ .site-location{justify-content:center;gap:5px;font-size:.72rem;letter-spacing:.125em}
+ #welcome h1{font-size:clamp(43px,12.2vw,74px);line-height:1;margin:.22em 0 .31em;letter-spacing:-.057em}
+ #intro-text{margin:auto;text-wrap:balance;font-size:clamp(15px,2.7vw,18px);line-height:1.42;max-width:24em}
+ .campus-art{margin:clamp(3px,1vh,14px) auto clamp(12px,1.7vh,19px);width:min(108%,52vh);margin-inline:0;flex:none;align-self:center;display:flex;justify-content:center}
+ #campus-cover{flex:none}
+ .welcome-actions{margin:0 auto;width:min(100%,325px);align-self:center}
+ #start-map{width:100%;padding:.93em 1.4em;font-size:17px}
+ #visits{margin-top:14px;font-size:.85rem}
+ .welcome-foot{font-size:.79rem;padding:10px 0 max(12px,env(safe-area-inset-bottom));gap:8px}
+ #project-label{display:none}
+ #welcome-help{gap:6px}#welcome-help svg{width:16px;height:16px}
+}
+@media(max-width:760px) and (max-height:740px){
+ .welcome-hero{padding-top:13px;padding-bottom:14px}
+ .welcome-head{padding-top:max(12px,env(safe-area-inset-top))}
+ .campus-art{width:min(100%,46vh);margin-top:2px;margin-bottom:5px}
+ #welcome h1{font-size:clamp(37px,6.3vh,48px)}
+ #intro-text{font-size:14px}#visits{margin-top:9px}
+ #start-map{padding:.8em 1.35em}
+}
+@media(prefers-reduced-motion:no-preference){
+ #welcome .welcome-copy,#welcome .welcome-actions{animation:welcome-in .48s ease-out both}
+ #welcome .campus-art{animation:map-in .65s ease-out both}
+ @keyframes welcome-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+ @keyframes map-in{from{opacity:0;transform:translateY(13px) scale(.985)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){#welcome *{animation:none!important;transition:none!important}}
+
+#welcome .lang span{font-size:inherit}
+#welcome:lang(zh-CN) h1,#welcome:lang(ko) h1{line-height:1.1;letter-spacing:-.045em}
+#welcome:lang(zh-CN) h1 span,#welcome:lang(ko) h1 span{display:inline}
+@media (max-width:760px){
+  #welcome:lang(ko) h1{font-size:clamp(34px,9.5vw,64px)}
+  #welcome:lang(zh-CN) h1{font-size:clamp(42px,12vw,64px)}
+}
+@media (min-width:761px){
+ #welcome:lang(zh-CN) h1 span,#welcome:lang(ko) h1 span{display:block}
+}
 </style>
 
 
@@ -469,7 +583,44 @@ input::placeholder{color:#6c83a1;opacity:1;font-weight:400}
 
 
 </head>
-<body>
+<body class="on-home">
+<section id="welcome" aria-labelledby="welcome-title">
+  <div class="cover-lines" aria-hidden="true"></div>
+  <div class="welcome-wrap">
+    <div class="welcome-head">
+      <div class="scis-wordmark">
+        <svg class="school-mark" viewBox="0 0 54 54" aria-hidden="true">
+          <path d="M2 15v25q13-1 25 10 12-11 25-10V15" stroke="#80cfff" stroke-width="2.5"/>
+          <path d="M14 12q-3-1-7-1v24q10 0 20 9 10-9 20-9V11q-4 0-7 1" stroke="white" stroke-width="2.7"/>
+          <path d="M27 34C23 28 15 20 15 13a12 12 0 0 1 24 0c0 7-8 15-12 21Z" fill="#fff" stroke="none"/>
+          <circle cx="27" cy="13" r="6.3" fill="#062555" stroke="none"/><circle cx="27" cy="13" r="4.2" fill="#64def6" stroke="none"/>
+        </svg>
+        <b>SCIS</b><span>Shanghai Community<br>International School</span>
+      </div>
+      <label class="lang" id="home-language"></label>
+    </div>
+    <div class="welcome-hero">
+      <div class="welcome-copy">
+        <p class="site-location" id="campus-name"></p>
+        <h1 id="welcome-title"></h1>
+        <p id="intro-text"></p>
+      </div>
+      <div class="campus-art" aria-hidden="true">
+        <div class="campus-glow"></div>
+        <canvas id="campus-cover"></canvas>
+      </div>
+      <div class="welcome-actions">
+        <button id="start-map" type="button"></button>
+        <div id="visits" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+    <div class="welcome-foot">
+      <div class="project-by"><span id="project-label"></span><b>NHS Tech for Good</b></div>
+      <button type="button" id="welcome-help" data-action="help"></button>
+    </div>
+  </div>
+</section>
+
 <header id="header"></header>
 <main>
  <aside id="sheet">
@@ -491,6 +642,10 @@ input::placeholder{color:#6c83a1;opacity:1;font-weight:400}
 <script>
 // Map and interface icons
 const glyphs={"Route":"<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>","Map":"<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","MapPinned":"<path d=\"M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","Building2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","Bookmark":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/>","BookmarkCheck":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/><path d=\"m9 10 2 2 4-4\"/>","Globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Rotate3D":"<path d=\"M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2\"/><path d=\"m15.194 13.707 3.814 1.86-1.86 3.814\"/><path d=\"M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4\"/>","RotateCw":"<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/>","ArrowUpDown":"<path d=\"m21 16-4 4-4-4\"/><path d=\"M17 20V4\"/><path d=\"m3 8 4-4 4 4\"/><path d=\"M7 4v16\"/>","ArrowDownUp":"<path d=\"m3 16 4 4 4-4\"/><path d=\"M7 20V4\"/><path d=\"m21 8-4-4-4 4\"/><path d=\"M17 4v16\"/>","Repeat2":"<path d=\"m2 9 3-3 3 3\"/><path d=\"M13 18H7a2 2 0 0 1-2-2V6\"/><path d=\"m22 15-3 3-3-3\"/><path d=\"M11 6h6a2 2 0 0 1 2 2v10\"/>","Accessibility":"<circle cx=\"16\" cy=\"4\" r=\"1\"/><path d=\"m18 19 1-7-6 1\"/><path d=\"m5 8 3-3 5.5 3-2.36 3.5\"/><path d=\"M4.24 14.5a5 5 0 0 0 6.88 6\"/><path d=\"M13.76 17.5a5 5 0 0 0-6.88-6\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Minus":"<path d=\"M5 12h14\"/>","Maximize":"<path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/>","Scan":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>","Box":"<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","Layers2":"<path d=\"M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z\"/><path d=\"m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845\"/>","Layers3":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","SquareStack":"<path d=\"M4 10c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2\"/><path d=\"M10 16c-1.1 0-2-.9-2-2v-4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2\"/><rect width=\"8\" height=\"8\" x=\"14\" y=\"14\" rx=\"2\"/>","MousePointer2":"<path d=\"M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z\"/>","Hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>","Utensils":"<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","Library":"<path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/>","Cross":"<path d=\"M4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4a1 1 0 0 1 1 1v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a1 1 0 0 1 1-1h4a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-4a1 1 0 0 1-1-1V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4a1 1 0 0 1-1 1z\"/>","Dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","Drama":"<path d=\"M10 11h.01\"/><path d=\"M14 6h.01\"/><path d=\"M18 6h.01\"/><path d=\"M6.5 13.1h.01\"/><path d=\"M22 5c0 9-4 12-6 12s-6-3-6-12c0-2 2-3 6-3s6 1 6 3\"/><path d=\"M17.4 9.9c-.8.8-2 .8-2.8 0\"/><path d=\"M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7\"/><path d=\"M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4\"/>","School":"<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M18 4.933V21\"/><path d=\"m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6\"/><path d=\"m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11\"/><path d=\"M6 4.933V21\"/><circle cx=\"12\" cy=\"9\" r=\"2\"/>","DoorOpen":"<path d=\"M11 20H2\"/><path d=\"M11 4.562v16.157a1 1 0 0 0 1.242.97L19 20V5.562a2 2 0 0 0-1.515-1.94l-4-1A2 2 0 0 0 11 4.561z\"/><path d=\"M11 4H8a2 2 0 0 0-2 2v14\"/><path d=\"M14 12h.01\"/><path d=\"M22 20h-3\"/>","DoorClosed":"<path d=\"M10 12h.01\"/><path d=\"M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14\"/><path d=\"M2 20h20\"/>","Trees":"<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\"/><path d=\"M7 16v6\"/><path d=\"M13 19v3\"/><path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/>","Music":"<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>","Headphones":"<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","Columns3":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>","Footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","Milestone":"<path d=\"M12 13v8\"/><path d=\"M12 3v3\"/><path d=\"M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z\"/>","List":"<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","CornerUpLeft":"<path d=\"M20 20v-7a4 4 0 0 0-4-4H4\"/><path d=\"M9 14 4 9l5-5\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","CornerDownRight":"<path d=\"m15 10 5 5-5 5\"/><path d=\"M4 4v7a4 4 0 0 0 4 4h12\"/>","PersonStanding":"<circle cx=\"12\" cy=\"5\" r=\"1\"/><path d=\"m9 20 3-6 3 6\"/><path d=\"m6 8 6 2 6-2\"/><path d=\"M12 10v4\"/>","SquareParking":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 17V7h4a3 3 0 0 1 0 6H9\"/>","Compass":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>","CircleDot":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","Circle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/>","Navigation":"<polygon points=\"3 11 22 2 13 21 11 13 3 11\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","Move":"<path d=\"M12 2v20\"/><path d=\"m15 19-3 3-3-3\"/><path d=\"m19 9 3 3-3 3\"/><path d=\"M2 12h20\"/><path d=\"m5 9-3 3 3 3\"/><path d=\"m9 5 3-3 3 3\"/>","MousePointerClick":"<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>","Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","Moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","BookOpenText":"<path d=\"M12 7v14\"/><path d=\"M16 12h2\"/><path d=\"M16 8h2\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/><path d=\"M6 12h2\"/><path d=\"M6 8h2\"/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","Home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","PanelsTopLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>","Hotel":"<path d=\"M10 22v-6.57\"/><path d=\"M12 11h.01\"/><path d=\"M12 7h.01\"/><path d=\"M14 15.43V22\"/><path d=\"M15 16a5 5 0 0 0-6 0\"/><path d=\"M16 11h.01\"/><path d=\"M16 7h.01\"/><path d=\"M8 11h.01\"/><path d=\"M8 7h.01\"/><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/>","ScanLine":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 12h10\"/>","Expand":"<path d=\"m15 15 6 6\"/><path d=\"m15 9 6-6\"/><path d=\"M21 16v5h-5\"/><path d=\"M21 8V3h-5\"/><path d=\"M3 16v5h5\"/><path d=\"m3 21 6-6\"/><path d=\"M3 8V3h5\"/><path d=\"M9 9 3 3\"/>","Shrink":"<path d=\"m15 15 6 6m-6-6v4.8m0-4.8h4.8\"/><path d=\"M9 19.8V15m0 0H4.2M9 15l-6 6\"/><path d=\"M15 4.2V9m0 0h4.8M15 9l6-6\"/><path d=\"M9 4.2V9m0 0H4.2M9 9 3 3\"/>","GripHorizontal":"<circle cx=\"12\" cy=\"9\" r=\"1\"/><circle cx=\"19\" cy=\"9\" r=\"1\"/><circle cx=\"5\" cy=\"9\" r=\"1\"/><circle cx=\"12\" cy=\"15\" r=\"1\"/><circle cx=\"19\" cy=\"15\" r=\"1\"/><circle cx=\"5\" cy=\"15\" r=\"1\"/>","GalleryVerticalEnd":"<path d=\"M7 2h10\"/><path d=\"M5 6h14\"/><rect width=\"18\" height=\"12\" x=\"3\" y=\"10\" rx=\"2\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","PanelLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","AlignLeft":"<path d=\"M21 5H3\"/><path d=\"M15 12H3\"/><path d=\"M17 19H3\"/>","ChevronUp":"<path d=\"m18 15-6-6-6 6\"/>","Flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>","Store":"<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>","Pin":"<path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/>","MapPinCheck":"<path d=\"M19.43 12.935c.357-.967.57-1.955.57-2.935a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 32.197 32.197 0 0 0 .813-.728\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"m16 18 2 2 4-4\"/>","Lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","Torus":"<ellipse cx=\"12\" cy=\"11\" rx=\"3\" ry=\"2\"/><ellipse cx=\"12\" cy=\"12.5\" rx=\"10\" ry=\"8.5\"/>","University":"<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M18 12h.01\"/><path d=\"M18 16h.01\"/><path d=\"M22 7a1 1 0 0 0-1-1h-2a2 2 0 0 1-1.143-.359L13.143 2.36a2 2 0 0 0-2.286-.001L6.143 5.64A2 2 0 0 1 5 6H3a1 1 0 0 0-1 1v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2z\"/><path d=\"M6 12h.01\"/><path d=\"M6 16h.01\"/><circle cx=\"12\" cy=\"10\" r=\"2\"/>","Archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>","LogIn":"<path d=\"m10 17 5-5-5-5\"/><path d=\"M15 12H3\"/><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/>","Signpost":"<path d=\"M12 13v8\"/><path d=\"M12 3v3\"/><path d=\"M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z\"/>","Building":"<path d=\"M12 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M12 6h.01\"/><path d=\"M16 10h.01\"/><path d=\"M16 14h.01\"/><path d=\"M16 6h.01\"/><path d=\"M8 10h.01\"/><path d=\"M8 14h.01\"/><path d=\"M8 6h.01\"/><path d=\"M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3\"/><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Waypoints":"<path d=\"m10.586 5.414-5.172 5.172\"/><path d=\"m18.586 13.414-5.172 5.172\"/><path d=\"M6 12h12\"/><circle cx=\"12\" cy=\"20\" r=\"2\"/><circle cx=\"12\" cy=\"4\" r=\"2\"/><circle cx=\"20\" cy=\"12\" r=\"2\"/><circle cx=\"4\" cy=\"12\" r=\"2\"/>","Landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","Stairs":"<path d=\"M3 19h5v-5h5V9h5V4h3\"/>","Lift":"<rect x=\"4\" y=\"2.5\" width=\"16\" height=\"19\" rx=\"2\"/><path d=\"M12 10v11M8 7l2-2 2 2m1-2 2 2 2-2\"/>"};
+
+glyphs.Pool='<path d="M2 16q2.5-2.5 5 0t5 0 5 0 5 0M2 20q2.5-2.5 5 0t5 0 5 0 5 0M6 13V5a2 2 0 0 1 4 0M15 13V5a2 2 0 0 1 4 0M6 7h9M6 11h9"/>'
+glyphs.ArrowRight='<path d="M4 12h16m-7-7 7 7-7 7"/>'
+glyphs.Users='<circle cx="9" cy="7.5" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 4a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5v1"/>'
 
 </script>
 <script>
@@ -638,7 +793,9 @@ Object.assign(poi,{
   'B ENTRANCE':['B entrance','B 楼入口','Entrée B','DoorOpen',0,'glass canopy entrance 유리 지붕 B동 입구','B동 입구'],
   'C ENTRANCE':['C main entrance','C 楼正门','Entrée principale C','DoorOpen',0,'clock tower lower school entrance 钟楼 시계탑 C동 정문','C동 정문'],
   'A PLAZA DOOR':['A Plaza exit','A 楼广场侧门','Porte A côté Plaza','DoorOpen',0,'plaza side outdoor entrance 광장 출입구','A동 광장 쪽 출입구'],
-  'PLAZA':['Plaza','广场','Plaza','Trees',0,'plaza courtyard outside 플라자 광장','플라자']
+  'PLAZA':['Plaza','广场','Plaza','Building2',2,'plaza glass bridge wing 广场 连廊 플라자 광장','플라자'],
+  'UNIFORM SHOP':['Uniform Shop','校服店','Boutique des uniformes','Store',3,'uniforms store shop clothes clothing school uniform A010 校服 校服商店 교복 매장 교복점','교복 매장'],
+  'SWIMMING POOL':['Swimming Pool','游泳池','Piscine','Pool',1,'swim pool aquatics natatorium swimming baths 游泳馆 泳池 수영장','수영장']
 })
 Object.assign(copyText,{
   campus:['Hongqiao Campus','虹桥校区','Campus de Hongqiao','홍차오 캠퍼스'],
@@ -665,20 +822,203 @@ Object.assign(copyText,{
   across:['Via the courtyard','经庭院','Par la cour','중정 경유'],
   tourC:['C · Clock tower','C 楼 · 钟楼','C · Tour de l’horloge','C동 · 시계탑'],
   tourPlaza:['Plaza · Between A and C','广场 · A 楼与 C 楼之间','Plaza · Entre A et C','플라자 · A동과 C동 사이'],
-  hintPlaza:['Walk outdoors between the doors on 1F. The two-story wing belongs to C. Only the 3F bridge connects indoors.','一楼两扇门之间是室外步道。广场的一、二楼属于 C 楼，室内连廊仅在三楼。','Au niveau 1, passez dehors entre les portes. Les deux premiers niveaux font partie de C. Seule la passerelle du niveau 3 relie les bâtiments à l’intérieur.','1층 두 출입문 사이는 야외입니다. 플라자 쪽 1층과 2층은 C동이며 실내 연결 통로는 3층에만 있습니다.'],
+  hintPlaza:["Use the glass doors below the bridge for Plaza on C’s first floor. Walk between A and C indoors on levels 2 and 3.", "从连廊下方的玻璃门进入 C 楼一楼的广场。二楼和三楼均有室内通道连接 A 楼与 C 楼。", "Les portes sous la passerelle mènent à la Plaza, au niveau 1 du bâtiment C. Les niveaux 2 et 3 relient A et C par l’intérieur.", "연결 통로 아래 유리문으로 들어가면 C동 1층 플라자입니다. A동과 C동은 2층과 3층에서 실내로 연결됩니다."],
   tourA:['A · Main entrance','A 楼 · 正门','A · Entrée principale','A동 · 정문'],
   hintA:['Look for the wide steps and two rows of flags facing the courtyard. The doors are in the glass atrium.','面向庭院的宽台阶两侧有国旗，入口在玻璃中庭。','Repérez le grand escalier côté cour. Les portes du hall vitré se trouvent entre les drapeaux.','중정에서 국기가 양옆에 걸린 넓은 계단을 찾으세요. 유리로 된 중앙 홀에 출입문이 있습니다.'],
   tourSide:['A · Outdoor stairs','A 楼 · 室外楼梯','A · Escalier extérieur','A동 · 야외 계단'],
-  hintSide:['The stairs rise from the left to the double doors. The landing continues to the glass stairwell up to 5F.','从左侧沿台阶上到双扇门，沿平台向右可到通往五楼的玻璃楼梯间。','Montez de gauche à droite vers la double porte. Le palier mène à la cage d’escalier vitrée qui dessert le niveau 5.','왼쪽 계단을 오르면 양쪽으로 열리는 문이 있습니다. 오른쪽 평평한 통로 끝에 5층까지 이어지는 유리 계단실이 있습니다.'],
+  hintSide:["Climb the outdoor steps to level 2. Follow the landing to the glass doors at the end. The enclosed stairs continue to level 5.", "沿室外楼梯上到二楼。走到平台尽头，推开玻璃门，里面的楼梯通往五楼。", "Montez au niveau 2 par l’extérieur. Au bout du palier, les portes vitrées donnent sur l’escalier qui monte au niveau 5.", "야외 계단을 따라 2층으로 올라가세요. 계단참 끝의 유리문을 열면 5층까지 이어지는 유리 계단실이 있습니다."],
   tourB:['B · Glass canopy','B 楼 · 玻璃雨棚','B · Auvent vitré','B동 · 유리 지붕'],
-  hintB:['Walk to the right of the courtyard. The short glass canopy is beside Building B and stops before the gate.','沿庭院右侧走。玻璃雨棚只在 B 楼旁边，没有延伸至校门。','Prenez la droite de la cour. L’auvent vitré longe le bâtiment B et s’arrête avant le portail.','중정 오른쪽으로 가세요. 짧은 유리 지붕은 B동 옆에만 있고 정문까지 이어지지 않습니다.'],
+  hintB:["Enter under the arch beside the covered walkway. Use the glass elevator from inside B. The pool doors are at the far end of the canopy.", "从雨棚旁的拱门进入。玻璃电梯只能从 B 楼内搭乘。泳池入口在雨棚远端。", "Entrez sous l’arche près de l’auvent. L’ascenseur vitré est accessible de l’intérieur. La piscine se trouve au bout de l’auvent.", "지붕이 있는 보행로 옆 아치문으로 들어가세요. 유리 엘리베이터는 B동 안에서만 탈 수 있습니다. 수영장 문은 보행로 끝에 있습니다."],
   gateC:['Walk straight across the courtyard toward the clock tower.','直穿庭院，朝钟楼走。','Traversez la cour tout droit vers l’horloge.','중정을 가로질러 시계탑을 향해 직진하세요.'],
   gateB:['Head right across the courtyard to the short canopy beside B.','向右穿过庭院，前往 B 楼旁的玻璃雨棚。','Traversez la cour à droite vers l’auvent de B.','중정 오른쪽으로 가서 B동 옆의 짧은 유리 지붕을 찾으세요.']
 })
 Object.assign(copyText,{
-  preview:['This uses the outdoor walk by Plaza on level 1 for trips between A and C. There is no crossing on level 2.','开启后，A 楼与 C 楼之间的路线将经过一楼广场旁的室外步道。二楼不相通。','Les trajets entre A et C passeront par le chemin extérieur de la Plaza au niveau 1. Il n’y a pas de passage au niveau 2.','A동과 C동 사이를 이동할 때 1층 플라자 옆 야외 통로를 이용합니다. 2층에는 연결 통로가 없습니다.'],
+  preview:["This skips only the third-floor bridge. You can still cross indoors on level 2 or walk outside on level 1.", "仅避开三楼连廊。您仍可通过二楼室内通道或一楼室外步道往返。", "Seule la passerelle du niveau 3 est évitée. Le passage intérieur au niveau 2 et le chemin extérieur au niveau 1 restent accessibles.", "3층 연결 통로만 제외합니다. 2층 실내 통로나 1층 야외 길로 이동할 수 있습니다."],
   aboutPreview:['Routes are calculated on this device. Use Route options to avoid the level 3 bridge when it is closed.','在本机计算路线。三楼连廊关闭时，可在路线选项中选择绕行。','Le calcul se fait sur cet appareil. Si la passerelle est fermée, vous pouvez l’éviter dans les options.','기기에서 경로를 계산합니다. 3층 연결 통로가 닫혀 있으면 경로 옵션에서 해당 통로를 제외하세요.'],
   note:['The Hongqiao buildings and outdoor paths are illustrations based on photos. Follow posted signs and staff guidance on campus.','虹桥校区的建筑与室外步道根据照片绘制，仅供参考。请以现场标识和教职员工的指引为准。','Le dessin du campus de Hongqiao s’inspire des photos. Suivez la signalétique et les consignes du personnel sur place.','홍차오 캠퍼스의 건물과 야외 길은 사진을 참고한 그림입니다. 현장 표지판과 교직원의 안내를 따라 주세요.']
+})
+
+Object.assign(copyText,{
+  "passageTag": [
+    "A–C passage · 2F",
+    "A–C 通道 · 2 楼",
+    "Passage A–C · Niv. 2",
+    "A–C 연결 통로 · 2층"
+  ],
+  "passageWalk": [
+    "Take the indoor passage above Plaza to {0}",
+    "从广场上方的二楼室内通道前往{0}",
+    "Rejoindre {0} par le passage au-dessus de la Plaza",
+    "플라자 위 2층 실내 통로를 따라 {0}으로 이동"
+  ],
+  "passageHall": [
+    "Follow the hall to the level 2 passage between A and C",
+    "沿走廊前往二楼 A–C 通道",
+    "Suivre le couloir vers le passage A–C au niveau 2",
+    "복도를 따라 A동과 C동을 잇는 2층 실내 통로로 이동"
+  ],
+  "gatePlaza": [
+    "Keep left of the clock tower and head for the wing between A and C.",
+    "走向钟楼左侧、A 楼和 C 楼之间的小楼。",
+    "Visez l’aile entre A et C, à gauche de l’horloge.",
+    "시계탑 왼쪽의 A동과 C동 사이 건물로 가세요."
+  ],
+  "plazaWalk": [
+    "Go up the short steps and enter Plaza under the glass bridge",
+    "登上几级台阶，从玻璃连廊下的门进入广场",
+    "Monter les marches et entrer dans la Plaza sous la passerelle vitrée",
+    "짧은 계단을 올라 유리 연결 통로 아래 플라자 문으로 들어가세요"
+  ],
+  "poolDoor": [
+    "Pool doors",
+    "泳池侧门",
+    "Accès piscine",
+    "수영장 출입문"
+  ],
+  "gatePool": [
+    "Turn right toward B and follow the covered walkway toward the sports field.",
+    "右转前往 B 楼，沿雨棚下的步道往运动场方向走。",
+    "Tournez à droite vers B et longez l’auvent en direction du terrain de sport.",
+    "오른쪽 B동에서 지붕이 있는 길을 따라 운동장 방향으로 가세요."
+  ],
+  "poolWalk": [
+    "Enter the pool through the glass doors at the field end of B’s canopy",
+    "从 B 楼雨棚靠近运动场一端的玻璃门进入泳池",
+    "Entrer par les portes vitrées au bout de l’auvent de B, côté terrain",
+    "B동 보행로 끝 운동장 쪽 유리문으로 들어가세요"
+  ],
+  "poolExit": [
+    "Leave through the pool doors and follow the covered walkway",
+    "从泳池侧门走出，沿雨棚下的步道前行",
+    "Sortir par les portes de la piscine et longer l’auvent",
+    "수영장 문으로 나와 지붕이 있는 길을 따라가세요"
+  ],
+  "gateStairs": [
+    "Turn left inside the gate and follow the near side of Building A.",
+    "进校门后左转，沿 A 楼靠校门的一侧走。",
+    "À gauche après le portail, longez la façade de A côté rue.",
+    "정문 안에서 왼쪽으로 돌아 A동의 정문 쪽 벽을 따라가세요."
+  ],
+  "outsideWalk": [
+    "Follow the path to the foot of A’s outdoor stairs",
+    "沿步道走到 A 楼室外楼梯下方",
+    "Suivre le chemin jusqu’à l’escalier extérieur de A",
+    "A동 야외 계단 아래까지 이동"
+  ],
+  "outdoorStairs": [
+    "Outdoor stairs",
+    "室外楼梯",
+    "Escalier extérieur",
+    "야외 계단"
+  ],
+  "glassStairs": [
+    "Glass stairs",
+    "玻璃楼梯",
+    "Escalier vitré",
+    "유리 계단"
+  ],
+  "glassDoor": [
+    "Glass stair door",
+    "楼梯间玻璃门",
+    "Porte vitrée",
+    "계단실 유리문"
+  ],
+  "glassWalk": [
+    "Continue along the landing and enter the glass stairwell at the end",
+    "沿平台直走，从尽头的玻璃门进入楼梯间",
+    "Traverser le palier et entrer dans l’escalier vitré au bout",
+    "계단참 끝 유리문을 통해 계단실로 들어가세요"
+  ],
+  "glassExit": [
+    "Go through the glass doors and follow the landing to the outdoor stairs",
+    "穿过玻璃门，沿平台走到室外楼梯",
+    "Franchir les portes vitrées et suivre le palier vers l’escalier extérieur",
+    "유리문을 나와 계단참을 따라 야외 계단으로 이동"
+  ],
+  "sideEntry": [
+    "Enter A through the double doors on the landing",
+    "从平台上的双开门进入 A 楼",
+    "Entrer dans A par la double porte du palier",
+    "계단참의 양문을 통해 A동으로 들어가세요"
+  ],
+  "sideExit": [
+    "Take the double doors out to the landing",
+    "从双开门走到室外平台",
+    "Sortir sur le palier par la double porte",
+    "양문을 통해 바깥 계단참으로 나가세요"
+  ],
+  "shopWalk": [
+    "Follow the lower-level hallway past the turn for A010",
+    "沿地下一层走廊经过通往 A010 的转角",
+    "Suivre le couloir du niveau inférieur au-delà du passage vers A010",
+    "지하층 복도에서 A010으로 가는 모퉁이를 지나가세요"
+  ],
+  "homeName": [
+    "Back to the homepage",
+    "返回首页",
+    "Retour à l’accueil",
+    "홈으로 돌아가기"
+  ],
+  "homeFirst": [
+    "Campus",
+    "校园",
+    "Plan du",
+    "캠퍼스"
+  ],
+  "homeLast": [
+    "Navigator",
+    "导航",
+    "campus",
+    "길찾기"
+  ],
+  "homeSubtitle": [
+    "Find rooms and get step-by-step directions across the SCIS Hongqiao campus.",
+    "查找虹桥校区的教室和设施，按楼层查看详细路线。",
+    "Trouvez une salle et suivez votre itinéraire pas à pas sur le campus de Hongqiao.",
+    "SCIS 홍차오 캠퍼스의 교실과 시설을 찾고 층별로 길 안내를 받아보세요."
+  ],
+  "exploreMap": [
+    "Explore 3D map",
+    "探索 3D 地图",
+    "Explorer le plan 3D",
+    "3D 지도 열기"
+  ],
+  "unavailableCount": [
+    "Unavailable",
+    "暂不可用",
+    "Indisponible",
+    "연결 안 됨"
+  ],
+  "savedCount": [
+    "Last known total",
+    "上次记录的总数",
+    "Dernier total connu",
+    "최근 확인한 누적 수"
+  ],
+  "localCount": [
+    "Visits on this device",
+    "本机访问次数",
+    "Visites sur cet appareil",
+    "이 기기 방문 수"
+  ],
+  "visitsHint": [
+    "One visit is counted each time someone opens the map with this button.",
+    "每次按下此按钮打开地图，访问次数增加一次。",
+    "Chaque ouverture du plan avec ce bouton compte pour une visite.",
+    "이 버튼으로 지도를 열 때마다 방문 수가 1씩 증가합니다."
+  ],
+  "madeBy": [
+    "A student project by",
+    "学生项目团队",
+    "Projet étudiant de",
+    "학생 제작"
+  ],
+  "mapGuide": [
+    "Map guide",
+    "使用指南",
+    "Mode d’emploi",
+    "지도 사용법"
+  ]
 })
 
 </script>
@@ -688,7 +1028,7 @@ Object.assign(copyText,{
 // type (t), original coordinates, routing order and links to adjacent places.
 // Keep a key unchanged when renaming a place. A physical two-way connection
 // requires a link in each direction.
-window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"level2":[5,40,18,60],"level3":[5,40,30,75],"level4":[5,45,25,75],"level5":[5,45,25,75]},"B":{"lowerLevel":[0,40,-80,-30],"level1":[0,40,-80,-30],"level3":[0,40,-80,-30]},"C":{"lowerLevel":[65,110,23,73],"level1":[65,110,23,73],"level2":[65,110,23,73],"level3":[65,110,23,73]},"Gate":{"level1":[-40,-20,-40,-20]}},nodes:[
+window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[-6,42,15,69],"level2":[-6,42,18,60],"level3":[-4,40,25,75],"level4":[-4,45,25,75],"level5":[-4,45,25,75]},"B":{"lowerLevel":[0,40,-80,-30],"level1":[0,40,-80,-30],"level3":[0,40,-80,-30]},"C":{"lowerLevel":[65,110,23,73],"level1":[52,110,23,73],"level2":[55,110,23,73],"level3":[55,110,23,73]},"Gate":{"level1":[-40,-20,-40,-20]}},nodes:[
   {"key":"A-classroom-A005@lowerLevel","b":"A","f":"lowerLevel","name":"A005","t":"classroom","xyz":[25,30,-6],"rank":126,"links":{"A-corr-corridor1-p3@lowerLevel":3.0}},
   {"key":"A-classroom-A008@lowerLevel","b":"A","f":"lowerLevel","name":"A008","t":"classroom","xyz":[25,50,-6],"rank":23,"links":{"A-corr-corridor1-p7@lowerLevel":3.0}},
   {"key":"A-classroom-A010@lowerLevel","b":"A","f":"lowerLevel","name":"A010","t":"classroom","xyz":[15,50,-6],"rank":173,"links":{"A-corr-corridor2-p1@lowerLevel":5.0}},
@@ -702,7 +1042,7 @@ window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"l
   {"key":"A-corr-corridor1-p5@lowerLevel","b":"A","f":"lowerLevel","name":"corridor1-p5","t":"corridor","xyz":[22,40,-6],"rank":106,"links":{"A-corr-corridor1-p4@lowerLevel":5.0,"A-corr-corridor1-p6@lowerLevel":5.0}},
   {"key":"A-corr-corridor1-p6@lowerLevel","b":"A","f":"lowerLevel","name":"corridor1-p6","t":"corridor","xyz":[22,45,-6],"rank":200,"links":{"A-corr-corridor1-p5@lowerLevel":5.0,"A-corr-corridor1-p7@lowerLevel":5.0,"A-corr-corridor2-p2@lowerLevel":2.0}},
   {"key":"A-corr-corridor1-p7@lowerLevel","b":"A","f":"lowerLevel","name":"corridor1-p7","t":"corridor","xyz":[22,50,-6],"rank":102,"links":{"A-corr-corridor1-p6@lowerLevel":5.0,"A-classroom-A008@lowerLevel":3.0,"A-classroom-PRACTICE@lowerLevel":2.0}},
-  {"key":"A-corr-corridor2-p0@lowerLevel","b":"A","f":"lowerLevel","name":"corridor2-p0","t":"corridor","xyz":[10,45,-6],"rank":110,"links":{"A-corr-corridor2-p1@lowerLevel":5.0}},
+  {"key":"A-corr-corridor2-p0@lowerLevel","b":"A","f":"lowerLevel","name":"corridor2-p0","t":"corridor","xyz":[10,45,-6],"rank":110,"links":{"A-corr-corridor2-p1@lowerLevel":5.0,"A-corr-shopHall-p0@lowerLevel":12}},
   {"key":"A-corr-corridor2-p1@lowerLevel","b":"A","f":"lowerLevel","name":"corridor2-p1","t":"corridor","xyz":[15,45,-6],"rank":333,"links":{"A-corr-corridor2-p0@lowerLevel":5.0,"A-corr-corridor2-p2@lowerLevel":5.0,"A-classroom-A010@lowerLevel":5.0}},
   {"key":"A-corr-corridor2-p2@lowerLevel","b":"A","f":"lowerLevel","name":"corridor2-p2","t":"corridor","xyz":[20,45,-6],"rank":87,"links":{"A-corr-corridor2-p1@lowerLevel":5.0,"A-corr-corridor2-p3@lowerLevel":5.0,"A-corr-corridor1-p6@lowerLevel":2.0}},
   {"key":"A-corr-corridor2-p3@lowerLevel","b":"A","f":"lowerLevel","name":"corridor2-p3","t":"corridor","xyz":[25,45,-6],"rank":30,"links":{"A-corr-corridor2-p2@lowerLevel":5.0,"A-corr-corridor2-p4@lowerLevel":5.0}},
@@ -710,7 +1050,7 @@ window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"l
   {"key":"A-corr-corridor2-p5@lowerLevel","b":"A","f":"lowerLevel","name":"corridor2-p5","t":"corridor","xyz":[35,45,-6],"rank":75,"links":{"A-corr-corridor2-p4@lowerLevel":5.0}},
   {"key":"A-classroom-CAFE@level1","b":"A","f":"level1","name":"CAFE","t":"classroom","xyz":[10,30,-3],"rank":337,"links":{"A-corr-mainCorridor-p0@level1":15.620499351813308}},
   {"key":"A-classroom-WELCOMECENTER@level1","b":"A","f":"level1","name":"WELCOMECENTER","t":"classroom","xyz":[22,40,-3],"rank":71,"links":{"A-corr-mainCorridor-p0@level1":20.0}},
-  {"key":"A-classroom-ENTRANCE@level1","b":"A","f":"level1","name":"ENTRANCE","t":"classroom","xyz":[22,18,-3],"rank":143,"links":{"A-corr-mainCorridor-p0@level1":2.0,"Gate-classroom-Main Gate@level1":55,"B-classroom-B ENTRANCE@level1":59}},
+  {"key":"A-classroom-ENTRANCE@level1","b":"A","f":"level1","name":"ENTRANCE","t":"classroom","xyz":[22,18,-3],"rank":143,"links":{"A-corr-mainCorridor-p0@level1":2.0,"Gate-classroom-Main Gate@level1":55,"B-classroom-B ENTRANCE@level1":59,"B-corr-poolDoors-p0@level1":70}},
   {"key":"A-stair-Stairs1@level1","b":"A","f":"level1","name":"Stairs1","t":"stair","xyz":[40,20,-3],"rank":142,"links":{"A-corr-mainCorridor-p4@level1":2.0,"A-stair-Stairs1@lowerLevel":56.57583690279023,"A-stair-Stairs1@level2":82.07106781186548}},
   {"key":"A-corr-mainCorridor-p0@level1","b":"A","f":"level1","name":"mainCorridor-p0","t":"corridor","xyz":[22,20,-3],"rank":303,"links":{"A-corr-mainCorridor-p1@level1":5.0,"A-classroom-CAFE@level1":15.620499351813308,"A-classroom-WELCOMECENTER@level1":20.0,"A-classroom-ENTRANCE@level1":2.0}},
   {"key":"A-corr-mainCorridor-p1@level1","b":"A","f":"level1","name":"mainCorridor-p1","t":"corridor","xyz":[27,20,-3],"rank":315,"links":{"A-corr-mainCorridor-p0@level1":5.0,"A-corr-mainCorridor-p2@level1":5.0}},
@@ -725,20 +1065,20 @@ window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"l
   {"key":"A-classroom-A204@level2","b":"A","f":"level2","name":"A204","t":"classroom","xyz":[30,30,2],"rank":159,"links":{"A-corr-corridor2-p4@level2":8.0}},
   {"key":"A-classroom-A210@level2","b":"A","f":"level2","name":"A210","t":"classroom","xyz":[15,30,2],"rank":11,"links":{"A-corr-corridor2-p4@level2":7.0}},
   {"key":"A-classroom-A202@level2","b":"A","f":"level2","name":"A202","t":"classroom","xyz":[10,20,2],"rank":207,"links":{"A-corr-corridor2-p6@level2":12.0}},
-  {"key":"A-stair-Stairs1@level2","b":"A","f":"level2","name":"Stairs1","t":"stair","xyz":[35,20,2],"rank":302,"links":{"A-corr-corridor2-p6@level2":13.0,"A-stair-Stairs1@level1":82.07106781186548,"A-stair-Stairs1@level3":87.24744871391589}},
-  {"key":"A-corr-corridor1-p0@level2","b":"A","f":"level2","name":"corridor1-p0","t":"corridor","xyz":[10,45,2],"rank":121,"links":{"A-corr-corridor1-p1@level2":5.0}},
+  {"key":"A-stair-Stairs1@level2","b":"A","f":"level2","name":"Stairs1","t":"stair","xyz":[35,20,2],"rank":302,"links":{"A-corr-corridor2-p6@level2":13.0,"A-stair-Stairs1@level1":82.07106781186548,"A-stair-Stairs1@level3":87.24744871391589,"A-corr-connectToBuildingC-p0@level2":7.1}},
+  {"key":"A-corr-corridor1-p0@level2","b":"A","f":"level2","name":"corridor1-p0","t":"corridor","xyz":[10,45,2],"rank":121,"links":{"A-corr-corridor1-p1@level2":5.0,"A-stair-StairsOutside@level2":18}},
   {"key":"A-corr-corridor1-p1@level2","b":"A","f":"level2","name":"corridor1-p1","t":"corridor","xyz":[15,45,2],"rank":298,"links":{"A-corr-corridor1-p0@level2":5.0,"A-corr-corridor1-p2@level2":5.0,"A-classroom-A208@level2":5.0}},
   {"key":"A-corr-corridor1-p2@level2","b":"A","f":"level2","name":"corridor1-p2","t":"corridor","xyz":[20,45,2],"rank":245,"links":{"A-corr-corridor1-p1@level2":5.0,"A-corr-corridor1-p3@level2":5.0,"A-corr-corridor2-p1@level2":2.0}},
   {"key":"A-corr-corridor1-p3@level2","b":"A","f":"level2","name":"corridor1-p3","t":"corridor","xyz":[25,45,2],"rank":157,"links":{"A-corr-corridor1-p2@level2":5.0,"A-corr-corridor1-p4@level2":5.0}},
   {"key":"A-corr-corridor1-p4@level2","b":"A","f":"level2","name":"corridor1-p4","t":"corridor","xyz":[30,45,2],"rank":202,"links":{"A-corr-corridor1-p3@level2":5.0,"A-corr-corridor1-p5@level2":5.0,"A-classroom-A205@level2":5.0}},
-  {"key":"A-corr-corridor1-p5@level2","b":"A","f":"level2","name":"corridor1-p5","t":"corridor","xyz":[35,45,2],"rank":176,"links":{"A-corr-corridor1-p4@level2":5.0}},
+  {"key":"A-corr-corridor1-p5@level2","b":"A","f":"level2","name":"corridor1-p5","t":"corridor","xyz":[35,45,2],"rank":176,"links":{"A-corr-corridor1-p4@level2":5.0,"A-corr-connectToBuildingC-p0@level2":27}},
   {"key":"A-corr-corridor2-p0@level2","b":"A","f":"level2","name":"corridor2-p0","t":"corridor","xyz":[22,50,2],"rank":259,"links":{"A-corr-corridor2-p1@level2":5.0,"A-classroom-A206@level2":3.0,"A-classroom-A207@level2":2.0}},
   {"key":"A-corr-corridor2-p1@level2","b":"A","f":"level2","name":"corridor2-p1","t":"corridor","xyz":[22,45,2],"rank":17,"links":{"A-corr-corridor2-p0@level2":5.0,"A-corr-corridor2-p2@level2":5.0,"A-corr-corridor1-p2@level2":2.0}},
   {"key":"A-corr-corridor2-p2@level2","b":"A","f":"level2","name":"corridor2-p2","t":"corridor","xyz":[22,40,2],"rank":113,"links":{"A-corr-corridor2-p1@level2":5.0,"A-corr-corridor2-p3@level2":5.0}},
   {"key":"A-corr-corridor2-p3@level2","b":"A","f":"level2","name":"corridor2-p3","t":"corridor","xyz":[22,35,2],"rank":219,"links":{"A-corr-corridor2-p2@level2":5.0,"A-corr-corridor2-p4@level2":5.0}},
   {"key":"A-corr-corridor2-p4@level2","b":"A","f":"level2","name":"corridor2-p4","t":"corridor","xyz":[22,30,2],"rank":253,"links":{"A-corr-corridor2-p3@level2":5.0,"A-corr-corridor2-p5@level2":5.0,"A-classroom-A203@level2":3.0,"A-classroom-A204@level2":8.0,"A-classroom-A210@level2":7.0}},
   {"key":"A-corr-corridor2-p5@level2","b":"A","f":"level2","name":"corridor2-p5","t":"corridor","xyz":[22,25,2],"rank":225,"links":{"A-corr-corridor2-p4@level2":5.0,"A-corr-corridor2-p6@level2":5.0}},
-  {"key":"A-corr-corridor2-p6@level2","b":"A","f":"level2","name":"corridor2-p6","t":"corridor","xyz":[22,20,2],"rank":31,"links":{"A-corr-corridor2-p5@level2":5.0,"A-classroom-A202@level2":12.0,"A-stair-Stairs1@level2":13.0}},
+  {"key":"A-corr-corridor2-p6@level2","b":"A","f":"level2","name":"corridor2-p6","t":"corridor","xyz":[22,20,2],"rank":31,"links":{"A-corr-corridor2-p5@level2":5.0,"A-classroom-A202@level2":12.0,"A-stair-Stairs1@level2":13.0,"A-stair-StairsGlass@level2":27}},
   {"key":"A-classroom-A303@level3","b":"A","f":"level3","name":"A303","t":"classroom","xyz":[10,60,7],"rank":132,"links":{"A-corr-mainCorridor-p0@level3":5.0}},
   {"key":"A-classroom-A304@level3","b":"A","f":"level3","name":"A304","t":"classroom","xyz":[20,60,7],"rank":129,"links":{"A-corr-mainCorridor-p2@level3":5.0}},
   {"key":"A-classroom-A305@level3","b":"A","f":"level3","name":"A305","t":"classroom","xyz":[30,60,7],"rank":101,"links":{"A-corr-mainCorridor-p4@level3":5.0}},
@@ -761,7 +1101,7 @@ window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"l
   {"key":"A-corr-corridor2-p3@level3","b":"A","f":"level3","name":"corridor2-p3","t":"corridor","xyz":[25,45,7],"rank":220,"links":{"A-corr-corridor2-p2@level3":5.0,"A-corr-corridor2-p4@level3":5.0}},
   {"key":"A-corr-corridor2-p4@level3","b":"A","f":"level3","name":"corridor2-p4","t":"corridor","xyz":[25,40,7],"rank":72,"links":{"A-corr-corridor2-p3@level3":5.0,"A-corr-corridor2-p5@level3":5.0,"A-classroom-A306@level3":5.0,"A-classroom-A308@level3":10.0}},
   {"key":"A-corr-corridor2-p5@level3","b":"A","f":"level3","name":"corridor2-p5","t":"corridor","xyz":[25,35,7],"rank":35,"links":{"A-corr-corridor2-p4@level3":5.0,"A-corr-corridor2-p6@level3":5.0}},
-  {"key":"A-corr-corridor2-p6@level3","b":"A","f":"level3","name":"corridor2-p6","t":"corridor","xyz":[25,30,7],"rank":339,"links":{"A-corr-corridor2-p5@level3":5.0,"A-classroom-A307@level3":10.0,"A-classroom-A310@level3":15.0,"A-stair-Stairs1@level3":5.0}},
+  {"key":"A-corr-corridor2-p6@level3","b":"A","f":"level3","name":"corridor2-p6","t":"corridor","xyz":[25,30,7],"rank":339,"links":{"A-corr-corridor2-p5@level3":5.0,"A-classroom-A307@level3":10.0,"A-classroom-A310@level3":15.0,"A-stair-Stairs1@level3":5.0,"A-corr-glassHall-p0@level3":15}},
   {"key":"A-classroom-A403@level4","b":"A","f":"level4","name":"A403","t":"classroom","xyz":[10,60,12],"rank":209,"links":{"A-corr-corridor1-p0@level4":5.0}},
   {"key":"A-classroom-A404@level4","b":"A","f":"level4","name":"A404","t":"classroom","xyz":[15,60,12],"rank":292,"links":{"A-corr-corridor1-p1@level4":5.0}},
   {"key":"A-classroom-A405@level4","b":"A","f":"level4","name":"A405","t":"classroom","xyz":[20,60,12],"rank":138,"links":{"A-corr-corridor1-p2@level4":5.0}},
@@ -789,8 +1129,8 @@ window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"l
   {"key":"A-corr-corridor2-p3@level4","b":"A","f":"level4","name":"corridor2-p3","t":"corridor","xyz":[27,45,12],"rank":43,"links":{"A-corr-corridor2-p2@level4":5.0,"A-corr-corridor2-p4@level4":5.0}},
   {"key":"A-corr-corridor2-p4@level4","b":"A","f":"level4","name":"corridor2-p4","t":"corridor","xyz":[27,40,12],"rank":70,"links":{"A-corr-corridor2-p3@level4":5.0,"A-corr-corridor2-p5@level4":5.0,"A-classroom-A414@level4":15.0,"A-classroom-A413@level4":11.0,"A-classroom-A412@level4":7.0,"A-classroom-A410@level4":3.0,"A-classroom-A409@level4":8.0}},
   {"key":"A-corr-corridor2-p5@level4","b":"A","f":"level4","name":"corridor2-p5","t":"corridor","xyz":[27,35,12],"rank":236,"links":{"A-corr-corridor2-p4@level4":5.0,"A-corr-corridor2-p6@level4":5.0}},
-  {"key":"A-corr-corridor2-p6@level4","b":"A","f":"level4","name":"corridor2-p6","t":"corridor","xyz":[27,30,12],"rank":300,"links":{"A-corr-corridor2-p5@level4":5.0,"A-classroom-A415@level4":15.0,"A-classroom-A411@level4":10.0,"A-stair-Stairs1@level4":3.0}},
-  {"key":"A-classroom-US Gym@level5","b":"A","f":"level5","name":"US Gym","t":"classroom","xyz":[10,30,17],"rank":214,"links":{"A-corr-corridor1-p0@level5":25.0}},
+  {"key":"A-corr-corridor2-p6@level4","b":"A","f":"level4","name":"corridor2-p6","t":"corridor","xyz":[27,30,12],"rank":300,"links":{"A-corr-corridor2-p5@level4":5.0,"A-classroom-A415@level4":15.0,"A-classroom-A411@level4":10.0,"A-stair-Stairs1@level4":3.0,"A-corr-glassHall-p0@level4":17}},
+  {"key":"A-classroom-US Gym@level5","b":"A","f":"level5","name":"US Gym","t":"classroom","xyz":[10,30,17],"rank":214,"links":{"A-corr-corridor1-p0@level5":25.0,"A-corr-glassHall-p0@level5":1}},
   {"key":"A-stair-Stairs1@level5","b":"A","f":"level5","name":"Stairs1","t":"stair","xyz":[30,30,17],"rank":54,"links":{"A-corr-corridor1-p4@level5":25.0,"A-stair-Stairs1@level4":80.0}},
   {"key":"A-corr-corridor1-p0@level5","b":"A","f":"level5","name":"corridor1-p0","t":"corridor","xyz":[10,55,17],"rank":307,"links":{"A-corr-corridor1-p1@level5":5.0,"A-classroom-US Gym@level5":25.0}},
   {"key":"A-corr-corridor1-p1@level5","b":"A","f":"level5","name":"corridor1-p1","t":"corridor","xyz":[15,55,17],"rank":130,"links":{"A-corr-corridor1-p0@level5":5.0,"A-corr-corridor1-p2@level5":5.0}},
@@ -816,7 +1156,7 @@ window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"l
   {"key":"B-corr-corridor1-p1@level1","b":"B","f":"level1","name":"corridor1-p1","t":"corridor","xyz":[22,-65,-3],"rank":252,"links":{"B-corr-corridor1-p0@level1":5.0,"B-corr-corridor1-p2@level1":5.0}},
   {"key":"B-corr-corridor1-p2@level1","b":"B","f":"level1","name":"corridor1-p2","t":"corridor","xyz":[22,-60,-3],"rank":195,"links":{"B-corr-corridor1-p1@level1":5.0,"B-corr-corridor1-p3@level1":5.0,"B-stair-StairsB1@level1":13.0,"B-stair-StairsB2@level1":17.0,"B-elevator-ElevatorB1@level1":9.0}},
   {"key":"B-corr-corridor1-p3@level1","b":"B","f":"level1","name":"corridor1-p3","t":"corridor","xyz":[22,-55,-3],"rank":229,"links":{"B-corr-corridor1-p2@level1":5.0,"B-corr-corridor1-p4@level1":5.0}},
-  {"key":"B-corr-corridor1-p4@level1","b":"B","f":"level1","name":"corridor1-p4","t":"corridor","xyz":[22,-50,-3],"rank":9,"links":{"B-corr-corridor1-p3@level1":5.0,"B-classroom-B ENTRANCE@level1":20}},
+  {"key":"B-corr-corridor1-p4@level1","b":"B","f":"level1","name":"corridor1-p4","t":"corridor","xyz":[22,-50,-3],"rank":9,"links":{"B-corr-corridor1-p3@level1":5.0,"B-classroom-B ENTRANCE@level1":20,"B-corr-poolHall-p0@level1":16}},
   {"key":"B-classroom-THEATER@level3","b":"B","f":"level3","name":"THEATER","t":"classroom","xyz":[10,-70,2],"rank":62,"links":{"B-corr-corridor1-p0@level3":12.0}},
   {"key":"B-elevator-ElevatorB1@level3","b":"B","f":"level3","name":"ElevatorB1","t":"elevator","xyz":[31,-60,2],"rank":189,"links":{"B-elevator-ElevatorB1@level1":80.0,"B-corr-corridor1-p2@level3":9.0}},
   {"key":"B-stair-StairsB1@level3","b":"B","f":"level3","name":"StairsB1","t":"stair","xyz":[35,-60,2],"rank":241,"links":{"B-stair-StairsB1@level1":80.0,"B-corr-corridor1-p2@level3":13.0}},
@@ -870,7 +1210,7 @@ window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"l
   {"key":"C-corr-corridor3-p4@lowerLevel","b":"C","f":"lowerLevel","name":"corridor3-p4","t":"corridor","xyz":[68,40,-9],"rank":271,"links":{"C-corr-corridor3-p3@lowerLevel":5.0,"C-corr-corridor3-p5@lowerLevel":5.0,"C-classroom-C005@lowerLevel":2.8284271247461903,"C-classroom-C006@lowerLevel":4.47213595499958}},
   {"key":"C-corr-corridor3-p5@lowerLevel","b":"C","f":"lowerLevel","name":"corridor3-p5","t":"corridor","xyz":[68,35,-9],"rank":228,"links":{"C-corr-corridor3-p4@lowerLevel":5.0,"C-corr-corridor3-p6@lowerLevel":5.0,"C-classroom-C003@lowerLevel":2.23606797749979,"C-classroom-C004@lowerLevel":4.123105625617661}},
   {"key":"C-corr-corridor3-p6@lowerLevel","b":"C","f":"lowerLevel","name":"corridor3-p6","t":"corridor","xyz":[68,30,-9],"rank":140,"links":{"C-corr-corridor3-p5@lowerLevel":5.0,"C-classroom-C001@lowerLevel":4.47213595499958,"C-classroom-C002@lowerLevel":5.656854249492381,"C-stair-Stairs5@lowerLevel":4.0}},
-  {"key":"C-classroom-PLAZA@level1","b":"C","f":"level1","name":"PLAZA","t":"classroom","xyz":[66,68,-3],"rank":152,"links":{"C-corr-corridor3-p0@level1":8.246211251235321,"C-corr-plazaDoors-p0@level1":3}},
+  {"key":"C-classroom-PLAZA@level1","b":"C","f":"level1","name":"PLAZA","t":"classroom","xyz":[59,67,-3],"rank":152,"links":{"C-corr-corridor3-p0@level1":11,"C-corr-plazaDoors-p0@level1":5}},
   {"key":"C-classroom-C109@level1","b":"C","f":"level1","name":"C109","t":"classroom","xyz":[72,60,-3],"rank":6,"links":{"C-corr-corridor1-p1@level1":2.8284271247461903}},
   {"key":"C-classroom-C111@level1","b":"C","f":"level1","name":"C111","t":"classroom","xyz":[77,60,-3],"rank":25,"links":{"C-corr-corridor1-p2@level1":2.8284271247461903}},
   {"key":"C-classroom-C113@level1","b":"C","f":"level1","name":"C113","t":"classroom","xyz":[82,60,-3],"rank":317,"links":{"C-corr-corridor1-p3@level1":2.8284271247461903}},
@@ -907,7 +1247,7 @@ window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"l
   {"key":"C-corr-corridor2-p4@level1","b":"C","f":"level1","name":"corridor2-p4","t":"corridor","xyz":[97,40,-3],"rank":7,"links":{"C-corr-corridor2-p3@level1":5.0,"C-corr-corridor2-p5@level1":5.0,"C-classroom-C131@level1":3.0,"C-classroom-C134@level1":7.0}},
   {"key":"C-corr-corridor2-p5@level1","b":"C","f":"level1","name":"corridor2-p5","t":"corridor","xyz":[97,35,-3],"rank":329,"links":{"C-corr-corridor2-p4@level1":5.0,"C-corr-corridor2-p6@level1":5.0}},
   {"key":"C-corr-corridor2-p6@level1","b":"C","f":"level1","name":"corridor2-p6","t":"corridor","xyz":[97,30,-3],"rank":320,"links":{"C-corr-corridor2-p5@level1":5.0,"C-classroom-C133@level1":3.605551275463989,"C-classroom-C135@level1":6.708203932499369,"C-classroom-C138@level1":9.219544457292887,"C-stair-Stairs2@level1":4.123105625617661}},
-  {"key":"C-corr-corridor3-p0@level1","b":"C","f":"level1","name":"corridor3-p0","t":"corridor","xyz":[68,60,-3],"rank":53,"links":{"C-corr-corridor3-p1@level1":5.0,"C-corr-corridor1-p0@level1":2.8284271247461903,"C-corr-corridor1-p1@level1":2.8284271247461903,"C-classroom-PLAZA@level1":8.246211251235321,"C-stair-Stairs3@level1":0.0}},
+  {"key":"C-corr-corridor3-p0@level1","b":"C","f":"level1","name":"corridor3-p0","t":"corridor","xyz":[68,60,-3],"rank":53,"links":{"C-corr-corridor3-p1@level1":5.0,"C-corr-corridor1-p0@level1":2.8284271247461903,"C-corr-corridor1-p1@level1":2.8284271247461903,"C-classroom-PLAZA@level1":11,"C-stair-Stairs3@level1":0.0}},
   {"key":"C-corr-corridor3-p1@level1","b":"C","f":"level1","name":"corridor3-p1","t":"corridor","xyz":[68,55,-3],"rank":164,"links":{"C-corr-corridor3-p0@level1":5.0,"C-corr-corridor3-p2@level1":5.0}},
   {"key":"C-corr-corridor3-p2@level1","b":"C","f":"level1","name":"corridor3-p2","t":"corridor","xyz":[68,50,-3],"rank":57,"links":{"C-corr-corridor3-p1@level1":5.0,"C-classroom-C112@level1":9.219544457292887,"C-corr-clockLobby-p0@level1":2}},
   {"key":"C-corr-corridor3-p3@level1","b":"C","f":"level1","name":"corridor3-p3","t":"corridor","xyz":[68,45,-3],"rank":301,"links":{"C-corr-corridor3-p4@level1":5.0,"C-corr-clockLobby-p0@level1":3}},
@@ -955,7 +1295,7 @@ window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"l
   {"key":"C-corr-corridor2-p4@level2","b":"C","f":"level2","name":"corridor2-p4","t":"corridor","xyz":[97,40,2],"rank":179,"links":{"C-corr-corridor2-p3@level2":5.0,"C-corr-corridor2-p5@level2":5.0,"C-classroom-C231@level2":3.0,"C-classroom-C234@level2":7.0}},
   {"key":"C-corr-corridor2-p5@level2","b":"C","f":"level2","name":"corridor2-p5","t":"corridor","xyz":[97,35,2],"rank":48,"links":{"C-corr-corridor2-p4@level2":5.0,"C-corr-corridor2-p6@level2":5.0}},
   {"key":"C-corr-corridor2-p6@level2","b":"C","f":"level2","name":"corridor2-p6","t":"corridor","xyz":[97,30,2],"rank":330,"links":{"C-corr-corridor2-p5@level2":5.0,"C-classroom-C235@level2":5.0,"C-classroom-C238@level2":8.06225774829855,"C-stair-Stairs2@level2":4.123105625617661}},
-  {"key":"C-corr-corridor3-p0@level2","b":"C","f":"level2","name":"corridor3-p0","t":"corridor","xyz":[68,60,2],"rank":115,"links":{"C-corr-corridor3-p1@level2":5.0,"C-corr-corridor1-p0@level2":2.8284271247461903,"C-corr-corridor1-p1@level2":2.8284271247461903,"C-classroom-C211@level2":0.0,"C-stair-Stairs3@level2":0.0}},
+  {"key":"C-corr-corridor3-p0@level2","b":"C","f":"level2","name":"corridor3-p0","t":"corridor","xyz":[68,60,2],"rank":115,"links":{"C-corr-corridor3-p1@level2":5.0,"C-corr-corridor1-p0@level2":2.8284271247461903,"C-corr-corridor1-p1@level2":2.8284271247461903,"C-classroom-C211@level2":0.0,"C-stair-Stairs3@level2":0.0,"C-corr-wingHall-p0@level2":3}},
   {"key":"C-corr-corridor3-p1@level2","b":"C","f":"level2","name":"corridor3-p1","t":"corridor","xyz":[68,55,2],"rank":118,"links":{"C-corr-corridor3-p0@level2":5.0,"C-corr-corridor3-p2@level2":5.0}},
   {"key":"C-corr-corridor3-p2@level2","b":"C","f":"level2","name":"corridor3-p2","t":"corridor","xyz":[68,50,2],"rank":216,"links":{"C-corr-corridor3-p1@level2":5.0,"C-corr-corridor3-p3@level2":5.0,"C-classroom-C218@level2":9.219544457292887,"C-classroom-C207@level2":2.8284271247461903}},
   {"key":"C-corr-corridor3-p3@level2","b":"C","f":"level2","name":"corridor3-p3","t":"corridor","xyz":[68,45,2],"rank":188,"links":{"C-corr-corridor3-p2@level2":5.0,"C-corr-corridor3-p4@level2":5.0}},
@@ -979,7 +1319,7 @@ window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"l
   {"key":"C-stair-Stairs3@level3","b":"C","f":"level3","name":"Stairs3","t":"stair","xyz":[68,60,7],"rank":340,"links":{"C-stair-Stairs3@level2":80.0,"C-corr-mainCorridor-p1@level3":5.385164807134504}},
   {"key":"C-stair-Stairs4@level3","b":"C","f":"level3","name":"Stairs4","t":"stair","xyz":[98,60,7],"rank":24,"links":{"C-stair-Stairs4@level2":80.0,"C-corr-corridor2-p0@level3":1.0}},
   {"key":"C-stair-Stairs5@level3","b":"C","f":"level3","name":"Stairs5","t":"stair","xyz":[68,26,7],"rank":171,"links":{"C-stair-Stairs5@level2":80.0,"C-corr-mainCorridor-p1@level3":29.068883707497267}},
-  {"key":"C-corr-mainCorridor-p0@level3","b":"C","f":"level3","name":"mainCorridor-p0","t":"corridor","xyz":[65,55,7],"rank":56,"links":{"C-corr-mainCorridor-p1@level3":5.0,"C-corr-connectToBuildingA-p0@level3":8}},
+  {"key":"C-corr-mainCorridor-p0@level3","b":"C","f":"level3","name":"mainCorridor-p0","t":"corridor","xyz":[65,55,7],"rank":56,"links":{"C-corr-mainCorridor-p1@level3":5.0,"C-corr-wingHall-p0@level3":7}},
   {"key":"C-corr-mainCorridor-p1@level3","b":"C","f":"level3","name":"mainCorridor-p1","t":"corridor","xyz":[70,55,7],"rank":233,"links":{"C-corr-mainCorridor-p0@level3":5.0,"C-corr-mainCorridor-p2@level3":5.0,"C-classroom-C311@level3":5.0,"C-classroom-Lower School Gym@level3":29.068883707497267,"C-stair-Stairs3@level3":5.385164807134504,"C-stair-Stairs5@level3":29.068883707497267}},
   {"key":"C-corr-mainCorridor-p2@level3","b":"C","f":"level3","name":"mainCorridor-p2","t":"corridor","xyz":[75,55,7],"rank":319,"links":{"C-corr-mainCorridor-p1@level3":5.0,"C-corr-mainCorridor-p3@level3":5.0,"C-classroom-C313@level3":5.0}},
   {"key":"C-corr-mainCorridor-p3@level3","b":"C","f":"level3","name":"mainCorridor-p3","t":"corridor","xyz":[80,55,7],"rank":136,"links":{"C-corr-mainCorridor-p2@level3":5.0,"C-corr-mainCorridor-p4@level3":5.0}},
@@ -994,14 +1334,33 @@ window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"l
   {"key":"C-corr-corridor2-p4@level3","b":"C","f":"level3","name":"corridor2-p4","t":"corridor","xyz":[97,40,7],"rank":107,"links":{"C-corr-corridor2-p3@level3":5.0,"C-corr-corridor2-p5@level3":5.0,"C-classroom-C322@level3":7.280109889280518,"C-classroom-C323@level3":3.605551275463989}},
   {"key":"C-corr-corridor2-p5@level3","b":"C","f":"level3","name":"corridor2-p5","t":"corridor","xyz":[97,35,7],"rank":190,"links":{"C-corr-corridor2-p4@level3":5.0,"C-corr-corridor2-p6@level3":5.0,"C-classroom-C324@level3":7.0710678118654755,"C-classroom-C325@level3":3.1622776601683795}},
   {"key":"C-corr-corridor2-p6@level3","b":"C","f":"level3","name":"corridor2-p6","t":"corridor","xyz":[97,30,7],"rank":311,"links":{"C-corr-corridor2-p5@level3":5.0,"C-classroom-C326@level3":8.06225774829855,"C-classroom-C327@level3":5.0,"C-stair-Stairs2@level3":4.123105625617661}},
-  {"key":"Gate-classroom-Main Gate@level1","b":"Gate","f":"level1","name":"Main Gate","t":"classroom","xyz":[-30,-30,-3],"rank":95,"links":{"A-classroom-ENTRANCE@level1":55,"B-classroom-B ENTRANCE@level1":52,"C-classroom-C ENTRANCE@level1":69}},
+  {"key":"Gate-classroom-Main Gate@level1","b":"Gate","f":"level1","name":"Main Gate","t":"classroom","xyz":[-30,-30,-3],"rank":95,"links":{"A-classroom-ENTRANCE@level1":55,"B-classroom-B ENTRANCE@level1":52,"C-classroom-C ENTRANCE@level1":69,"C-corr-plazaDoors-p0@level1":73,"B-corr-poolDoors-p0@level1":72,"A-stair-StairsOutside@level1":77}},
   {"key":"B-classroom-B ENTRANCE@level1","b":"B","f":"level1","name":"B ENTRANCE","t":"classroom","xyz":[22,-30,-3],"rank":806,"links":{"Gate-classroom-Main Gate@level1":52,"A-classroom-ENTRANCE@level1":59,"C-classroom-C ENTRANCE@level1":50,"B-corr-corridor1-p4@level1":20}},
-  {"key":"C-classroom-C ENTRANCE@level1","b":"C","f":"level1","name":"C ENTRANCE","t":"classroom","xyz":[65,48,-3],"rank":807,"links":{"Gate-classroom-Main Gate@level1":69,"B-classroom-B ENTRANCE@level1":50,"C-corr-clockLobby-p0@level1":3}},
+  {"key":"C-classroom-C ENTRANCE@level1","b":"C","f":"level1","name":"C ENTRANCE","t":"classroom","xyz":[65,48,-3],"rank":807,"links":{"Gate-classroom-Main Gate@level1":69,"B-classroom-B ENTRANCE@level1":50,"C-corr-clockLobby-p0@level1":3,"B-corr-poolDoors-p0@level1":32}},
   {"key":"C-corr-clockLobby-p0@level1","b":"C","f":"level1","name":"clockLobby-p0","t":"corridor","xyz":[68,48,-3],"rank":808,"links":{"C-classroom-C ENTRANCE@level1":3,"C-corr-corridor3-p2@level1":2,"C-corr-corridor3-p3@level1":3}},
   {"key":"A-classroom-A PLAZA DOOR@level1","b":"A","f":"level1","name":"A PLAZA DOOR","t":"classroom","xyz":[40,16,-3],"rank":809,"links":{"A-corr-mainCorridor-p4@level1":4.5,"C-corr-plazaDoors-p0@level1":15}},
-  {"key":"C-corr-plazaDoors-p0@level1","b":"C","f":"level1","name":"plazaDoors-p0","t":"corridor","xyz":[65,68,-3],"rank":810,"links":{"A-classroom-A PLAZA DOOR@level1":15,"C-classroom-PLAZA@level1":3}},
+  {"key":"C-corr-plazaDoors-p0@level1","b":"C","f":"level1","name":"plazaDoors-p0","t":"corridor","xyz":[52,67,-3],"rank":810,"links":{"A-classroom-A PLAZA DOOR@level1":15,"C-classroom-PLAZA@level1":5,"Gate-classroom-Main Gate@level1":73}},
   {"key":"A-corr-connectToBuildingC-p0@level3","b":"A","f":"level3","name":"connectToBuildingC-p0","t":"corridor","xyz":[40,25,7],"rank":811,"links":{"A-corr-mainCorridor-p6@level3":27,"C-corr-connectToBuildingA-p0@level3":19}},
-  {"key":"C-corr-connectToBuildingA-p0@level3","b":"C","f":"level3","name":"connectToBuildingA-p0","t":"corridor","xyz":[65,63,7],"rank":812,"links":{"A-corr-connectToBuildingC-p0@level3":19,"C-corr-mainCorridor-p0@level3":8}}
+  {"key":"C-corr-connectToBuildingA-p0@level3","b":"C","f":"level3","name":"connectToBuildingA-p0","t":"corridor","xyz":[55,62,7],"rank":812,"links":{"A-corr-connectToBuildingC-p0@level3":19,"C-corr-wingHall-p0@level3":8}},
+  {"key":"A-corr-connectToBuildingC-p0@level2","b":"A","f":"level2","name":"connectToBuildingC-p0","t":"corridor","xyz":[42,19,2],"rank":813,"links":{"A-corr-corridor1-p5@level2":27,"C-corr-connectToBuildingA-p0@level2":18.2,"A-stair-Stairs1@level2":7.1}},
+  {"key":"C-corr-connectToBuildingA-p0@level2","b":"C","f":"level2","name":"connectToBuildingA-p0","t":"corridor","xyz":[55,62,2],"rank":814,"links":{"A-corr-connectToBuildingC-p0@level2":18.2,"C-corr-wingHall-p0@level2":8}},
+  {"key":"C-corr-wingHall-p0@level2","b":"C","f":"level2","name":"wingHall-p0","t":"corridor","xyz":[65,62,2],"rank":815,"links":{"C-corr-connectToBuildingA-p0@level2":8,"C-corr-corridor3-p0@level2":3}},
+  {"key":"C-corr-wingHall-p0@level3","b":"C","f":"level3","name":"wingHall-p0","t":"corridor","xyz":[65,62,7],"rank":816,"links":{"C-corr-connectToBuildingA-p0@level3":8,"C-corr-mainCorridor-p0@level3":7}},
+  {"key":"A-classroom-UNIFORM SHOP@lowerLevel","b":"A","f":"lowerLevel","name":"UNIFORM SHOP","t":"classroom","xyz":[15,57,-9],"rank":817,"links":{"A-corr-shopHall-p0@lowerLevel":5}},
+  {"key":"A-corr-shopHall-p0@lowerLevel","b":"A","f":"lowerLevel","name":"shopHall-p0","t":"corridor","xyz":[10,57,-9],"rank":818,"links":{"A-corr-corridor2-p0@lowerLevel":12,"A-classroom-UNIFORM SHOP@lowerLevel":5}},
+  {"key":"B-classroom-SWIMMING POOL@level1","b":"B","f":"level1","name":"SWIMMING POOL","t":"classroom","xyz":[38,-38,-3],"rank":819,"links":{"B-corr-poolDoors-p0@level1":7,"B-corr-poolHall-p0@level1":12}},
+  {"key":"B-corr-poolDoors-p0@level1","b":"B","f":"level1","name":"poolDoors-p0","t":"corridor","xyz":[39,-30,-3],"rank":820,"links":{"Gate-classroom-Main Gate@level1":72,"B-classroom-SWIMMING POOL@level1":7,"C-classroom-C ENTRANCE@level1":32,"A-classroom-ENTRANCE@level1":70}},
+  {"key":"B-corr-poolHall-p0@level1","b":"B","f":"level1","name":"poolHall-p0","t":"corridor","xyz":[38,-50,-3],"rank":821,"links":{"B-corr-corridor1-p4@level1":16,"B-classroom-SWIMMING POOL@level1":12}},
+  {"key":"A-stair-StairsOutside@level1","b":"A","f":"level1","name":"StairsOutside","t":"stair","xyz":[-6,69,-3],"rank":822,"links":{"Gate-classroom-Main Gate@level1":77,"A-stair-StairsOutside@level2":80}},
+  {"key":"A-stair-StairsOutside@level2","b":"A","f":"level2","name":"StairsOutside","t":"stair","xyz":[-6,52,2],"rank":823,"links":{"A-stair-StairsOutside@level1":80,"A-corr-glassDoors-p0@level2":14,"A-corr-corridor1-p0@level2":18}},
+  {"key":"A-corr-glassDoors-p0@level2","b":"A","f":"level2","name":"glassDoors-p0","t":"corridor","xyz":[-6,33,2],"rank":824,"links":{"A-stair-StairsOutside@level2":14,"A-stair-StairsGlass@level2":5}},
+  {"key":"A-stair-StairsGlass@level2","b":"A","f":"level2","name":"StairsGlass","t":"stair","xyz":[-4,26,2],"rank":825,"links":{"A-corr-glassDoors-p0@level2":5,"A-corr-corridor2-p6@level2":27,"A-stair-StairsGlass@level3":80}},
+  {"key":"A-stair-StairsGlass@level3","b":"A","f":"level3","name":"StairsGlass","t":"stair","xyz":[-4,26,7],"rank":826,"links":{"A-stair-StairsGlass@level2":80,"A-corr-glassHall-p0@level3":15,"A-stair-StairsGlass@level4":80}},
+  {"key":"A-corr-glassHall-p0@level3","b":"A","f":"level3","name":"glassHall-p0","t":"corridor","xyz":[10,30,7],"rank":827,"links":{"A-stair-StairsGlass@level3":15,"A-corr-corridor2-p6@level3":15}},
+  {"key":"A-stair-StairsGlass@level4","b":"A","f":"level4","name":"StairsGlass","t":"stair","xyz":[-4,26,12],"rank":828,"links":{"A-stair-StairsGlass@level3":80,"A-corr-glassHall-p0@level4":15,"A-stair-StairsGlass@level5":80}},
+  {"key":"A-corr-glassHall-p0@level4","b":"A","f":"level4","name":"glassHall-p0","t":"corridor","xyz":[10,30,12],"rank":829,"links":{"A-stair-StairsGlass@level4":15,"A-corr-corridor2-p6@level4":17}},
+  {"key":"A-stair-StairsGlass@level5","b":"A","f":"level5","name":"StairsGlass","t":"stair","xyz":[-4,26,17],"rank":830,"links":{"A-stair-StairsGlass@level4":80,"A-corr-glassHall-p0@level5":15}},
+  {"key":"A-corr-glassHall-p0@level5","b":"A","f":"level5","name":"glassHall-p0","t":"corridor","xyz":[10,30,17],"rank":831,"links":{"A-stair-StairsGlass@level5":15,"A-classroom-US Gym@level5":1}}
 ]};
 
 </script>
@@ -1009,7 +1368,7 @@ window.SCIS_MAP={planes:{"A":{"lowerLevel":[0,40,10,60],"level1":[3,42,15,55],"l
 /* Split the original graph path at changes of building and level. An intermediate
    landing is a floor to inspect, never an instruction to leave the stairs. */
 const transit=q=>q?.t==='stair'||q?.t==='elevator'
-const shaft=q=>t(q.t==='elevator'?'lift':'stairs')+' '+q.name.replace(/^(Stairs|Elevator)/,'')
+const shaft=q=>q.name==='StairsGlass'?t('glassStairs'):q.name==='StairsOutside'?t('outdoorStairs'):t(q.t==='elevator'?'lift':'stairs')+' '+q.name.replace(/^(Stairs|Elevator)/,'')
 const sameLevel=(a,b)=>!!a&&!!b&&a.b===b.b&&a.f===b.f
 const floorIndex=f=>f==='lowerLevel'?0:Number(f.slice(5))
 const shortLevel=f=>f==='lowerLevel'?(lang===3?'지하':lang===1?'地下':'LL'):floorIndex(f)+(lang===3?'층':lang===1?'楼':'F')
@@ -1047,29 +1406,53 @@ function cornerHints(leg){
   }
   return turns
 }
-const isBridge=q=>q?.name.startsWith('connectToBuilding')
+const isLink=q=>q?.name.startsWith('connectToBuilding')
+const isBridge=q=>isLink(q)&&q.f==='level3'
 const isPlazaDoor=q=>['A PLAZA DOOR','plazaDoors-p0'].includes(q?.name)
-const isThreshold=q=>isBridge(q)||isPlazaDoor(q)||['C ENTRANCE','B ENTRANCE','ENTRANCE'].includes(q?.name)
-const viaLabel=q=>isBridge(q)?t('bridgeTag'):isPlazaDoor(q)?t('plazaTag'):q.name==='C ENTRANCE'?t('clockTag'):text(q)
+const isPoolDoor=q=>q?.name==='poolDoors-p0'
+const isGlassDoor=q=>q?.name==='glassDoors-p0'
+const isOutsideStair=q=>q?.name==='StairsOutside'
+const isThreshold=q=>isLink(q)||isPlazaDoor(q)||isPoolDoor(q)||isGlassDoor(q)||isOutsideStair(q)||['C ENTRANCE','B ENTRANCE','ENTRANCE'].includes(q?.name)
+const linkTag=q=>isBridge(q)?'bridgeTag':'passageTag'
+const viaLabel=q=>isLink(q)?t(linkTag(q)):isPoolDoor(q)?t('poolDoor'):isGlassDoor(q)?t('glassDoor'):isPlazaDoor(q)?t('plazaShort'):q.name==='C ENTRANCE'?t('clockTag'):text(q)
 function crossing(a,b){
-  if(isBridge(a))return t('bridgeWalk',building(b.b))
-  if(isPlazaDoor(a))return t(b.b==='C'?'walkAC':'walkCA')
+  if(isLink(a))return t(isBridge(a)?'bridgeWalk':'passageWalk',building(b.b))
   if(b.b==='Gate')return t('toGate')
+  if(isPoolDoor(b))return t('poolWalk')
+  if(isOutsideStair(b))return t('outsideWalk')
+  if(a.b==='Gate'&&isPlazaDoor(b))return t('plazaWalk')
+  if(isPlazaDoor(a))return t(b.b==='C'?'walkAC':'walkCA')
   return t('to'+b.b)
+}
+function approach(q){
+  if(isPoolDoor(q))return t('gatePool')
+  if(isOutsideStair(q))return t('gateStairs')
+  if(isPlazaDoor(q))return t('gatePlaza')
+  return t('gate'+q.b)
+}
+function routeTag(r){
+  const path=r.path
+  const passage=path.find(isLink)
+  if(passage)return linkTag(passage)
+  if(path.some(isPoolDoor))return 'poolDoor'
+  if(path.some(isGlassDoor))return 'glassDoor'
+  if(path.some(isOutsideStair))return 'outdoorStairs'
+  if(path.some(q=>q.name==='plazaDoors-p0'))return path.some(q=>q.b==='A')?'plazaTag':'plazaShort'
+  if(path.some(q=>q.name==='C ENTRANCE')&&path.some(q=>q.b==='Gate'))return 'clockTag'
+  if(r.legs.some(l=>l.after&&l.after.b!==l.q.b&&l.q.b!=='Gate'&&l.after.b!=='Gate'))return 'across'
+  return null
 }
 function buildSteps(route){
   const out=[],legs=route.legs
-  function add(i,q,key,title,sub=subtitle(q)){
-    out.push({leg:i,q,key,title,sub})
-  }
+  function add(i,q,key,title,sub=subtitle(q)){out.push({leg:i,q,key,title,sub})}
   const start=route.path[0],lastStop=route.path.at(-1)
-  add(0,start,'CircleDot',t('go',text(start)),start.b==='Gate'?t('gate'+legs[0].after.b):subtitle(start))
+  add(0,start,'CircleDot',t('go',text(start)),start.b==='Gate'?approach(legs[0].after):subtitle(start))
   for(const leg of legs){
     const {index:i,first:q,last,before,after,points}=leg
     if(before&&q.b!==before.b){
-      let desc=isBridge(q)?t('bridgeTag'):isPlazaDoor(q)?t('plazaTag'):q.b==='Gate'?t('courtyard'):subtitle(q)
-      if(q.b==='C'&&q.name==='C ENTRANCE')desc=t('underClock')
-      add(i,q,isPlazaDoor(q)?'Footprints':isBridge(q)?'Signpost':q.b==='Gate'?'Landmark':'DoorOpen',crossing(before,q),desc)
+      let desc=isLink(q)?t(linkTag(q)):q.b==='Gate'?t('courtyard'):subtitle(q)
+      if(q.name==='C ENTRANCE')desc=t('underClock')
+      add(i,q,isLink(q)?'Signpost':isOutsideStair(q)?'Footprints':q.b==='Gate'?'Landmark':'DoorOpen',crossing(before,q),desc)
     }
     if(q.b==='Gate')continue
     if(before&&before.b===q.b&&transit(q)){
@@ -1082,19 +1465,23 @@ function buildSteps(route){
         if(dest!==i)continue
       }else if(points.length===1)continue
     }
-    const throughClock=q.name==='C ENTRANCE'&&points.length>2
-    if(throughClock){
+    const gl=points.find(isGlassDoor)
+    if(gl)add(i,gl,'DoorOpen',t(isOutsideStair(q)?'glassWalk':'glassExit'))
+    else if(isOutsideStair(q)&&q.f==='level2'&&points.length>1)add(i,q,'DoorOpen',t('sideEntry'))
+    else if(isOutsideStair(last)&&last.f==='level2'&&points.length>1)add(i,last,'DoorOpen',t('sideExit'))
+    if(q.name==='C ENTRANCE'&&points.length>2){
       const left=points[2].xyz[1]>48
       add(i,points[1],left?'CornerUpLeft':'CornerDownRight',t(left?'clockLeft':'clockRight'),subtitle(points[1]))
     }
-    const turns=cornerHints(leg).filter(h=>h.q.name!=='clockLobby-p0'&&!isThreshold(h.q))
+    const turns=cornerHints(leg).filter(h=>h.q.name!=='clockLobby-p0'&&!isThreshold(h.q)&&!h.q.name.startsWith('shopHall'))
     for(const hint of turns)add(i,hint.q,hint.left?'CornerUpLeft':'CornerDownRight',hint.title)
     if(after&&q.b!==after.b&&points.length>1){
-      const dest=isBridge(last)?t('bridgeHall'):last.name==='plazaDoors-p0'?t('plazaHall'):last.name==='A PLAZA DOOR'?t('exitA'):last.name==='C ENTRANCE'?t('exitC'):t('wayTo',text(last))
+      const dest=isLink(last)?t(isBridge(last)?'bridgeHall':'passageHall'):last.name==='plazaDoors-p0'?t('plazaHall'):last.name==='A PLAZA DOOR'?t('exitA'):last.name==='C ENTRANCE'?t('exitC'):isPoolDoor(last)?t('poolExit'):t('wayTo',text(last))
       add(i,last,'Footprints',dest)
-    }else if(after&&transit(last)&&distance(q,last)>3)
+    }else if(after&&transit(last)&&distance(q,last)>3&&!gl&&!isOutsideStair(last))
       add(i,last,'Footprints',t('wayTo',shaft(last)))
-    else if(!after&&distance(q,last)>7&&!turns.length)
+    else if(!after&&last.name==='UNIFORM SHOP')add(i,points.at(-2),'Store',t('shopWalk'))
+    else if(!after&&distance(q,last)>7&&!turns.length&&points.length>2)
       add(i,points[Math.floor(points.length/2)],'Footprints',t('wayTo',text(last)))
   }
   const near=nearRooms(lastStop,8).find(q=>!isThreshold(q))
@@ -1102,11 +1489,12 @@ function buildSteps(route){
   return out
 }
 
-// Coordinates in the existing room directory use a quarter turn relative to
-// the gate view. Door anchors are shared by the model and the outdoor routes.
+// Floor-plan coordinates run at a quarter turn to the gate-facing campus.
 const Geo=(()=>{
   const blocks={A:[-73,-32,-33,18],B:[27,66,-33,15],C:[-26,26,24,60],Gate:[-8,8,-52,-47]}
-  const plaza=[-27,-11,14,26], span=[[-32,16],[-13,21]]
+  // The wing meets A along the west wall and C along the north wall.
+  const plaza=[-32.2,-12,13.5,24.15],span=[[-32.1,16.4],[-14.35,16.4]]
+  const plazaDoor=[-20,13.5],poolDoor=[26.35,12.75],foot=[-69.5,-35.6]
   const local=(b,x,y)=>b==='A'?[-33-(y-18)*.668,-6+(x-22)*1.06]:
     b==='B'?[27-(y+30)*.78,-6+(x-22)*1.06]:b==='C'?[(48-y)*1.04,24+(x-65)*.8]:[0,-49]
   function pos(q){
@@ -1115,36 +1503,47 @@ const Geo=(()=>{
       case 'B ENTRANCE':return [24.8,-6]
       case 'A PLAZA DOOR':return [-31.8,10]
       case 'C ENTRANCE':return [0,20]
-      case 'PLAZA':return [-21,19.7]
-      case 'plazaDoors-p0':return [-22,14]
+      case 'PLAZA':return [-20,19.25]
+      case 'plazaDoors-p0':return plazaDoor
+      case 'poolDoors-p0':return poolDoor
+      case 'SWIMMING POOL':return [33.25,10.6]
+      case 'StairsOutside':return q.f==='level1'?foot:[-55.2,-35.6]
+      case 'glassDoors-p0':return [-43.8,-35.6]
+      case 'wingHall-p0':return [-14.35,24.04]
+      case 'StairsGlass':return [-38,-35.6]
       case 'connectToBuildingC-p0':return span[0]
       case 'connectToBuildingA-p0':return span[1]
     }
     return local(q.b,...q.xyz)
   }
   const inside=(b,q)=>q.b===b
-  // Inside each building the drawing follows the floor map. Between buildings
-  // the same bends are used for both the paved walk and the highlighted trail.
   const outside={
     AG:[[-24,-6],[-24,-19],[-7,-39],[0,-42]],
     BG:[[22,-6],[22,-19],[7,-39],[0,-42]],
     CG:[[0,15],[0,-6],[0,-42]],
     AB:[[-24,-6],[0,-6],[22,-6]],
     BC:[[22,-6],[22,10],[14,12],[0,12],[0,16]],
-    AC:[[-29,10],[-26,10],[-22,10]]
+    AC:[[-29,10],[-24,10],[-20,10]],
+    GP:[[0,-42],[-7,-39],[-24,-19],[-24,-6],[-24,10],[-20,10]],
+    GS:[[0,-42],[7,-39],[22,-19],[22,-6],[22,10],[22,12.75]],
+    AS:[[-24,-6],[0,-6],[22,-6],[22,12.75]],
+    CS:[[0,16],[0,12],[14,12],[22,12.75]],
+    GT:[[0,-42],[-7,-39],[-26,-39],[-62,-39],[-69.5,-39]]
   }
+  const label=q=>q.name==='poolDoors-p0'?'S':q.name==='StairsOutside'?'T':q.name==='plazaDoors-p0'?'P':q.b[0]
   function bends(a,b){
     if(a.b===b.b||a.f!=='level1')return []
-    const id=a.b[0]+b.b[0]
+    let id=label(a)+label(b)
+    if(id==='AP'||id==='PA')id=id.replace('P','C')
     return outside[id]||[...(outside[id[1]+id[0]]||[])].reverse()
   }
-  const corridors=(list)=>{
+  function corridors(list){
     const groups={}
     for(const q of list.filter(q=>q.t==='corridor')){
       const id=q.b+'_'+q.f+'_'+q.name.replace(/-p\d+$/,'')
       ;(groups[id]??=[]).push(q)
     }
-    let lanes=Object.values(groups)
+    const lanes=Object.values(groups).filter(g=>g.length>1)
     const lane=(...names)=>{
       const row=names.map(name=>list.find(q=>q.name===name))
       if(row.every(Boolean))lanes.push(row)
@@ -1152,17 +1551,28 @@ const Geo=(()=>{
     if(list.some(q=>q.b==='C')){
       lane('C ENTRANCE','clockLobby-p0')
       lane('plazaDoors-p0','PLAZA','corridor3-p0')
-      lane('connectToBuildingA-p0','mainCorridor-p0')
+      lane('connectToBuildingA-p0','wingHall-p0','mainCorridor-p0')
+      if(list[0].f==='level2')lane('connectToBuildingA-p0','wingHall-p0','corridor3-p0')
     }
     if(list.some(q=>q.b==='A')){
       lane('ENTRANCE','mainCorridor-p0')
       lane('mainCorridor-p4','A PLAZA DOOR')
       lane('mainCorridor-p6','connectToBuildingC-p0')
+      if(list[0].f==='level2'){
+        lane('corridor1-p5','connectToBuildingC-p0','Stairs1','corridor2-p6')
+        lane('corridor1-p0','StairsOutside','glassDoors-p0','StairsGlass','corridor2-p6')
+      }
+      lane('corridor2-p0','shopHall-p0','UNIFORM SHOP')
+      lane('StairsGlass','glassHall-p0','corridor2-p6')
+      lane('StairsGlass','glassHall-p0','US Gym','corridor1-p0')
     }
-    if(list.some(q=>q.b==='B'))lane('B ENTRANCE','corridor1-p4')
+    if(list.some(q=>q.b==='B')){
+      lane('B ENTRANCE','corridor1-p4')
+      lane('corridor1-p4','poolHall-p0','SWIMMING POOL','poolDoors-p0')
+    }
     return lanes
   }
-  return {blocks,local,pos,inside,corridors,bends,outside,span,plaza}
+  return {blocks,local,pos,inside,corridors,bends,outside,span,plaza,plazaDoor,poolDoor,foot}
 })()
 
 </script>
@@ -1188,7 +1598,7 @@ const Atlas=(()=>{
     if(!el||!active||!el.clientHeight||!el.clientWidth)return
     const {b,f,leg,focus}=active
     const all=nodes.filter(q=>q.b===b&&q.f===f&&Geo.inside(b,q))
-    const pins=all.filter(q=>q.t!=='corridor'||isBridge(q)||q.name==='plazaDoors-p0')
+    const pins=all.filter(q=>q.t!=='corridor'||isThreshold(q))
     if(!pins.length){el.innerHTML='';return}
     const small=el.clientWidth<470, crowded=pins.length>13,expanded=ui.fullPlan
     const W=Math.max(350,el.clientWidth),H=Math.max(crowded?244:180,el.clientHeight)
@@ -1228,7 +1638,7 @@ const Atlas=(()=>{
     for(const q of arranged){
       const [x,y]=anchor(q),shaftPin=transit(q)
       const main=q===ui.to, start=q===ui.from, high=used(q)||q===focus
-      let name=shaftPin?q.name.replace(/^(Stairs|Elevator)/,''):q.name==='plazaDoors-p0'?t('plazaShort'):q.name==='C ENTRANCE'?t('clockTag'):describe(q)
+      let name=q.name==='StairsGlass'||isOutsideStair(q)?shaft(q):shaftPin?q.name.replace(/^(Stairs|Elevator)/,''):q.name==='plazaDoors-p0'?t('plazaShort'):q.name==='C ENTRANCE'?t('clockTag'):describe(q)
       let width=Math.min(W*.46,Math.max(35,Math.ceil(fitText.measureText(name).width)+(shaftPin?30:13)))
       const rx=width/2, ry=h/2
       const clip=(n,a,b)=>Math.max(a,Math.min(b,n))
@@ -1422,7 +1832,7 @@ const CampusView = (() => {
   const walks=[
     [[-31,-6],...Geo.outside.AG,[0,-49]],[[27,-6],...Geo.outside.BG,[0,-49]],[[0,20],...Geo.outside.CG,[0,-49]],
     [[-31,-6],...Geo.outside.AB,[27,-6]],[[27,-6],...Geo.outside.BC,[0,20]],
-    [[-32,10],...Geo.outside.AC,[-22,14]],[[-24,-6],[-24,10]],[[-22,10],[-19,12],[0,12]],
+    [[-32,10],...Geo.outside.AC,Geo.plazaDoor],[[22,10],[22,12.75],Geo.poolDoor],[[0,-49],...Geo.outside.GT,Geo.foot],[[-24,-6],[-24,10]],[[-22,10],[-19,12],[0,12]],
     [[22,10],[23,15],[69,16]],[[26,14],[26,39]],[[0,-49],[0,-55]]
   ]
   function land(){
@@ -1447,7 +1857,8 @@ const CampusView = (() => {
     }
     for(const p of walks)line(p,'#f6eedf',5.5)
     for(let i=-12;i<=12;i+=3)flat([i,i+1.5,-56,-53],0,'#ffffffbd')
-    if(view.tour!==1&&view.tour!==3)for(const [x,y] of [[-16,-2],[7,-10],[-12,-10],[9,-2],[-15,7],[8,8],[-19,-28],[13,-27]]){
+    const benches=view.tour===4?[]:view.tour===1||view.tour===3?[]:[[-16,-2],[7,-10],[-12,-10],[9,-2],[-15,7],[8,8],[-19,-28],[13,-27]]
+    for(const [x,y] of benches){
       for(const xx of [x+.4,x+4.05]){
         solid([xx,xx+.18,y+.12,y+1.28],0,.61,'#564a39','#5d5445','#514a42')
         line([[xx,y+1.26,.1],[xx,y+1.3,2.05]],'#635444',.12)
@@ -1458,7 +1869,7 @@ const CampusView = (() => {
     pitch()
     ctx.restore()
     for(let [x,y] of [[-15,3],[12,4],[-14,-14],[9,-20],[16,-16],[-10,-26]]){
-      if(view.tour===1||view.tour===3||view.tour===2&&x>0)continue
+      if(view.tour===1||view.tour===3||view.tour===2&&x>0||view.tour===4)continue
       if(view.tour===0||view.tour===2||view.tour===4){
         solid([x-4.7,x+4.7,y-3.4,y+3.4],-.02,.47,'#91b877','#b8a58c','#8e8067')
         flat(inset([x-4.7,x+4.7,y-3.4,y+3.4],.5),.49,'#719b5c')
@@ -1639,43 +2050,83 @@ const CampusView = (() => {
     door(-55.15,1.62,6,9.98)
     solid([-58.3,-52,Y-1.15,Y],10.3,10.7,'#c7d7d7','#7d9399','#657983')
     panel(-42.6,E,0,top,'#cac1b1')
-    const a=E-9.7,b=E-.67,y=Y-1.1
-    solid([a,b,y,Y+.1],.1,top-.4,'#e6e3dc','#577985','#406075')
-    const glass=faceSheet(0,y-.05)
-    for(let i=0;i<5;i++){
-      const low=i*5.85+.25
-      glass.panel(a,b,low,low+.32,'#e0e6e2')
-      if(i===4)break
-      for(let j=0;j<2;j++){
-        const left=j?b-1:a+1,dir=j?-1:1,z=low+2.92*j
-        for(let f=0;f<10;f++){
-          const tx=left+dir*f*.69
-          glass.panel(tx,tx+dir*.74,z+f*.292,z+f*.292+.27,'#ddd6c3')
+    // The stairs project from the street wall. The top tread, glass gate and
+    // first internal landing all meet at a height of 6 (level 2).
+    const a=-42.4,b=-32.42,edge=Y-5.25,L=6,x0=Geo.foot[0],x1=-56.35
+    const n=19,run=(x1-x0)/n
+    // Side stringers and a stepped run, including the exposed end faces.
+    poly([[x0,edge,0],[x1,edge,0],[x1,edge,L],[x0,edge,.24]],'#b0a895')
+    solid([x1,a+.08,edge,Y+.02],0,L-.3,'#dcd4c0','#c4b8a4','#aa9e8b')
+    const fascia=faceSheet(0,edge)
+    fascia.brick(x1,a,0,L-.35,'#b5ab96')
+    for(let j=0;j<n;j++){
+      const i=s>0?n-j-1:j,x=x0+run*i,z=L*(i+1)/n
+      solid([x,x+run+.035,edge+.03,Y],Math.max(0,z-.34),z,'#faf6eb','#bbb4a5','#aaa493')
+      line([[x,edge+.03,z],[x,Y-.04,z]],'#aaa194',.08)
+      line([[x+.06,edge+.04,z+.013],[x+.06,Y-.04,z+.013]],'#fffdf6',.075)
+    }
+    solid([x1,a+.05,edge,Y+.05],L-.3,L,'#f2eee6','#bab3a8','#aca69d')
+    for(let u=x1+1;u<a;u+=1.68)line([[u,edge+.08,L+.01],[u,Y,L+.01]],'#c1b8a9',.047)
+    for(const y of [Y-.24,edge+.21]){
+      const base=(t,z)=>[x0+(x1-x0)*t,y,L*t+z]
+      if(y<edge+1){
+        poly([base(0,.36),base(1,.36),[a,y,L+.36],[a,y,L+1.43],base(1,1.43),base(0,1.43)],'#99bec96e')
+        line([[x1,y,L+.36],[a,y,L+.36]],'#92a2a6',.105)
+        for(let u=x1;u<=a;u+=2.26)line([[u,y,L],[u,y,L+1.52]],'#77868a',.11)
+        line([[x1,y,L+1.52],[a,y,L+1.52]],'#586c74',.17)
+        line([[x1,y,L+1.59],[a,y,L+1.59]],'#fffdf8',.055)
+      }
+      for(let i=0;i<=6;i++)line([base(i/6,.13),base(i/6,1.53)],'#738287',.12)
+      line([base(0,.49),base(1,.49)],'#869699',.1)
+      line([base(0,1.53),base(1,1.53)],'#536870',.17)
+      line([base(0,1.6),base(1,1.6)],'#faf9ea',.07)
+    }
+    // The stair tower has glass on the long face and the two returns.
+    const cap=top-.18,front=faceSheet(0,edge)
+    solid([a,b,edge,Y+.18],0,cap,'#d9e4e5','#486877','#365569')
+    front.panes(a,b,.35,5.8,4,2,true)
+    for(let j=1;j<=4;j++){
+      const z=j*6
+      front.panel(a,b,z-.25,z+.18,'#cbdada')
+      front.rule(a,z-.35,b,z-.35,'#284e64',.12)
+      if(j===4)continue
+      for(let half=0;half<2;half++){
+        let d=half?-1:1,left=half?b-.72:a+.72,low=z+half*3
+        const along=(r,h)=>[left+d*8.54*r,edge,low+3*r+h]
+        poly([along(0,-.25),along(1,-.25),along(1,.08),along(0,.08)],'#c3d4d6')
+        for(let i=0;i<13;i++){
+          const u=left+d*8.54*i/13,h=low+3*(i+1)/13
+          front.panel(u,u+d*.68,h-.22,h,'#d8ded9')
         }
-        glass.rule(left,z+.91,left+6.9*dir,z+3.83,'#d0ded9',.11)
-        glass.rule(left,z-.08,left+6.9*dir,z+2.84,'#e0e6df',.32)
+        for(let i=0;i<6;i++)line([along(i/5,.17),along(i/5,1.04)],'#c4dcde',.065)
+        line([along(0,1.04),along(1,1.04)],'#ecf2ed',.1)
       }
     }
-    glass.panel(a,b,0,top-.4,'#71b0ce40')
-    poly([[a,y,7],[b,y,top-1.9],[a,y,top-1.9]],'#e5fdff2a')
-    for(let i=0;i<=4;i++)glass.rule(a+i*(b-a)/4,0,a+i*(b-a)/4,top-.4,'#cadadd',.16)
-    for(let i=0;i<=10;i++)glass.rule(a,i*2.94,b,i*2.94,'#3b5267',.11)
-    solid([a-.25,b+.25,y-.1,Y+.1],top-.42,top,'#fdf8e9','#ddd8ca','#9c9992')
-    // Left-to-right rise with a masonry parapet, then a level landing.
-    const x0=-69.2,x1=-56.7,x2=E-5.4,L=6.0,edge=Y-4
-    solid([x1,x2,edge,Y],0,L,'#f3eee4','#bfb5a5','#a89f90')
-    for(let j=0;j<17;j++){
-      const x=x0+(x1-x0)*j/17
-      solid([x,x+(x1-x0)/17+.02,edge,Y],0,L*(j+1)/17,'#f4eee2','#a59b8c','#a59b8c')
+    front.panel(a,b,5.95,cap,'#7eb9d04f')
+    poly([front.p(a,9),front.p(b,cap-3.7),front.p(b,cap),front.p(a,cap)],'#d4fcff35')
+    for(let j=0;j<=5;j++)front.rule(a+j*(b-a)/5,.2,a+j*(b-a)/5,cap,'#d0e2e6',j===0||j===5?.25:.109)
+    for(let j=1;j<10;j++)front.rule(a,j*3,b,j*3,'#2c495b',.122)
+    const end=faceSheet(s>0?a:b,0,0,1)
+    end.panes(edge+.02,Y,.27,cap-.12,2,10,true)
+    for(let h=6;h<=24;h+=6)end.rule(edge,h,Y,h,'#d9e4de',.25)
+    for(let h=9;h<27;h+=6)end.rule(edge+.08,h,Y-.08,h,'#cfdbd5',.17)
+    // Door faces the landing. A short glazed vestibule makes the entrance
+    // visible from the courtyard as well as from the approach.
+    const l=a-1.4
+    solid([l,a+.12,edge+.03,Y-.08],L,L+4.48,'#d6e9e8','#7696a5','#557784')
+    const gateFace=faceSheet(l,0,0,1)
+    if(s>0){
+      gateFace.panes(edge+.03,Y-.08,L,L+4.41,4,2,true)
+      gateFace.door(-35.6,1.73,L,L+3.72)
+      gateFace.rule(-35.62,L+.05,-35.62,L+3.66,'#f1faff',.09)
     }
-    for(let j=0;j<17;j++)line([[x0+(x1-x0)*j/17,Y-.11,L*(j+1)/17],[x0+(x1-x0)*j/17,edge+.5,L*(j+1)/17]],'#a9a095',.12)
-    const w=new Array(2).fill(0).map((_,i)=>[[x0,edge+i*.39,1.38],[x1,edge+i*.39,L+1.38],[x2,edge+i*.39,L+1.38]])
-    poly([[x0,edge,.12],[x2,edge,.12],...w[0].slice().reverse()],'#d2c6b2')
-    for(let x=x1+.8;x<x2;x+=4)line([[x,edge,.15],[x,edge,L+1.3]],'#b9b19e',.1)
-    poly([...w[0],...w[1].slice().reverse()],'#fffdf1')
-    line(w[0],'#faf8ee',.27)
-    line([[x0,edge,.58],[x1,edge,L+.58],[x2,edge,L+.58]],'#b7aa97',.14)
-    solid([x2-.1,x2+.04,edge,Y],.1,L+1.34,'#fff','#b6ac9f','#aca48f')
+    front.panes(l,a+2.65,L,L+4.31,2,1,true)
+    front.rule(l,L+4.26,a+2.7,L+4.26,'#213c5a',.21)
+    front.rule(l+.07,L+.02,l+.07,L+4.26,'#233d59',.22)
+    front.rule(l,L+.51,a+2.65,L+.51,'#405e6f',.18)
+    front.rule(l,L+2.91,a+2.65,L+2.91,'#cce2e8',.09)
+    solid([l-.48,a+2.85,edge-.32,Y],L+4.45,L+4.7,'#d8edeb','#526b79','#97b1b6')
+    solid([a-.21,b+.18,edge-.22,Y+.12],cap-.39,cap+.22,'#fdf8e9','#ddd8ca','#9c9992')
   }
   function atriumA(r,top){
     const X=r[1],at=-6
@@ -1716,43 +2167,136 @@ const CampusView = (() => {
     }
     tower.door(10,1.42,.4,4.68)
   }
+  function bench(x,y,ux,uy){
+    const f=faceSheet(x,y,ux,uy)
+    for(const m of [-1.71,1.71])f.rule(m,.1,m,1.88,'#594e40',.14)
+    for(let z of [1.13,1.48,1.83])f.panel(-2.21,2.21,z,z+.27,'#b57248')
+    f.panel(-2.24,2.24,.59,.97,'#945735')
+    poly([f.p(-2.24,.98),f.p(2.24,.98),[x+ux*2.24+uy*1.12,y+uy*2.24-ux*1.12,.98],[x-ux*2.24+uy*1.12,y-uy*2.24-ux*1.12,.98]],'#d49966')
+  }
+  function hedge(x,y,r){
+    for(let j=0;j<4;j++){
+      const u=x+.6*Math.sin(j*1.6),w=y+.8*Math.cos(j*1.6)
+      oval(...project(u,w,r*.54),r*scale,r*scale*.71,'#417953')
+      oval(...project(u-.13,w,r*.86),r*scale*.84,r*scale*.66,j%2?'#7fae66':'#6ba264')
+      oval(...project(u-.29,w,r*1.09),r*scale*.59,r*scale*.38,'#99c47d')
+    }
+  }
+  function forecourtAC(){
+    // The bench is tucked into the planting bed to the left of the stairs.
+    hedge(-29.02,12.08,1.42)
+    hedge(-27.13,12.13,1.42)
+    bench(-25.26,5.56,1,0)
+    solid([-28.18,-27.53,5.02,5.76],0,1.8,'#61504a','#ac7252','#8b593d')
+    for(let j=0;j<4;j++)line([[-28.08+j*.14,5.02,.14],[-28.08+j*.14,5.02,1.64]],'#794531',.045)
+  }
+  function forecourtB(){
+    hedge(20.77,6.96,1.82);hedge(20.27,3.83,1.31)
+    hedge(19.15,-12.9,1.36);hedge(20.21,-15.24,1.69)
+    hedge(23.42,-20.1,2.06);hedge(23.82,21.3,1.39)
+    bench(19.59,6.85,0,-1);bench(19.23,-11.9,0,-1)
+    tree(21.24,-22.4,3.48,1);tree(20.15,-25.3,2.91,.45)
+    tree(28.7,22.5,2.76,.63)
+  }
   function bEntry(r,top){
     const [x,X,y,Y]=r
+    // The front wall and upper windows continue through 4F and 5F. The
+    // directory intentionally contains only floors with mapped destinations.
     if(c>0){
-      const mid=(x+X)/2,f=y-2
-      solid([mid-9,mid+9,f,y],.5,top+.8,'#efe6d9','#e3d6bf','#af9e88')
+      const mid=(x+X)/2,f=y-1.45
+      solid([mid-9,mid+9,f,y],.5,top+.8,'#efe6d9','#e3d6bf','#bbae98')
       const a=faceSheet(mid,f)
       a.brick(-9,9,.5,top+.6)
-      a.panes(-5.85,5.85,2.1,top-4.2,5,4,true)
-      a.sign('SCIS',0,top-1.55,1.95)
+      a.panes(-5.85,5.85,2.1,top-4.6,5,8,true)
+      for(let z=6;z<25;z+=6)a.rule(-5.84,z,5.84,z,'#d3e3dfaf',.27)
+      a.sign('SCIS',0,top-1.81,2.04)
       a.rule(-9,top+.6,9,top+.6,'#887a6d',.43)
     }
     if(s>0){
-      const face=x-2.2,m=-6,T=top+2.1
+      const face=x-2.2,m=-6,T=top+1.4
       solid([face,x,m-9.9,m+9.9],0,T,'#f6e9d5','#c5bca9','#d0c8b5')
       const f=faceSheet(face,m,0,-1)
       f.brick(-9.9,9.9,.1,T,'#c3b198')
-      poly([f.p(-6.3,T),f.p(0,T+3.4),f.p(6.3,T)],'#e2d4bf')
-      line([f.p(-10,T),f.p(-6.3,T),f.p(0,T+3.4),f.p(6.3,T),f.p(10,T)],'#766c5f',.54)
-      line([f.p(-9.9,T-.48),f.p(-6.3,T-.48),f.p(0,T+2.92),f.p(6.3,T-.48),f.p(9.9,T-.48)],'#fcf8ed',.27)
-      poly([f.p(-4.6,0),f.p(4.6,0),...f.arc(0,4.6,13.1,1.72)],'#696156')
-      f.panes(-3.25,3.25,.12,12.7,4,4)
-      f.door(0,2,.35,4.25)
-      for(let a of [-8.1,6.1])for(let j of [6.5,12.35])f.panes(a,a+2,j,j+3.22,2,1)
-      f.sign('SCIS',0,16.63,2.05);f.book(0,19,1.32)
+      poly([f.p(-7,T),f.p(0,T+3.45),f.p(7,T)],'#e2d4bf')
+      line([f.p(-10,T),f.p(-7,T),f.p(0,T+3.45),f.p(7,T),f.p(10,T)],'#756e63',.53)
+      line([f.p(-9.9,T-.43),f.p(-7,T-.43),f.p(0,T+2.98),f.p(7,T-.43),f.p(9.9,T-.43)],'#fcf8ed',.27)
+      poly([f.p(-4.72,0),f.p(4.72,0),...f.arc(0,4.72,20.1,2.1)],'#575244')
+      f.panes(-3.87,3.87,.12,19.91,4,6)
+      f.door(0,2.04,.35,4.27)
+      for(const z of [5.93,11.93,17.93])f.panel(-3.86,3.86,z,z+.77,'#bdc3bb9e')
+      for(let a of [-8.1,6.1])for(let j of [1.6,7,13.05,19.1,25.5])f.panes(a,a+2,j,j+3.15,2,1)
+      f.sign('SCIS',0,25.37,2.27);f.book(0,28.08,1.53)
     }
-    // The courtyard canopy ends beside B. The gate approach is open to the sky.
-    if(s>0||Math.abs(s)<.43){
-      const f=x-5.35,lo=-24,hi=6,H=4.85
-      flat([f,x,lo,hi],H,'#a0c3d399')
-      for(let level of [lo,hi])line([[f,level,H],[x,level,H]],'#f5f2e9',.33)
-      for(let j=0;j<=12;j++){
-        let yy=lo+(hi-lo)*j/12
-        if(j%2===0&&Math.abs(yy+6)>2)solid([f-.19,f+.19,yy-.25,yy+.25],0,H,'#fff','#f8f6ef','#dce1df')
-        line([[f,yy,H],[x,yy,H]],'#eef0e8',.19)
+    // Ground-floor pool enclosure. The indoor water is seen through the
+    // windows beside the covered walk. There is no open-air pool on the lawn.
+    if(s>0||c<0){
+      const pane=(f,L,R)=>{
+        f.panel(L,R,.35,5.23,'#437483')
+        f.panes(L,R,.55,5.02,4,2)
+        f.panel(L+.11,R-.11,.71,2.35,'#349fae')
+        for(let j=0;j<4;j++){
+          let z=.96+.36*j
+          f.rule(L+.13,z,R-.13,z,'#85e1df',.107)
+          for(let u=L+.32;u<R-.5;u+=1.21)f.rule(u,z,u+.42,z,'#e7ffff',.096)
+        }
+        for(let u=L;u<R;u+=(R-L)/4)f.rule(u,.39,u,5.17,'#e8e4d5',.14)
+        f.rule(L,2.56,R,2.56,'#c4d4d2',.13)
+        f.rule(L,.49,R,.49,'#e6dcc8',.25)
       }
-      line([[f,lo,H],[f,hi,H]],'#fffdf6',.67)
-      line([[f,lo,H+.32],[f,hi,H+.32]],'#93a7b2',.15)
+      solid([26.35,42,8.18,15.33],0,5.57,'#f6efe0','#b6ac99','#cdbeaa')
+      if(c<0)pane(faceSheet(0,15.35),26.6,41.8)
+      if(s>0){
+        const f=faceSheet(26.35,0,0,1)
+        pane(f,8.26,15.13)
+        f.door(Geo.poolDoor[1],1.47,.21,4.07)
+        f.rule(8.21,5.25,15.3,5.25,'#887965',.2)
+      }
+    }
+    if(s>0)westServices(r,top)
+  }
+  function westServices(r,top){
+    const x=r[0]
+    {
+      // Sealed exterior glazing. The car and rails sit behind the glass.
+      // No exterior door, entrance node or path to the shaft.
+      const l=23.68,r=27.05,lo=3.77,hi=8.39,T=top+.71
+      solid([l,r,lo,hi],.1,T,'#bdcdd1','#456977','#30566b')
+      function shaftFace(f,a,b){
+        const w=b-a
+        f.panel(a,b,.24,T-.25,'#2f536a')
+        for(const d of [.17,.27,.74,.84])f.rule(a+d*w,.39,a+d*w,T-.33,'#a2bcc1',.1)
+        for(let z=0;z<=24;z+=6){
+          f.panel(a,b,z+.09,z+.45,'#4c616a')
+          f.rule(a,z+.43,b,z+.43,'#c9d4da',.12)
+        }
+        f.panel(a+.33,b-.33,12.7,17.61,'#d5dfe1')
+        f.panel(a+.52,b-.52,12.97,17.12,'#8bbed2')
+        f.panel(a+.28,b-.28,17.16,17.42,'#eef3ea')
+        f.rule(a+w*.51,12.92,a+w*.51,17.14,'#577984',.09)
+        f.panel(a,b,.39,T-.33,'#7ac3dc44')
+        poly([f.p(a,4),f.p(b,13),f.p(b,17),f.p(a,8)],'#defdff44')
+        poly([f.p(a,13.1),f.p(b,22.8),f.p(b,T-.32),f.p(a,T-.32)],'#c7f2ff31')
+        for(const u of [a,a+w/2,b])f.rule(u,.09,u,T-.22,'#d1dee0',u===a||u===b?.185:.08)
+        for(let z=0;z<=30;z+=3)f.rule(a,z,b,z,'#26485d',.115)
+        f.panel(a,b,.18,1.19,'#728997')
+      }
+      if(s>0)shaftFace(faceSheet(l,0,0,1),lo,hi)
+      shaftFace(faceSheet(0,c>0?lo:hi),l,r)
+      solid([l-.16,r,lo-.13,hi+.12],T-.26,T+.16,'#f8f5e6','#d7dbd4','#abaea0')
+    }
+    // Continuous narrow canopy across the glass lift and down to the pool.
+    {
+      const f=x-5.7,lo=-24,hi=15.38,H=4.85
+      flat([f,x,lo,hi],H,'#a0c3d367')
+      for(let level of [lo,hi])line([[f,level,H],[x,level,H]],'#f5f2e9',.33)
+      for(let j=0;j<=18;j++){
+        const yy=lo+(hi-lo)*j/18
+        if(j%2===0&&Math.abs(yy+6)>2&&Math.abs(yy-12.75)>1.8)
+          solid([f-.15,f+.15,yy-.19,yy+.19],0,H,'#fff','#f8f6ef','#e6e7e3')
+        line([[f,yy,H],[x,yy,H]],'#eef0e8',.16)
+      }
+      line([[f,lo,H],[f,hi,H]],'#f7f5ea',.48)
+      line([[f,lo,H+.31],[f,hi,H+.31]],'#93a7b2',.13)
     }
   }
   function cEntry(r,top){
@@ -1807,71 +2351,89 @@ const CampusView = (() => {
   }
   function portico(key,r,top){
     if(key==='A'){
-      if(c>0)staircaseA(r,top)
       if(s<0)atriumA(r,top)
+      if(c>0)staircaseA(r,top)
     }
     if(key==='B')bEntry(r,top)
     if(key==='C')cEntry(r,top)
   }
   function plazaWing(){
     const [x,X,y,Y]=Geo.plaza
-    solid(Geo.plaza,0,11.75,'#eae3d3','#e4ddc9','#bfb6a6')
+    // A continuous two-storey wing at the foot of the glass hall.
+    solid(Geo.plaza,0,11.84,'#ded8ca','#e6decb','#b5b2a6')
     if(c>0){
-      const f=faceSheet(0,y)
-      f.brick(x,X,0,11.75)
-      f.panes(-24.65,-11.7,1.05,5.12,6,2)
-      f.panes(-20.75,-11.8,6.86,10.87,4,2,true)
-      f.door(-22,1.68,1.02,4.99)
-      f.sign('PLAZA',-17.25,5.79,1.03)
-      f.rule(x,6.31,X,6.31,'#afaa99',.22)
-      f.rule(x,11.37,X,11.37,'#8f866f',.19)
-      steps(-22,y,8.5,4,1.02)
-      line([[-26,y-3,1.07],[-26,y,2.1]],'#8b9394',.15)
+      const f=faceSheet(0,y),center=Geo.plazaDoor[0]
+      f.brick(x,X,0,11.84)
+      f.panes(-26.9,-12.74,1.03,5.52,6,2,true)
+      f.door(center,2.03,1.04,5.17)
+      f.panel(x,X,5.74,6.28,'#c3baa8')
+      f.rule(x,6.33,X,6.33,'#fff8e9',.18)
+      f.panes(-24.45,-12.82,6.92,11.18,4,3,true)
+      f.rule(-24.5,6.8,-12.67,6.8,'#7b7b6d',.21)
+      f.rule(-24.59,11.28,-12.62,11.28,'#574e43',.19)
+      for(const u of [-26.6,-22.3,-17.98,-13.57])f.rule(u,1,u,5.6,'#d7d6c9',.13)
+      // The short glass awning and stone steps mark the entrance without a sign.
+      flat([-27.35,-12.5,y-1.75,y],5.94,'#acc7c79a')
+      for(let u=-27.25;u<-12.49;u+=2.91){
+        line([[u,y,6.29],[u,y-1.78,5.94]],'#8e9792',.105)
+        line([[u,y,5.94],[u,y-1.78,5.94]],'#e7ebe3',.13)
+      }
+      line([[-27.35,y-1.76,5.94],[-12.5,y-1.76,5.94]],'#f8f5e4',.19)
+      steps(center,y,9.25,4,1.04)
+      for(const side of [-1,1]){
+        const u=center+side*4.59
+        line([[u,y-3.14,.32],[u,y-3.14,1.38],[u,y,2.19],[u,y,1.05]],'#748782',.104)
+      }
+      f.rule(x,11.65,X,11.65,'#695f54',.2)
+      // Low shrubs flank the approach without covering the doorway.
+      for(const u of [-30.35,-29,-27.7,-26.51,-13.34,-12.19]){
+        const m=project(u,y-1.15,.86),r=scale*(u<-25?1.53:1.22)
+        oval(m[0],m[1],r,r*.74,'#417953')
+        oval(m[0]-.13*r,m[1]-.4*r,r*.87,r*.67,'#639a62')
+        oval(m[0]-.34*r,m[1]-.68*r,r*.59,r*.46,'#91bc79')
+      }
     }
     if(s<0){
       const f=faceSheet(X,0,0,1)
-      f.panes(y+.7,y+7.4,6.9,10.87,3,2)
-      f.panes(y+.7,y+7.4,1,5,3,2)
+      f.panes(y+.56,Y-.6,6.96,11.15,4,3)
+      f.panes(y+.56,Y-.6,1.02,5.28,4,2)
+      f.rule(y,6.1,Y,6.1,'#a7a296',.32)
+      f.rule(y+.35,.32,y+.35,11.72,'#e4e3d7',.19)
     }
-    solid(inset(Geo.plaza,-.32),11.7,12.22,'#dedbd0','#f8f0df','#b8b5a7')
+    solid(inset(Geo.plaza,-.28),11.74,12.09,'#e1dcd1','#fff8e8','#b5b2a6')
+    line([[x,y-.31,12.1],[X+.26,y-.31,12.1]],'#756e63',.16)
   }
   function glazedBridge(){
-    // One enclosed span at 3F. The two lower storeys end at Plaza's stone wall.
-    const [[x,y],[u,w]]=Geo.span
-    const d=Math.hypot(u-x,w-y)
-    const f=faceSheet(x,y-1.82,(u-x)/d,(w-y)/d)
-    const base=12.28,top=17.96
-    const pt=(t,z,dy=0)=>[x+(u-x)*t,y-1.82+(w-y)*t+dy,z]
-    if(c<=0){
-      const back=faceSheet(x,y+2.1,(u-x)/d,(w-y)/d)
-      back.panel(0,d,base,top,'#c2b59f')
-      back.panes(.31,d-.31,base+.91,top-.75,7,1)
-    }else{
-      f.panel(0,d,base,top,'#d4c8b3')
-      f.panes(.2,d-.25,base+1.05,top-.71,8,1)
-      for(let i=0;i<9;i++)f.rule(i*d/8,base+.8,i*d/8,top-.41,'#d6cdbb',.24)
-      f.rule(0,base+1.8,d,base+1.8,'#819390',.14)
-      f.rule(0,base,d,base,'#978e7d',.26)
-      f.rule(0,top,d,top,'#f4efe4',.32)
+    const [x,X,,Y]=Geo.plaza,y=14.42,bend=18.4,lo=12.07,hi=17.96
+    function glassWall(sheet,a,b,n){
+      sheet.panel(a,b,lo,hi,'#c3bdad')
+      sheet.panes(a+.21,b-.21,lo+.55,hi-.82,n,1)
+      sheet.rule(a,lo+.49,b,lo+.49,'#727568',.17)
+      sheet.rule(a,lo+1.67,b,lo+1.67,'#e1e5db',.09)
+      for(let j=0;j<=n;j++){
+        let u=a+.21+j*(b-a-.42)/n
+        sheet.rule(u,lo+.51,u,hi-.6,'#d7d9d1',.165)
+      }
+      sheet.rule(a,hi-.81,b,hi-.81,'#62665e',.11)
     }
-    poly([pt(0,top),pt(1,top),pt(1,top,4),pt(0,top,4)],'#d7d8d3')
-    if(s<0)poly([pt(1,base),pt(1,top),pt(1,top,4),pt(1,base,4)],'#b0a694')
-    // End of the corridor is flush with C, with no second floor crossing.
-    solid([-14.25,-10.65,19.1,24.3],base,top,'#d7d8d3','#b9b2a7','#aaa699')
-    if(c>0)faceSheet(0,19.08).panes(-14.05,-11,base+1,top-.78,2,1)
-    if(s<0)faceSheet(-10.64,0,0,1).panes(19.4,23.8,base+1,top-.76,2,1)
+    if(c<=0)glassWall(faceSheet(0,bend),x,X-4.7,6)
+    if(s>0)glassWall(faceSheet(X-4.7,0,0,1),bend,Y,2)
+    if(c>0)glassWall(faceSheet(0,y),x,X,8)
+    if(s<0)glassWall(faceSheet(X,0,0,1),y,Y,4)
+    poly([[x,y,hi],[X,y,hi],[X,Y,hi],[X-4.7,Y,hi],[X-4.7,bend,hi],[x,bend,hi]],'#e8e6dc')
+    line([[x,y,hi],[X,y,hi],[X,Y,hi]],'#fdf9ec',.27)
   }
   function plaza(){
     const bridge=view.floor==='level3',lower=['level1','level2'].includes(view.floor)
     ctx.save()
     if(view.floor!=='all'||!v){
       if(lower||view.floor==='all')flat(Geo.plaza,.82,palette.C[1],palette.C[0],1.3)
-      if(bridge||view.floor==='all'){
-        const path=Geo.span.map(([a,b])=>[a,b,.9])
+      if(bridge||view.floor==='level2'||view.floor==='all'){
+        const path=[...Geo.span,[-14.35,24.1]].map(([a,b])=>[a,b,.9])
         line(path,'#b2a797',4);line(path,'#f9f5ec',3.4);line(path,'#84a3ba',1.9)
       }
     }else{
-      if(view.path)ctx.globalAlpha=.31
+      if(view.path)ctx.globalAlpha=.24
       plazaWing()
       glazedBridge()
     }
@@ -1918,7 +2480,8 @@ const CampusView = (() => {
   }
   const layer=document.createElement('canvas')
   function shell(key,r,z){
-    let n={A:5,B:3,C:4}[key]
+    let n={A:5,B:5,C:4}[key]
+    if(key==='B'&&v>.1&&s<=0)westServices(r,z)
     solid(inset(r,-.5),0,.7,'#e2dacc','#b6b0a3','#aea494')
     if(v>.1)facades(r,.7,z,n,key)
     solid(inset(r,-.48),z,z+.5,'#f7f3e7','#fffaf0','#d9d1ba')
@@ -1927,7 +2490,7 @@ const CampusView = (() => {
   }
   function building(key,r){
     const active=view.path?.some(q=>q.b===key)
-    const top={A:30,B:18,C:23.5}[key]
+    const top={A:30,B:30,C:23.5}[key]
     const high=v>.1?top:0
     if(!view.path&&v>.1)shell(key,r,high)
     else if(!view.path){flat(r,.15,palette[key][1],palette[key][3],1.2);flat(inset(r,1),.15,'#ffffff80')}
@@ -1969,10 +2532,10 @@ const CampusView = (() => {
   // The scene is refitted for portrait and landscape without stretching it.
   const cameras=[
     {at:[-2,20,13],turn:-.115,tilt:.20,span:65,height:40,b:['C','A']},
-    {at:[-23,15,9],turn:-.31,tilt:.305,span:41,height:30,b:['A','C']},
+    {at:[-21.1,15,9],turn:-.19,tilt:.18,span:35,height:26,b:['A','C']},
     {at:[-31,-6,13],turn:-1.36,tilt:.18,span:57,height:40,b:['A']},
-    {at:[-53,-33,13],turn:-.14,tilt:.445,span:52,height:44,b:['A']},
-    {at:[25,-8,10],turn:1.24,tilt:.265,span:55,height:33,b:['B']}
+    {at:[-51,-35,12.9],turn:.52,tilt:.33,span:47,height:38,b:['A']},
+    {at:[25,-3,15.35],turn:1.91,tilt:.157,span:56,height:43,b:['B']}
   ]
   function visitorCamera(){
     const cam=cameras[view.tour]
@@ -2003,38 +2566,41 @@ const CampusView = (() => {
       if(tour&&(q[2]>3||q[1]<-33||q[0]<-32||q[0]>26||view.tour===1||view.tour===3))continue
       if(tour&&view.tour===2&&Math.abs(q[1]+6)<12)continue
       if(tour&&view.tour===0&&q[1]<3)continue
-      if(tour&&view.tour===4&&q[1]<4)continue
+      if(tour&&view.tour===4)continue
       add(q[0],q[1],()=>tree(...q))
     }
     jobs.sort((a,b)=>a.d-b.d).forEach(a=>a.fn())
-    if(tour){
-      if(view.tour===1) {
-        const ps=[[-31.16,10,1],[-29,10,.18],[-26,10,.18],[-22,10,.18],[-22,13.88,1.14]]
-        line(ps,'#ffffff',.57)
-        ctx.save();ctx.setLineDash([.52*scale,.49*scale])
-        line(ps,'#12396a',.31);ctx.restore()
-        for(const q of [ps[0],ps.at(-1)])oval(...project(...q),.34*scale,.34*scale,'#02255b','#fff',.14*scale)
-      }
-      return
-    }
+    if(tour&&view.tour===4)forecourtB()
+    if(tour&&view.tour===1)forecourtAC()
+    if(tour||view.cover)return
     if(!hasEnd('Gate'))label('Gate',project(0,-49,10))
     if(!view.path&&w>480&&c>.7)textOnMap(view.t('field'),59,51,.1,Math.min(16,Math.max(10,scale*2.65)),'#215b38',Math.atan2(-s*k,c))
-    if(!view.path&&c>.65&&w>700&&v>.1&&zoom<1.55&&view.to?.name!=='PLAZA'&&view.from?.name!=='PLAZA'){
-      const room=view.nodes.find(q=>q.name==='PLAZA')
-      const [a,b]=project(-22,14,4)
-      if(room)label('C',[a-13,b+49],room,'mini','',[a,b,'#253e60'])
-    }
     if(view.path)cutaway()
   }
 
+  function poolFloor(z){
+    const r=[29,42.7,6.65,14.35]
+    flat(r,z,'#eee8dc','#ffffff',1)
+    flat(inset(r,.46),z,'#71cedf','#2d94b6',.8)
+    for(let j=1;j<4;j++){
+      const y=7.11+1.69*j
+      line([[29.5,y,z],[42.2,y,z]],'#e4ffff',.164)
+      for(const x of [29.5,40.5])line([[x,y,z],[x+1.65,y,z]],'#477da2',.164)
+    }
+  }
   function cutaway(){
     const legs=view.result.legs
     for(let leg of legs.filter(l=>l.q.b!=='Gate').sort((a,b)=>floorIndex(a.q.f)-floorIndex(b.q.f))){
       const {q}=leg,hot=view.leg===leg.index, show=hot||(!legs.some(l=>l.index===view.leg&&l.q.b===q.b)&&leg.points.length>1)
       const z=depth(q.b,q.f),r=blocks[q.b]
       if(q.b==='C'&&(q.f==='level1'||q.f==='level2')&&show)flat(Geo.plaza,z,'#f7faffc7','#426797',1)
+      if(q.b==='C'&&q.f==='level3'&&show){
+        const run=[...Geo.span,[-14.35,24.1]].map(([x,y])=>[x,y,z])
+        line(run,'#91a9bc',4.1);line(run,'#e9f5fc',3.8)
+      }
       if(show||v>.1)flat(inset(r,.7),z,show?'#f5f9ffce':'#dcecff55',show?'#02255b':'#02255b61',show?1.7:1.05)
       if(show){
+        if(q.b==='B'&&q.f==='level1')poolFloor(z)
         let qs=view.nodes.filter(p=>sameLevel(p,q)&&Geo.inside(q.b,p))
         for(const group of Geo.corridors(qs)){
           let ps=group.map(p=>coords(p,true))
@@ -2074,6 +2640,7 @@ const CampusView = (() => {
       const colors=palette[key]
       solid(inset(r,-.5),.1,.75,colors[0],colors[3],colors[3])
       flat(r,.8,colors[1])
+      if(key==='B'&&f==='level1')poolFloor(.81)
       hits.push([points(boxPts(r,1)),key])
       if(!hasEnd(key)&&zoom<1.75)label(key,center(r,1.1))
     }
@@ -2089,7 +2656,7 @@ const CampusView = (() => {
         let color=palette[q.b][3],rad=Math.max(3,Math.min(scale*.68,6))
         oval(x,y,rad,rad,color,'#fff',1.6)
         hits.push([[x,y,Math.max(rad,10)],q])
-        if(zoom>=1.45&&q!==view.from&&q!==view.to&&q.b!=='Gate')label(q.b,[x,y-8],q,'mini')
+        if((zoom>=1.45||['UNIFORM SHOP','SWIMMING POOL'].includes(q.name))&&q!==view.from&&q!==view.to&&q.b!=='Gate')label(q.b,[x,y-8],q,'mini')
       }else if(transit(q)&&q.b!=='Gate'){
         ctx.fillStyle='#7044a8';ctx.fillRect(x-5,y-5,10,10)
         ctx.strokeStyle='white';ctx.lineWidth=1.4;ctx.strokeRect(x-5,y-5,10,10)
@@ -2147,13 +2714,17 @@ const CampusView = (() => {
       if(door&&show(door)&&door!==view.from&&door!==view.to){
         access(at(door),view.t('clockTag'),'DoorOpen',door,-Math.min(112,w*.2),w>540?24:34)
       }
+      for(const q of seq){
+        const key=isPoolDoor(q)?'poolDoor':isGlassDoor(q)?'glassDoor':q.name==='plazaDoors-p0'&&seq.some(p=>p.b==='Gate')?'plazaShort':null
+        if(key&&show(q))access(at(q),view.t(key),'DoorOpen',null,(isPoolDoor(q)?1:-1)*Math.min(106,w*.2),28)
+      }
       for(let leg of view.result.legs){
         if(!leg.after||leg.last.b===leg.after.b||!show(leg.last))continue
-        const above=isBridge(leg.last)
-        if(above||isPlazaDoor(leg.last)){
+        const above=isLink(leg.last)
+        if(above||(isPlazaDoor(leg.last)&&leg.after.b!=='Gate')){
           const a=at(leg.last),b=at(leg.after)
           const pivot=above?[(a[0]+b[0])/2,(a[1]+b[1])/2]:project(-26,10,full?2:.8)
-          access(pivot,view.t(above?'bridgeTag':'plazaTag'),above?'Signpost':'Footprints',null,-12,above?-25:44)
+          access(pivot,view.t(above?linkTag(leg.last):'plazaTag'),above?'Signpost':'Footprints',null,-12,above?-25:44)
         }
       }
     }
@@ -2166,7 +2737,7 @@ const CampusView = (() => {
       if(!q||!show(q))continue
       let [x,y]=at(q)
       if(full&&q.b==='Gate'&&!active)[x,y]=project(0,-55,.45)
-      else if(full&&!active&&view.from?.b!==view.to?.b&&!isThreshold(q)&&q.name!=='PLAZA')[x,y]=center(blocks[q.b],{A:30,B:19,C:26}[q.b])
+      else if(full&&!active&&view.from?.b!==view.to?.b&&!isThreshold(q)&&!['PLAZA','SWIMMING POOL'].includes(q.name))[x,y]=center(blocks[q.b],{A:30,B:31,C:26}[q.b])
       const color=type==='from'?'#02255b':'#d64a31'
       let y1=(type==='to'&&view.from?.b===q.b||q.b==='Gate')?y+(w>550?54:41):y-18
       if(y1>h-12)y1=y-18
@@ -2187,7 +2758,7 @@ const CampusView = (() => {
     v=Math.sqrt(1-k*k)
     scale=1;ox=oy=0
     const cloud=lot.map(q=>[...q,0])
-    for(let b of ['A','B','C'])cloud.push(...boxPts(blocks[b],view.floor==='all'?{A:32,B:23,C:30}[b]:2))
+    for(let b of ['A','B','C'])cloud.push(...boxPts(blocks[b],view.floor==='all'?{A:32,B:34,C:30}[b]:2))
     const pts=points(cloud),x=pts.map(p=>p[0]),y=pts.map(p=>p[1])
     const left=Math.min(...x),right=Math.max(...x),up=Math.min(...y),down=Math.max(...y)
     scale=Math.min(availableX/(right-left),availableY/(down-up))*zoom
@@ -2230,7 +2801,7 @@ const CampusView = (() => {
     // Leave the clock tower and the Plaza door clear on the gate-facing map.
     if(!view.path&&view.mode==='3D'&&view.floor==='all'&&c>.72&&w>500){
       for(const z of [3,8,16,23])obstacles.push(project(0,20,z))
-      obstacles.push(project(-22,14,4))
+      obstacles.push(project(...Geo.plazaDoor,4))
     }
     // Prefer open space for each label. Keep walkable lines, zoom controls and
     // previous labels clear. A callout follows any displaced endpoint.
@@ -2275,6 +2846,64 @@ const CampusView = (() => {
       }
       el.style.visibility=hide?'hidden':'visible';el.style.left=x+'px';el.style.top=y+'px'
     })
+  }
+  // Render the welcome illustration from this same model at high resolution.
+  // Save the map camera so returning home never changes the user's viewpoint.
+  function cover(target){
+    const before={ctx,w,h,c,s,k,v,scale,ox,oy,view,hits,labels}
+    try{
+      w=1130;h=704
+      target.width=w*2;target.height=h*2
+      ctx=target.getContext('2d')
+      ctx.setTransform(2,0,0,2,0,0);ctx.lineJoin=ctx.lineCap='round'
+      view={...view,cover:true,tour:-1,from:null,to:null,mode:'3D',path:null,floor:'all'}
+      labels=[];hits=[]
+      c=Math.cos(-.478);s=Math.sin(-.478);k=.565;v=Math.sqrt(1-k*k)
+      scale=1;ox=oy=0
+      const hull=points(lot),xs=hull.map(p=>p[0]),ys=hull.map(p=>p[1])
+      scale=1062/(Math.max(...xs)-Math.min(...xs))
+      ox=w/2-(Math.min(...xs)+Math.max(...xs))*scale*.5
+      oy=649-Math.max(...ys)*scale
+      // A slim floating base, pale bevel and cast shadow under the landscape.
+      shadow(1.8,4.3,6,'#00142891',()=>roundLot(3.7,'#568098'))
+      roundLot(3.12,'#80a9b2')
+      roundLot(2.45,'#d2dfd4')
+      land()
+      model()
+      // A demonstration walk follows an actual courtyard path.
+      const pathPoints=points([[0,-47,.7],[0,-6,.7],[0,14,.7],[0,20,1.6]])
+      path(pathPoints,null,'#ffffff',10,false)
+      path(pathPoints,null,'#1163b4',6.4,false)
+      ctx.save();ctx.setLineDash([5,15]);path(pathPoints,null,'#a9ebff',2.4,false);ctx.restore()
+      for(const [i,p] of pathPoints.entries())if(i===0||i===3){
+        oval(...p,10.3,10.3,'#fff','#164975',2)
+        oval(...p,5.7,5.7,i?'#f2793c':'#1863bd')
+      }
+      // The dominant pin marks Building C. Small location dots sit on A and B.
+      for(const [x,y,z] of [[-52,-5,32],[46,-7,32]]){
+        const [u,t]=project(x,y,z)
+        oval(u,t,19,9,'#13367e36');oval(u,t,12,6,'#073b81b0','#ffffff',2.25)
+        line([[x,y,z],[x,y,z+5.25]],'#ffffff',.67)
+        oval(...project(x,y,z+5.25),13,13,'#1777c6','white',4.8)
+      }
+      const [u,T]=project(0,38,27)
+      const y=Math.max(120,T-9)
+      oval(u,T+2,33,14,'#16385742')
+      oval(u,T+1,19,7.6,'#1032645e','#ffffffbd',2.4)
+      ctx.save();ctx.translate(u,y)
+      ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-8,-8,-44,-47,-44,-68)
+      ctx.arc(0,-68,44,Math.PI,Math.PI*2);ctx.bezierCurveTo(44,-47,8,-8,0,0)
+      ctx.closePath()
+      const accent=ctx.createLinearGradient(-25,-105,18,-12)
+      accent.addColorStop(0,'#ffac68');accent.addColorStop(.56,'#ff7848');accent.addColorStop(1,'#f55237')
+      ctx.fillStyle=accent;ctx.strokeStyle='#fff';ctx.lineWidth=5
+      ctx.shadowColor='#08235772';ctx.shadowBlur=20;ctx.shadowOffsetY=9;ctx.fill()
+      ctx.shadowBlur=ctx.shadowOffsetY=0;ctx.stroke()
+      oval(0,-68,18,18,'#fff')
+      ctx.restore()
+    }finally{
+      ;({ctx,w,h,c,s,k,v,scale,ox,oy,view,hits,labels}=before)
+    }
   }
   function draw(){if(!frame)frame=requestAnimationFrame(paint)}
   let focus=null
@@ -2341,7 +2970,7 @@ const CampusView = (() => {
   }
   new ResizeObserver(draw).observe(canvas)
   document.fonts.ready.then(draw)
-  return {set(data){view=data;draw()},zoom:changeZoom,reset,rotate,centerOn}
+  return {cover,set(data){view=data;draw()},zoom:changeZoom,reset,rotate,centerOn}
 })()
 
 </script>
@@ -2369,7 +2998,7 @@ const saved=new Set([storage.get('saved',[])].flat().filter(s=>typeof s==='strin
 const ui={tour:-1,leg:-1,plan:null,fullPlan:false,page:'map',mode:'3D',floor:'all',from:null,to:null,lift:false,closed:false,search:'',building:'all',filter:'all',active:null,result:null,step:-1}
 let graph,nodes=[],rooms=[],floors=[],gate,steps=[],toastId,focused=null,choices=[],cursor=-1,returnTo='to'
 const colors=[['#02255b','#e1ebfa'],['#3868bf','#e9f0ff'],['#c4690b','#fff0db'],['#8050bd','#f2ebfc'],['#cf495d','#ffe9ec']]
-const kids=['LOWER SCHOOL LIBRATY','CAFETERIA','THEATER','SCHOOL CLINIC','US Gym','WELCOMECENTER']
+const kids=['PLAZA','SWIMMING POOL','UNIFORM SHOP','LOWER SCHOOL LIBRATY','CAFETERIA','THEATER','SCHOOL CLINIC','US Gym','WELCOMECENTER']
 const acts=(a,label,content,cls='icon',extra='')=>'<button type="button" aria-label="'+esc(label)+'" title="'+esc(label)+'" class="'+cls+'" data-action="'+a+'" '+extra+'>'+content+'</button>'
 const ib=(a,label,key,cls,extra)=>acts(a,label,icon(key),cls,extra)
 const option=(k,v,chosen)=>'<option value="'+esc(k)+'" '+(k===chosen?'selected':'')+'>'+esc(v)+'</option>'
@@ -2381,7 +3010,7 @@ const fit=(p='normal')=>{if(p==='compact')panels.scrollTop=0;sheet.classList.tog
 function toast(msg){clearTimeout(toastId);$('#toast').textContent=msg;$('#toast').classList.add('show');toastId=setTimeout(()=>$('#toast').classList.remove('show'),3300)}
 function header(){
   document.documentElement.lang=['en','zh-CN','fr','ko'][lang]
-  $('#header').innerHTML='<button class="brand" data-action="home"><img src="'+(document.querySelector('link[rel=icon]')?.href||"logo.svg")+'" alt=""><b>SCIS</b><i></i><span><span>'+t('nav')+'</span><small>'+t('campus')+'</small></span></button>'+
+  $('#header').innerHTML='<button class="brand" data-action="home" aria-label="'+t('homeName')+'" title="'+t('homeName')+'"><img src="'+(document.querySelector('link[rel=icon]')?.href||"logo.svg")+'" alt=""><b>SCIS</b><i></i><span><span>'+t('nav')+'</span><small>'+t('campus')+'</small></span></button>'+
     '<nav>'+[['map','Map'],['dir','BookOpen'],['saved','Bookmark']].map(([k,ic])=>acts(k,t(k),icon(ic)+t(k),ui.page===k?'on':'',ui.page===k?'aria-current="page"':'')).join('')+'</nav>'+
     '<div class="tools row"><label class="lang">'+icon('Globe')+'<span>'+translations[lang]+'</span>'+icon('ChevronDown')+'<select id="language" aria-label="'+t('language')+'">'+translations.map((t,i)=>option(i,t,lang)).join('')+'</select></label><i></i>'+ib('help',t('help'),'CircleHelp')+'</div>'
 }
@@ -2419,7 +3048,7 @@ function mark(q){
 const bookmark=q=>ib('save',(saved.has(q.key)?t('remove'):t('save'))+' '+nameField(q),'Bookmark','icon'+(saved.has(q.key)?' saved':''),'data-i="'+q.i+'" aria-pressed="'+saved.has(q.key)+'"')
 const detail=q=>'<span><strong>'+esc(text(q))+'</strong><small>'+esc(subtitle(q))+'</small></span>'
 const row=(q,pick=false,idx=-1)=>'<div class="place" '+(pick?'id="opt'+idx+'" role="option" aria-selected="false"':'')+'><button type="button" class="placebtn" data-action="'+(pick?'choose':'select')+'" data-i="'+q.i+'" '+(pick?'tabindex="-1"':'')+'>'+mark(q)+detail(q)+'</button>'+(pick?'':bookmark(q))+'</div>'
-const popular=()=>kids.map(n=>rooms.find(q=>q.name===n&&q.f!=='lowerLevel')).filter(Boolean)
+const popular=()=>kids.map(n=>rooms.find(q=>q.name===n&&(n==='UNIFORM SHOP'||q.f!=='lowerLevel'))).filter(Boolean)
 function field(which){
   let start=which==='from',label=t(start?'start':'end'),q=ui[which]
   return '<div class="field"><span class="pin '+(start?'start':'end')+'">'+(start?'':icon('MapPin'))+'</span><label for="'+which+'"><span class="small">'+label+'</span><input id="'+which+'" type="text" role="combobox" aria-autocomplete="list" aria-controls="results" aria-expanded="false" autocomplete="off" spellcheck="false" placeholder="'+t('findroom')+'" value="'+esc(nameField(q))+'"></label>'+(q?ib('erase',t('clearField')+' · '+label,'X','icon erase','data-which="'+which+'"'):'')+'</div>'
@@ -2496,11 +3125,10 @@ function directions(){
   let r=ui.result;steps=buildSteps(r)
   let stairs=steps.some(s=>s.key==='Stairs'),elev=steps.some(s=>s.key==='Lift')
   const chip=(i,k)=>'<span class="tag">'+icon(i)+t(k)+'</span>'
-  const crossLeg=r.legs.find(l=>l.after&&l.after.b!==l.q.b&&l.q.b!=='Gate'&&l.after.b!=='Gate')
-  const via=crossLeg?(isBridge(crossLeg.last)?'bridgeTag':isPlazaDoor(crossLeg.last)?'plazaTag':'across'):r.path.some(q=>q.name==='C ENTRANCE')&&r.path.some(q=>q.b==='Gate')?'clockTag':null
+  const via=routeTag(r)
   const notice=k=>'<div class="alert">'+icon('TriangleAlert')+'<span>'+t(k)+'</span></div>'
   return '<div class="spread title result-title"><h1>'+t('directions')+'</h1>'+acts('expand',t('step'),icon('ChevronUp')+t('step'),'reopen')+ib('edit',t('change'),'X')+'</div>'+
-    '<div class="itinerary"><h2>'+esc(nameField(ui.from))+' → '+esc(nameField(ui.to))+'</h2><p>'+esc(subtitle(ui.to))+'</p><div class="row">'+(stairs?chip('Stairs','stairs'):'')+(elev?chip('Lift','lift'):'')+(!stairs&&!elev&&!via?chip('Footprints','pathLevel'):'')+(via?chip(via==='clockTag'?'DoorOpen':'Footprints',via):'')+'</div>'+
+    '<div class="itinerary"><h2>'+esc(nameField(ui.from))+' → '+esc(nameField(ui.to))+'</h2><p>'+esc(subtitle(ui.to))+'</p><div class="row">'+(stairs?chip('Stairs','stairs'):'')+(elev?chip('Lift','lift'):'')+(!stairs&&!elev&&!via?chip('Footprints','pathLevel'):'')+(via?chip(['clockTag','poolDoor','plazaShort','glassDoor'].includes(via)?'DoorOpen':'Footprints',via):'')+'</div>'+
     '<button class="primary guide-start" data-action="step" data-i="0">'+icon('Navigation')+t('startGuide')+'</button></div>'+
     (ui.lift&&stairs?notice('warning'):'')+(r.blocked?notice('blocked'):'')+(r.unavailable?notice('unavail'):'')+
     '<div class="spread caption"><h2>'+t('step')+'</h2><button class="link" data-action="edit">'+t('change')+'</button></div><p class="small">'+t('highlight')+'</p><div id="steps">'+
@@ -2508,8 +3136,8 @@ function directions(){
     '<div class="row result-actions"><button class="outline" data-action="swap">'+icon('ArrowUpDown')+t('reverse')+'</button><button class="primary" data-action="clear">'+t('new')+'</button></div>'
 }
 // On-device Dijkstra routing. Costs include the original penalty for a floor
-// change and are not distances. Only the external doors and the 3F bridge link
-// different buildings. The optional elevator substitution applies only in B.
+// change. The 2F indoor passage stays open when the 3F bridge is excluded.
+// The elevator is internal to B. The pool is a destination, never a shortcut.
 function shortestTree(start,lift,closed){
   const parent=Array(nodes.length).fill(-1),cost=Array(nodes.length).fill(Infinity)
   const queue=new Set([start])
@@ -2521,6 +3149,7 @@ function shortestTree(start,lift,closed){
     for(const id of queue)if(i<0||sooner(id,i))i=id
     queue.delete(i)
     const q=nodes[i]
+    if(i!==start&&q.name==='SWIMMING POOL')continue
     if(!lift&&q.t==='elevator'||lift&&q.b==='B'&&q.t==='stair'||closed&&isBridge(q))continue
     for(const [next,weight] of q.edges){
       const attempt=cost[i]+weight
@@ -2651,7 +3280,7 @@ function handleButton(el){
     case 'threshold':toast(viaLabel(q));break
     case 'expand':if(ui.tour>=0){tour(-1);break}fit(sheet.classList.contains('open')?'compact':ui.result?'open':sheet.classList.contains('compact')?'normal':'open');break
     case 'map':case 'dir':case 'saved':page(a);break
-    case 'home':resetRoute(true);break
+    case 'home':Welcome.show();break
     case 'clear':resetRoute(false);break
     case 'erase':setTarget(which,null);$('#'+which).focus();break
     case 'choose':if(focused){let k=focused;setTarget(k,q);if(!ui[k==='from'?'to':'from'])$('#'+(k==='from'?'to':'from')).focus()}break
@@ -2763,7 +3392,171 @@ function boot(data){
   floors=[...new Set(rooms.map(q=>q.f))].sort((a,b)=>(parseInt(a.slice(5))||0)-(parseInt(b.slice(5))||0))
   gate=rooms.find(q=>q.b==='Gate');ui.from=gate;fit();render()
 }
+// SHARED VISIT COUNTER — keep VISIT_KEY unchanged when editing or replacing
+// this HTML. This public counter is independent of the repo, domain and path.
+// The only data sent by this code is a fixed anonymous counter identifier.
+// Do not put tokens or passwords in this page. The service is documented at
+// https://countapi.mileshilliard.com/ . The code never sets or resets a count.
+const VisitCount=(()=>{
+  const VISIT_KEY='scis_hq_map_91b94ae34f734af69a33af3188e89c46'
+  const endpoint='https://countapi.mileshilliard.com/api/v1/'
+  const local=/^(file:|about:)$/.test(location.protocol)||['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+  const cacheKey='verified-'+VISIT_KEY, localKey='device-'+VISIT_KEY
+  const valid=n=>Number.isSafeInteger(n)&&n>=0
+  const remembered=storage.get(cacheKey,null)
+  let total=valid(remembered)?remembered:null,device=storage.get(localKey,0),live=false,failed=false
+  if(!valid(device))device=0
+  function display(){
+    const el=$('#visits')
+    const fallback=local||failed&&total===null
+    const count=fallback?device:total
+    const caption=fallback?'localCount':!live&&total!==null?'savedCount':'visits'
+    const formatted=count===null?'…':count.toLocaleString(['en-US','zh-CN','fr-FR','ko-KR'][lang])
+    el.innerHTML=icon('Users')+'<span>'+esc(t(caption))+'</span><b>'+esc(formatted)+'</b>'
+    el.title=t('visitsHint')
+  }
+  // A click made while definitely offline can be safely sent once later.
+  // Never retry a request with an ambiguous response (it may have succeeded).
+  const queueKey='offline-'+VISIT_KEY
+  let unsaved=0,draining=false
+  const queued=()=>{
+    const n=storage.get(queueKey,0)
+    return valid(n)?n:0
+  }
+  function defer(){
+    if(!storage.set(queueKey,queued()+1))unsaved++
+    live=false;failed=true
+    display()
+  }
+  async function drain(){
+    if(local||draining||navigator.onLine===false||!unsaved&&!queued())return
+    draining=true
+    const flush=async()=>{
+      while(navigator.onLine!==false){
+        if(unsaved)unsaved--
+        else{
+          const n=queued()
+          if(!n||!storage.set(queueKey,n-1))break
+        }
+        if(!await request('hit'))break
+      }
+    }
+    try{
+      if(navigator.locks)await navigator.locks.request(queueKey,flush)
+      else await flush()
+    }catch{}finally{draining=false}
+  }
+  async function request(op){
+    const hit=op==='hit'
+    try{
+      const options={cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:hit}
+      if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')options.signal=AbortSignal.timeout(hit?12000:6000)
+      const response=await fetch(endpoint+op+'/'+VISIT_KEY,options)
+      let value
+      if(response.status===404&&!hit){
+        const body=await response.json()
+        if(!/not found|does not exist/i.test(body.error||body.detail||body.message||''))throw Error('Counter unavailable')
+        value=0
+      }else{
+        if(!response.ok)throw Error('Counter unavailable')
+        const body=await response.json()
+        if(!/^\d+$/.test(String(body.value)))throw Error('Invalid counter value')
+        value=Number(body.value)
+      }
+      if(!valid(value))throw Error('Invalid counter value')
+      // A late read cannot overwrite a newer increment response.
+      if(total===null||value>=total){
+        total=value;live=true;failed=false
+        storage.set(cacheKey,total)
+        if(!hit)void drain()
+      }
+    }catch{
+      // Never replay an ambiguous hit. The server may have recorded it.
+      failed=true;live=false
+      display()
+      return false
+    }
+    display()
+    return true
+  }
+  function read(){
+    display()
+    if(!local)void request('get')
+  }
+  function increment(){
+    const stored=storage.get(localKey,0)
+    device=Math.max(device,valid(stored)?stored:0)+1
+    storage.set(localKey,device)
+    display()
+    if(local)return
+    if(navigator.onLine===false)defer()
+    else void request('hit')
+  }
+  window.addEventListener('storage',e=>{
+    if(e.key==='scis-map-v1/'+cacheKey&&e.newValue!==null){
+      const n=Number(e.newValue)
+      if(valid(n)&&(total===null||n>total)){total=n;live=true;display()}
+    }
+  })
+  window.addEventListener('online',drain)
+  return {read,increment,display}
+})()
+const Welcome=(()=>{
+  const home=$('#welcome'),enter=$('#start-map')
+  let showing=true
+  function copy(){
+    document.documentElement.lang=['en','zh-CN','fr','ko'][lang]
+    $('#home-language').innerHTML=icon('Globe')+'<span>'+translations[lang]+'</span>'+icon('ChevronDown')+
+      '<select id="start-language" aria-label="'+esc(t('language'))+'">'+translations.map((word,i)=>option(i,word,lang)).join('')+'</select>'
+    $('#campus-name').innerHTML=icon('MapPin')+esc(t('campus'))
+    $('#welcome-title').innerHTML=esc(t('homeFirst'))+' <span>'+esc(t('homeLast'))+'</span>'
+    $('#intro-text').textContent=t('homeSubtitle')
+    enter.innerHTML=icon('Navigation')+esc(t('exploreMap'))+icon('ArrowRight')
+    $('#project-label').textContent=t('madeBy')
+    $('#welcome-help').innerHTML=icon('CircleHelp')+esc(t('mapGuide'))
+    VisitCount.display()
+  }
+  function contours(){
+    // Fine contour lines frame the campus without covering the words.
+    let curves=''
+    for(let i=0;i<20;i++){
+      const dx=i*15,dy=i*10
+      curves+='<path d="M '+(630+dx)+' -85 C '+(860+dx)+' '+(20+dy)+' '+(780+dx)+' '+(202+dy)+' '+(1070+dx)+' '+(232+dy)+' S '+(1340+dx)+' '+(400+dy)+' 1570 '+(380+dy)+'"/>'
+      curves+='<path d="M -20 '+(615+dy)+' C '+(152+dx)+' '+(627+dy)+' '+(245+dx)+' '+(872+dy)+' '+(496+dx)+' '+(782+dy)+' S '+(754+dx)+' '+(712+dy)+' '+(861+dx)+' 970"/>'
+    }
+    $('.cover-lines').innerHTML='<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">'+curves+'</svg>'
+  }
+  function show(){
+    if(showing)return
+    showing=true;home.hidden=false;document.body.classList.add('on-home')
+    home.scrollTop=0;copy();VisitCount.read()
+    enter.focus({preventScroll:true})
+  }
+  function open(){
+    if(!showing)return
+    showing=false;home.hidden=true;document.body.classList.remove('on-home')
+    VisitCount.increment()
+    render(true)
+    $('#header .brand').focus({preventScroll:true})
+  }
+  function init(){
+    contours();copy()
+    $('#home-language').addEventListener('change',e=>{
+      lang=Number(e.target.value);storage.set('language',lang)
+      copy();$('#start-language').focus({preventScroll:true})
+    })
+    enter.addEventListener('click',open)
+    CampusView.cover($('#campus-cover'))
+    document.fonts.ready.then(()=>CampusView.cover($('#campus-cover')))
+    VisitCount.read()
+    window.addEventListener('online',()=>{if(showing)VisitCount.read()})
+    window.addEventListener('pageshow',e=>{if(e.persisted&&showing)VisitCount.read()})
+  }
+  return {init,show}
+})()
+
 boot(window.SCIS_MAP)
+Welcome.init()
 
 </script>
 <template id="credits">SCIS map data from https://github.com/danielpikachu/SCIS-3D-Dynamic-Navigation
