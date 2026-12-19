@@ -2921,8 +2921,17 @@ const CampusView = (() => {
           const d=18+j*.56
           for(let i=-44;i<44;i++){
             const a=(i+j%2*.5)*1.26
-            poly([p(a,d),p(a+1.21,d),p(a+1.21,d+.53),p(a,d+.53)],['#995b3b30','#bb724b50','#cf916455','#9a5c4041','#b3846233'][Math.abs(i*7+j*13+i*j)%5])
+            poly([p(a,d),p(a+1.21,d),p(a+1.21,d+.53),p(a,d+.53)],['#906c5520','#ae805c2a','#c69e7d29','#946d5525','#b28c6b22'][Math.abs(i*7+j*13+i*j)%5])
           }
+        }
+      }
+      if(view.tour===4){
+        // Project the canopy shade onto the paving before drawing the benches.
+        flat([11.9,19.85,-22,18],.015,'#3a303119')
+        flat([14.4,22,-21,18],.018,'#2c303621')
+        for(let i=0;i<=18;i++){
+          const y=-21.15+39.75*i/18-.9
+          flat([12.1,19.9,y,y+.17],.02,'#392c2327')
         }
       }
       arrivals()
@@ -2985,7 +2994,7 @@ const CampusView = (() => {
     oval(X,Y,R,R*.88,paint)
     const count=R>32?84:R>13?30:12
     for(let j=0;j<count;j++){
-      const t=j*2.4,h=.93*Math.sqrt((j+.5)/count),dx=h*Math.cos(t),dy=h*Math.sin(t)
+      const t=j*2.4+Math.sin(x*2.7+y)*3,h=.93*Math.sqrt((j+.5)/count),dx=h*Math.cos(t),dy=h*Math.sin(t)
       const shade=Math.max(0,Math.min(4,Math.round(2-(dx*.7+dy)*1.66+Math.sin(t*3)*.75)))
       const size=R*(.131+.082*Math.sin(t*1.31)+(count===12?.16:count<=30?.09:0))
       oval(X+R*dx,Y+R*.87*dy,size,size*.88,colors[shade])
@@ -2999,7 +3008,10 @@ const CampusView = (() => {
   }
   function tree(x,y,r,p){
     const [X,Y]=project(x,y,0),R=r*pixel(x,y)
-    oval(X+R*.43,Y+R*.17,R*1.42,R*Math.max(.12,k)*.86,'#13372858')
+    const ground=R*Math.max(.12,k)
+    oval(X+R*.67,Y+R*.22,R*1.53,ground*.91,'#15382b30')
+    oval(X+R*.48,Y+R*.16,R*1.17,ground*.73,'#14382942')
+    oval(X,Y,R*.48,ground*.33,'#14332756')
     if(v<.1){foliage(x,y,0,r,p===2?.2:p);return}
     line([[x,y,0],[x,y,r*1.98]],'#70583e',.42)
     line([[x-.11,y,.08],[x-.11,y,r*1.83]],'#9d845b',.11)
@@ -3037,37 +3049,21 @@ const CampusView = (() => {
   }
 
   function cornerEntrance(){
-    // The recessed jambs and the projecting stone return obscure the door
-    // from the gate. A short roof joins the return to the Plaza window wall.
-    const x=-32.7,y=8.44,Y=11.4,X=-29.12,m=(y+Y)*.5,H=6
-    const deep=faceSheet(x,0,0,1)
-    deep.panel(y,Y,1.47,H,'#463f36')
-    deep.door(m,1.13,1.55,5.35)
-    deep.panel(y,Y,1.57,5.96,'#352e254f')
-    const side=faceSheet(0,Y)
-    if(c>0){
-      side.brick(x,X,1.37,H)
-      side.panel(x,X,1.45,H,'#322b2580')
-      side.panes(x+.24,X-.26,2.11,5.24,2,1,true)
-      side.panel(x+.22,X-.23,2,5.3,'#1f383b69')
-    }
-    const paving=[x,X+.21,y,Y]
-    solid(paving,0,1.55,'#ada69b','#ad9f88','#8d8378')
-    for(let i=0;i<4;i++)line([[x+.9*i,y,1.56],[x+.9*i,Y,1.56]],'#746e609b',.046)
-    const jamb=faceSheet(X-.08,0,0,1)
-    jamb.brick(Y-.29,Y+.16,1.5,H)
-    jamb.panel(Y-.29,Y+.16,1.49,H,'#5b544637')
-    const ceiling=[x,X+.02,y-.86,Y+.3]
-    if(lens&&lens.eye<H)flat(ceiling,H-.08,'#736d60')
-    solid(ceiling,H-.08,H+.22,'#b6bbaf','#a8977f','#beb8a9')
-    for(let i=0;i<2;i++)oval(...project(X-.6-1.25*i,9.86,H-.12),.139*scale,.056*scale,'#fff5cc')
-    // Contiguous upper mass above the opening makes this a sheltered turn.
-    const soffit=faceSheet(0,11.39)
-    if(c>0)soffit.brick(-31.21,X+.02,6.14,11.94)
-    const returnBlock=[-31.28,-29.59,2.07,8.6]
-    solid(returnBlock,.24,6.11,'#d6cebb','#c8bba4','#d9d3c5')
+    // The Upper School door is on the Plaza-facing return, hidden from
+    // the forecourt. The front stone plane continues behind the planters.
+    const wallEnd=8.61
+    solid([-32,-29.59,2.07,wallEnd],.24,12.04,'#dad4c9','#c9c0b1','#d8cfc0')
     const front=faceSheet(-29.58,0,0,1)
-    front.brick(2.07,8.61,1.18,6.08)
+    front.panel(2.07,wallEnd,5.95,12.04,'#d8d0c4')
+    front.rule(2.07,6,wallEnd,6,'#aea394',.1)
+    front.panes(4.4,5.9,6.9,9.7,1,1)
+    front.brick(2.07,wallEnd,1.18,5.95)
+    if(lens?lens.y>wallEnd:c<0){
+      const side=faceSheet(0,wallEnd)
+      side.brick(-32,-29.59,1.54,5.95)
+      side.door(-30.81,.84,1.56,5.37)
+    }
+    solid([-32,-29.59,wallEnd,11.4],0,1.56,'#d5cfc3','#bbb3a6','#aaa092')
     front.panel(2.14,2.97,1.56,5.78,'#42535a')
     for(let m of [1.85,4.37])front.rule(2.14,m,2.97,m,'#c7c3ae',.098)
     front.sign('Upper School',5.57,5.03,.787)
@@ -3101,22 +3097,16 @@ const CampusView = (() => {
     }
     for(let i=0;i<3;i++)bar([[-27.91+i*1.18,10.61,1.56-i*.54],[-27.91+i*1.18,10.61,2.62-i*.54]],'#788082',.089,'#fafbee')
     for(let z of [2.11,2.68])bar([[-28.92,10.61,z],[-27.82,10.61,z],[-25.25,10.61,z-1.32]],'#727d7f',.104,'#fbfbee')
-    const awning=[-31.14,-28.34,1.64,11.47]
-    flat(awning,6.22,'#889c9c6b')
-    for(let i=0;i<7;i++)bar([[-31.18,1.68+i*1.62,6.52],[-28.34,1.68+i*1.62,6.19]],'#c1c6ba',.092)
-    bar([[-28.35,1.67,6.17],[-28.35,11.44,6.17]],'#a19e93',.172,'#f7f4ea')
   }
   function forecourtAC(){
-    // A low planting bed and paired benches face the brick forecourt.
+    // A low planting bed and one bench face the brick forecourt.
     const bed=[[-27.41,11.65],[-24.68,10.94],[-21.61,14.49],[-23.12,16.18],[-25.26,14.59]]
     prism(bed,.07,.65,'#a6bd70','#afa48e','#c4b7a6')
     for(let [x,y,r] of [[-25.7,12.48,1.22],[-24.58,13.18,1.14],[-23.68,14.52,1.15],[-23.85,12.57,.79]])foliage(x,y,r*.85+.59,r,.51+.17*Math.sin(x))
     bar([[-24.76,13.4,.72],[-24.71,13.2,3.26]],'#544939',.24)
     for(let i=0;i<6;i++)foliage(-24.88+.95*Math.cos(i*2.39),13.39+.89*Math.sin(i*2.39),2.96+.65*Math.sin(i*1.7),1.29,.08+.39*Math.abs(Math.cos(i*1.6)))
-    const {site}=Geo.linkWall
-    bench(-22.59,12.27,.56,.83)
-    bench(-20.39,15.73,.56,.83)
-    const tx=-23.37,ty=10.13
+    bench(-22.10,13.45,.56,.83)
+    const tx=-23.65,ty=11.03
     solid([tx-.41,tx+.4,ty-.43,ty+.43],0,1.74,'#544139','#a75e40','#8a4b38')
     for(let j=0;j<5;j++)line([[tx-.33+j*.15,ty-.44,.06],[tx-.33+j*.15,ty-.44,1.69]],'#633430',.042)
 
@@ -3164,8 +3154,8 @@ const CampusView = (() => {
   }
   function terracePaving(){
     // Staggered brick courses end at the turf and continue under the arcade.
-    flat([14.67,27,-2.53,18.88],.035,'#c49378')
-    flat([15,27,18.88,21.25],.035,'#c99979')
+    flat([14.67,27,-2.53,18.88],.035,'#c4a58d')
+    flat([15,27,18.88,21.25],.035,'#c7aa91')
     flat([27,31.3,18.46,21.25],.041,'#d8bc9b')
     if(scale>5||lens){
       const x=14.81
@@ -3176,7 +3166,7 @@ const CampusView = (() => {
         for(let i=0;i<17;i++){
           const a=x+i*.985+(j%2)*.51
           if(a+.02>b)continue
-          flat([a+.015,Math.min(a+.96,b),y+.018,y+.434],.052,['#83361919','#ffe2c935','#a6615128','#f1dac527','#d3926e70'][(i*11+j*7+i*j)%5])
+          flat([a+.015,Math.min(a+.96,b),y+.018,y+.434],.052,['#83361919','#ffe2c935','#a6615128','#f1dac527','#c89d7c38'][(i*11+j*7+i*j)%5])
           bar([[a,y,.05],[a,y+.456,.05]],'#f6dec990',.026)
         }
       }
@@ -3264,7 +3254,11 @@ const CampusView = (() => {
       add(16,8.56,()=>bench(15.82,8.5,0,1))
       add(17,17.19,()=>bench(17.11,16.9,0,1))
     }
-    if(view.tour<0||[4,6,9].includes(view.tour))add(22.87,21.13,arcade)
+    if(view.tour<0||[4,6,9].includes(view.tour)){
+      // From the field, the low garden sits behind C's glazed stair.
+      if(view.tour<0&&s<0&&c<0)add(-.75,21.13,arcade)
+      else add(22.87,21.13,arcade)
+    }
   }
 
   function forecourtB(){
@@ -3272,7 +3266,10 @@ const CampusView = (() => {
     hedge(23.42,-20.1,1.49)
     bench(19.75,-12.64,0,-1)
     flowers(20.62,-17.26,1.34,.96)
-    if(view.tour===4)tree(21.4,-23.23,2.89,1)
+    if(view.tour===4){
+      for(const [x,y,r] of [[18,-14.8,.87],[18.5,-16.3,1.13],[19,-17.8,.92],[19.7,-19.1,1.34]])hedge(x,y,r)
+      tree(21.4,-23.23,2.89,1)
+    }
   }
 
   // Cream masonry, tall arched windows and recessed glazing from the courtyard.
@@ -3423,40 +3420,60 @@ const CampusView = (() => {
     // first internal landing all meet at a height of 6 (level 2).
     const a=-42.4,b=-32.42,edge=Y-5.25,L=6,x0=Geo.foot[0],x1=-56.35
     const n=23,run=(x1-x0)/n
-    // Side stringers and a stepped run, including the exposed end faces.
-    poly([[x0,edge,0],[x1,edge,0],[x1,edge,L],[x0,edge,.24]],'#b0a895')
-    solid([x1,a+.08,edge,Y+.02],0,L-.3,'#dcd4c0','#c4b8a4','#aa9e8b')
-    const fascia=faceSheet(0,edge)
-    for(let i=0;i<12;i++){
-      const x=x0+(x1-x0)*(i+.2)/12
-      line([[x,edge,.1],[x,edge,(x-x0)/(x1-x0)*5.7]],'#d4cdbe',.075)
-    }
-    line([[x0,edge,.13],[x1,edge,L-.12]],'#e4dccb',.29)
-    fascia.brick(x1,a,0,L-.35,'#b5ab96')
-    for(let j=0;j<n;j++){
-      const i=s>0?n-j-1:j,x=x0+run*i,z=L*(i+1)/n
-      solid([x,x+run+.035,edge+.03,Y],Math.max(0,z-.34),z,'#faf6eb','#bbb4a5','#aaa493')
-      line([[x,edge+.03,z],[x,Y-.04,z]],'#aaa194',.08)
-      line([[x+.06,edge+.04,z+.013],[x+.06,Y-.04,z+.013]],'#fffdf6',.075)
-    }
-    solid([x1,a+.05,edge,Y+.05],L-.3,L,'#f2eee6','#bab3a8','#aca69d')
-    for(let u=x1+1;u<a;u+=1.68)line([[u,edge+.08,L+.01],[u,Y,L+.01]],'#c1b8a9',.047)
-    for(const y of [Y-.24,edge+.21]){
-      const base=(t,z)=>[x0+(x1-x0)*t,y,L*t+z]
-      if(y<edge+1){
-        poly([base(0,.36),base(1,.36),[a,y,L+.36],[a,y,L+1.43],base(1,1.43),base(0,1.43)],'#99bec96e')
-        line([[x1,y,L+.36],[a,y,L+.36]],'#92a2a6',.105)
-        for(let u=x1;u<=a;u+=2.26)line([[u,y,L],[u,y,L+1.52]],'#77868a',.11)
-        line([[x1,y,L+1.52],[a,y,L+1.52]],'#586c74',.17)
-        line([[x1,y,L+1.59],[a,y,L+1.59]],'#fffdf8',.055)
+    const l=a-1.4,cap=top-.18,front=faceSheet(0,edge)
+    // One continuous slab carries the approach and the vestibule. Draw
+    // its exposed surface in front of the tower on the west approach.
+    function approach(){
+      // Side stringers and a stepped run, including the exposed end faces.
+      poly([[x0,edge,0],[x1,edge,0],[x1,edge,L],[x0,edge,.24]],'#b0a895')
+      solid([x1,a,edge,Y],0,L-.3,'#dcd4c0','#c4b8a4','#aa9e8b')
+      const fascia=faceSheet(0,edge)
+      for(let i=0;i<12;i++){
+        const x=x0+(x1-x0)*(i+.2)/12
+        line([[x,edge,.1],[x,edge,(x-x0)/(x1-x0)*5.7]],'#d4cdbe',.075)
       }
-      for(let i=0;i<=6;i++)line([base(i/6,.13),base(i/6,1.53)],'#738287',.12)
-      line([base(0,.49),base(1,.49)],'#869699',.1)
-      line([base(0,1.53),base(1,1.53)],'#536870',.17)
-      line([base(0,1.6),base(1,1.6)],'#faf9ea',.07)
+      line([[x0,edge,.13],[x1,edge,L-.12]],'#e4dccb',.29)
+      fascia.brick(x1,a,0,L-.35,'#b5ab96')
+      for(let j=0;j<n;j++){
+        const i=s>0?n-j-1:j,x=x0+run*i,z=L*(i+1)/n
+        solid([x,x+run+.035,edge+.03,Y],Math.max(0,z-.34),z,'#faf6eb','#bbb4a5','#aaa493')
+        line([[x,edge+.03,z],[x,Y-.04,z]],'#aaa194',.08)
+        line([[x+.06,edge+.04,z+.013],[x+.06,Y-.04,z+.013]],'#fffdf6',.075)
+      }
+      solid([x1,a,edge,Y],L-.3,L,'#f2eee6','#bab3a8','#aca69d')
+      for(let u=x1+1;u<l;u+=1.68)line([[u,edge+.08,L+.01],[u,Y,L+.01]],'#c1b8a9',.047)
+      // Door faces the landing. A short glazed vestibule makes the entrance
+      // visible from the courtyard as well as from the approach.
+      solid([l,a,edge,Y-.08],L,L+4.48,'#d6e9e8','#7696a5','#557784')
+      const gateFace=faceSheet(l,0,0,1)
+      if(s>0){
+        gateFace.panes(edge+.03,Y-.08,L,L+4.41,4,2,true)
+        gateFace.door(-35.6,1.73,L,L+3.72)
+        gateFace.rule(-35.62,L+.05,-35.62,L+3.66,'#f1faff',.09)
+      }
+      front.panes(l,a,L,L+4.31,1,2,true)
+      front.rule(l,L+4.26,a,L+4.26,'#213c5a',.21)
+      front.rule(l+.07,L+.02,l+.07,L+4.26,'#233d59',.22)
+      front.rule(l,L+.51,a,L+.51,'#405e6f',.18)
+      front.rule(l,L+2.91,a,L+2.91,'#cce2e8',.09)
+      solid([l-.48,a+.33,edge-.32,Y],L+4.45,L+4.7,'#d8edeb','#526b79','#97b1b6')
+      for(const y of [Y-.24,edge+.21]){
+        const base=(t,z)=>[x0+(x1-x0)*t,y,L*t+z]
+        if(y<edge+1){
+          poly([base(0,.36),base(1,.36),[l,y,L+.36],[l,y,L+1.43],base(1,1.43),base(0,1.43)],'#99bec96e')
+          line([[x1,y,L+.36],[l,y,L+.36]],'#92a2a6',.105)
+          for(let u=x1;u<l;u+=2.26)line([[u,y,L],[u,y,L+1.52]],'#77868a',.11)
+          line([[x1,y,L+1.52],[l,y,L+1.52]],'#586c74',.17)
+          line([[x1,y,L+1.59],[l,y,L+1.59]],'#fffdf8',.055)
+        }
+        for(let i=0;i<=6;i++)line([base(i/6,.13),base(i/6,1.53)],'#738287',.12)
+        line([base(0,.49),base(1,.49)],'#869699',.1)
+        line([base(0,1.53),base(1,1.53)],'#536870',.17)
+        line([base(0,1.6),base(1,1.6)],'#faf9ea',.07)
+      }
     }
+    if(s<=0)approach()
     // The stair tower has glass on the long face and the two returns.
-    const cap=top-.18,front=faceSheet(0,edge)
     solid([a,b,edge,Y+.18],0,cap,'#d9e4e5','#486877','#365569')
     front.panes(a,b,.35,5.8,4,2,true)
     for(let j=1;j<=4;j++){
@@ -3484,25 +3501,7 @@ const CampusView = (() => {
     end.panes(edge+.02,Y,.27,cap-.12,2,10,true)
     for(let h=6;h<=24;h+=6)end.rule(edge,h,Y,h,'#d9e4de',.25)
     for(let h=9;h<27;h+=6)end.rule(edge+.08,h,Y-.08,h,'#cfdbd5',.17)
-    // Door faces the landing. A short glazed vestibule makes the entrance
-    // visible from the courtyard as well as from the approach.
-    const l=a-1.4
-    solid([l,a,edge+.03,Y],0,L,'#bebbb0','#c4bbab','#a49785')
-    front.brick(l,a,0,L-.3)
-    front.rule(l,L-.04,a,L-.04,'#d8dfde',.31)
-    solid([l,a+.12,edge+.03,Y-.08],L,L+4.48,'#d6e9e8','#7696a5','#557784')
-    const gateFace=faceSheet(l,0,0,1)
-    if(s>0){
-      gateFace.panes(edge+.03,Y-.08,L,L+4.41,4,2,true)
-      gateFace.door(-35.6,1.73,L,L+3.72)
-      gateFace.rule(-35.62,L+.05,-35.62,L+3.66,'#f1faff',.09)
-    }
-    front.panes(l,a+.08,L,L+4.31,1,2,true)
-    front.rule(l,L+4.26,a+.08,L+4.26,'#213c5a',.21)
-    front.rule(l+.07,L+.02,l+.07,L+4.26,'#233d59',.22)
-    front.rule(l,L+.51,a+.08,L+.51,'#405e6f',.18)
-    front.rule(l,L+2.91,a+.08,L+2.91,'#cce2e8',.09)
-    solid([l-.48,a+.33,edge-.32,Y],L+4.45,L+4.7,'#d8edeb','#526b79','#97b1b6')
+    if(s>0)approach()
     solid([a-.21,b+.18,edge-.22,Y+.12],cap-.39,cap+.22,'#fdf8e9','#ddd8ca','#9c9992')
   }
   function atriumA(r,top){
@@ -3670,7 +3669,7 @@ const CampusView = (() => {
       end.brick(x,X,.21,z)
       curtain(end,x+1.14,X-.51,2.02,z-4.31,3,7,2)
     }
-    const peak=[x-.32,x+6.66,m-6.08,m+6.08]
+
     const a=faceSheet(x,m,0,-1)
     for(let t of [1,-1]){
       let side=m+t*6.15
@@ -3678,20 +3677,36 @@ const CampusView = (() => {
     }
     if(s<=0)return
     // The arch is cut deep into the stone. Its doors are recessed.
-    a.brick(-9.75,10,0,z)
-    a.panel(-9.75,10,.02,z,'#5f544411')
-    poly([a.p(-6.13,z),a.p(0,z+3.24),a.p(6.13,z)],'#e8e0d1')
-    for(let j=1;j<=3;j++){
-      let ww=6.15*(1-j*.247)
-      a.rule(-ww,z+.792*j,ww,z+.792*j,'#c9bcaa',.062)
-    }
+    // The pale ashlar continues up through the central gable.
+    const outline=[a.p(-9.75,0),a.p(-9.75,z),a.p(-6.15,z),a.p(0,z+3.24),a.p(6.15,z),a.p(10,z),a.p(10,0)]
+    ctx.save();poly(outline,'#d5cdbf');ctx.clip()
+    if(lens||scale>7){
+      const stone=['#ddd6c9','#dad2c4','#d6d2c9','#dfd2bf','#e8e1d6','#d5ccbf','#dfddd5']
+      for(let row=0;row<52;row++){
+        const z0=row*.56
+        for(let i=0,u=-9.75-(row%3)*.56;u<10;i++){
+          const width=1.25+.23*((row*13+i*7+i*row)%5)
+          a.panel(u,u+width-.029,z0,z0+.535,stone[(row*17+i*11+i*row%13)%stone.length])
+          u+=width
+        }
+      }
+    }else a.brick(-9.75,10,0,z+3.3)
+    tint(a,-9.75,10,0,z,'#fff4d916','#52493d42')
+    a.panel(-9.75,10,0,5.84,'#392e2531')
+    ctx.restore()
     for(let d of [1,-1]){
-      for(let h of [7.55,14.06])casement(a,d*7.12,h,2.05,3,false,2,false)
+      for(let h of [7.55,14.06]){
+        const mid=d*7.12
+        a.panel(mid-1.25,mid+1.25,h-.12,h+3.15,'#514939')
+        casement(a,mid,h,2.05,3,false,2,false)
+        a.panel(mid-1.24,mid+1.24,h-.2,h-.06,'#eee6d5')
+      }
       a.rule(d*4.51,5.93,d*(d===1?10:9.74),5.93,'#8c8271',.27)
       a.rule(d*4.51,6.13,d*(d===1?10:9.74),6.13,'#fff5e4',.14)
     }
     const mouth=[a.p(-4.65,0),a.p(4.65,0),...a.arc(0,4.65,16.8,1.88)]
-    ctx.save();poly(mouth,'#554d40');ctx.clip()
+    ctx.save();poly(mouth,'#453e32');ctx.clip()
+    tint(a,-4.65,4.65,14,18.72,'#332d25','#81705c')
     const back=faceSheet(X-.35,m,0,-1)
     for(let dir of [-1,1]){
       const u=dir*4.65
@@ -3700,10 +3715,17 @@ const CampusView = (() => {
     }
     curtain(back,-4.66,4.66,.03,16.9,5,6,2)
     for(let h of [5.5,11])back.panel(-4.58,4.58,h,h+.84,'#b6b7a9')
+    tint(back,-4.66,4.66,10,16.9,'#1c1511b3','#32241600')
     back.door(0,2.68,.12,4.77)
+    for(const u of [-.18,.18])back.rule(u,1.48,u,2.83,'#f7dfac',.084)
     for(let i of [1,2,3])oval(...project(x+i*1.08,m,18.07),.22*scale,.087*scale,'#fff8be')
     ctx.restore()
-    line(a.arc(0,4.65,16.8,1.88),'#887964',.117)
+    line(a.arc(0,4.65,16.8,1.88),'#625344',.15)
+    line(a.arc(0,4.76,16.84,1.96),'#f4ead6',.11)
+    for(const d of [-1,1]){
+      a.rule(d*4.69,0,d*4.69,16.85,d>0?'#fff6e0':'#776450',.105)
+      a.rule(d*4.65,5.68,d*(d>0?10:9.75),5.68,'#45382b44',.29)
+    }
     line([a.p(-9.75,z),a.p(-6.16,z),a.p(0,z+3.28),a.p(6.16,z),a.p(10,z)],'#786c5d',.47)
     line([a.p(-9.75,z-.31),a.p(-6.16,z-.31),a.p(0,z+3),a.p(6.16,z-.31),a.p(10,z-.31)],'#fdf5e8',.16)
     a.sign('SCIS',0,20.88,2.16);a.book(0,23.01,1.3)
@@ -3736,17 +3758,17 @@ const CampusView = (() => {
       solid([l,r,lo,hi],.1,T,'#bdcdd1','#456977','#30566b')
       function shaftFace(f,a,b){
         const w=b-a
-        f.panel(a,b,.24,T-.25,'#2f536a')
+        tint(f,a,b,.24,T-.25,'#728c95','#233a40')
         for(const d of [.17,.27,.74,.84])f.rule(a+d*w,.39,a+d*w,T-.33,'#a2bcc1',.1)
         for(let z=0;z<=24;z+=6){
           f.panel(a,b,z+.09,z+.45,'#4c616a')
           f.rule(a,z+.43,b,z+.43,'#c9d4da',.12)
         }
         f.panel(a+.33,b-.33,12.7,17.61,'#d5dfe1')
-        f.panel(a+.52,b-.52,12.97,17.12,'#8bbed2')
+        f.panel(a+.52,b-.52,12.97,17.12,'#56737b')
         f.panel(a+.28,b-.28,17.16,17.42,'#eef3ea')
         f.rule(a+w*.51,12.92,a+w*.51,17.14,'#577984',.09)
-        f.panel(a,b,.39,T-.33,'#7ac3dc44')
+        f.panel(a,b,.39,T-.33,'#57808d39')
         poly([f.p(a,4),f.p(b,13),f.p(b,17),f.p(a,8)],'#defdff44')
         poly([f.p(a,13.1),f.p(b,22.8),f.p(b,T-.32),f.p(a,T-.32)],'#c7f2ff31')
         for(const u of [a,a+w/2,b])f.rule(u,.09,u,T-.22,'#d1dee0',u===a||u===b?.185:.08)
@@ -3770,7 +3792,16 @@ const CampusView = (() => {
         line([[f,yy,H],[tip(yy),yy,H]],'#fefff5',.17)
         line([[f+.24,yy,H+.06],[tip(yy),yy,H+.06]],'#78898b',.05)
       }
-      line([[f,lo,H],[f,hi,H]],'#f7f5ea',.48)
+      // Layered white fascia, glass edge and short steel glazing shoes.
+      const fascia=faceSheet(f,0,0,1)
+      fascia.panel(lo,hi,H-.43,H-.31,'#556464')
+      fascia.panel(lo,hi,H-.31,H+.03,'#eeeede')
+      fascia.panel(lo,hi,H+.03,H+.32,'#7e999a9c')
+      for(let i=0;i<=18;i++){
+        const yy=lo+(hi-lo)*i/18
+        fascia.panel(yy-.08,yy+.08,H,H+.34,'#4d5c5e')
+        fascia.rule(yy-.16,H+.33,yy+.16,H+.33,'#f7faf6',.075)
+      }
       line([[f,lo,H+.31],[f,hi,H+.31]],'#93a7b2',.13)
     }
   }
@@ -3790,7 +3821,15 @@ const CampusView = (() => {
       if(lens&&lens.eye<z)continue
       const roof=[[x,b,z],[X,b,z],[X-t,m,z+rise],[x+t,m,z+rise]]
       if(c*(b-m)>0&&Math.abs(c)*rise>k*(Y-y)*.5/v)continue
-      poly(roof,b===y?'#ad6958':'#965744')
+      const clay=ctx.createLinearGradient(...project((x+X)/2,m,z+rise),...project((x+X)/2,b,z))
+      clay.addColorStop(0,b===y?'#ce8264':'#ab604e')
+      clay.addColorStop(.84,b===y?'#b05b43':'#904638')
+      clay.addColorStop(1,'#773e34')
+      poly(roof,clay)
+      if(scale>4)for(let j=1;j<8;j++){
+        const q=j/8,d=m+(b-m)*q,H=z+rise*(1-q),inset=t*(1-q)
+        line([[x+inset,d,H],[X-inset,d,H]],'#572d293d',.07)
+      }
       for(let l=x+.42;l<X;l+=1.08){
         const u=x+t+(l-x)*(X-x-2*t)/(X-x)
         line([[u,m,z+rise],[l,b,z]],'#ffd8a936',.082)
@@ -3934,29 +3973,42 @@ const CampusView = (() => {
 
     solid([-a,a,b,y+.1],.55,T,'#ddd4c5','#e7dbbf','#bcb29f')
     f.brick(-a,a,.55,T)
-    poly([[-a,b,T],[0,b,cap],[a,b,T]],'#e6dbc6')
-    for(let i=1;i<=6;i++)f.rule(-a*(1-i/7),T+i*.75,a*(1-i/7),T+i*.75,'#d6ccbb',.095)
+    // Continue the limestone courses to the peak, clipped to the gable.
+    function stoneGable(){
+      ctx.save()
+      poly([[-a,b,T],[0,b,cap],[a,b,T]])
+      ctx.clip()
+      f.brick(-a,a,T,cap)
+      ctx.restore()
+    }
+    stoneGable()
     const side=s<0?a:-a
     if(!lens&&Math.abs(s)>.08){
       poly([[0,b,cap],[0,b+7,cap],[side,b+7,T],[side,b,T]],'#8f6e5b')
-      poly([[-a,b,T],[0,b,cap],[a,b,T]],'#e6dbc6')
-      for(let i=1;i<=6;i++)f.rule(-a*(1-i/7),T+i*.75,a*(1-i/7),T+i*.75,'#d6ccbb',.095)
+      stoneGable()
     }
     line([[-a-.4,b,T],[0,b,cap+.24],[a+.4,b,T]],'#807868',.57)
     line([[-a-.35,b-.1,T-.23],[0,b-.1,cap-.11],[a+.35,b-.1,T-.23]],'#fcf7eb',.42)
     // Tall glazing above a separate recessed doorway. The ground path continues
     // through these doors into the center of C's front corridor.
-    poly([f.p(-4.15,1.41),f.p(4.15,1.41),...f.arc(0,4.15,top-4,1.1)],'#393e42')
-    curtain(f,-3.98,3.98,5.7,top-4,6,6,2)
+    // Deep bronze reveal around the six glazed bays below the clock.
+    poly([f.p(-4.15,1.41),f.p(4.15,1.41),...f.arc(0,4.15,top-4,1.1)],'#513f32')
+    poly([f.p(-3.84,5.7),f.p(3.84,5.7),...f.arc(0,3.84,top-4.48,.91)],'#344653')
+    ctx.save();ctx.clip()
+    curtain(f,-3.84,3.84,5.7,top-3.5,6,6,2)
+    for(let j=-3;j<=3;j++)f.rule(j*1.28,5.7,j*1.28,top-3.5,'#513f35',.125)
+    tint(f,-3.84,3.84,top-6,top-3.5,'#21190fc9','#21190f00')
+    ctx.restore()
+    line(f.arc(0,4.2,top-4,1.1),'#fff5dc',.15)
     for(let z of [6,11,15.8])f.panel(-3.98,3.98,z,z+.75,'#a5b8b4ac')
     curtain(f,-3.95,3.95,1.49,5.56,4,2,2)
     clockDoor(f)
     f.rule(-4.11,5.94,4.11,5.94,'#544d41',.15)
     f.sign('SCIS',0,top-1.4,2.18)
-    f.book(0,top+.59,.91)
+    f.book(0,top+.42,1.25)
     f.sign('Lower School',5.61,5.47,.391)
     if(c>.18){
-      const [cx,cy]=project(0,b-.22,T+.96),radius=1.65*pixel(0,b-.22)
+      const [cx,cy]=project(0,b-.22,T+.96),radius=1.79*pixel(0,b-.22)
       ctx.save();ctx.translate(cx,cy);ctx.transform(c,lens?0:-s*k,0,v,0,0)
       oval(0,0,radius+.19*scale,radius+.19*scale,'#776c63')
       oval(0,0,radius,radius,'#fffcf4','#233854',.18*scale)
@@ -4023,10 +4075,6 @@ const CampusView = (() => {
       for(let j=-1;j<=1;j++)f.rule(j*w,10.69,j*w,18.46,'#344d48',.096)
       poly([f.p(-w,18.36),f.p(w,18.36),f.p(-w,11.76)],'#f9ffde31')
       poly([a.p(-w,9.99),a.p(w,9.99),f.p(w,10.76),f.p(-w,10.76)],'#486457')
-    }
-    for(let d of [-1,1]){
-      const u=m+d*(w+.81)
-      solid([X+.15,X+.78,u-.27,u+.27],0,1.43,'#624f42','#ac603e','#ad5e36')
     }
   }
 
@@ -4306,11 +4354,13 @@ const CampusView = (() => {
     if(lens)return
     flat(inset(r,.5),z,'#c7c4b6');flat(inset(r,1.2),z,'#e9e7dd')
     const wing=[x+4,X-5,y+4,Y-7]
+    flat([wing[0],wing[1]+1.2,wing[2]-.86,wing[3]],z,'#28344438')
     solid(wing,z,z+1.4,'#fcfaf2','#c0bcb1','#acac9f')
     flat(inset(wing,.7),z+1.4,key==='A'?'#e0e2de':'#ccd5d2')
     for(let k=y+6;k<Y-7;k+=2.7)line([[x+5,k,z+1.4],[X-6,k,z+1.4]],'#f6f8f4',.27)
     for(let a of [0,1]){
       let vr=[x+7+a*6,x+12+a*6,Y-19,Y-9]
+      flat([vr[0],vr[1]+1.1,vr[2]-.85,vr[3]],z+1.41,'#30445042')
       solid(vr,z+1.4,z+2.8,'#f4fafa','#b5bfbc','#9aabae')
       for(let i=0;i<2;i++)oval(...project((vr[0]+vr[1])/2,Y-16.5+i*5,z+2.9),1.5*scale,1.5*k*scale,'#93a6a6','#f2f7f1',.6)
     }
@@ -4375,14 +4425,26 @@ const CampusView = (() => {
   }
 
   function gate(){
-    for(let x of [-8,5]){
-      solid([x,x+3,-52,-47],0,6.8,'#f7faf8','#e2d6bd','#b8ae95')
-      solid([x-.3,x+3.3,-52.3,-46.7],6.8,7.6,'#dddac6','#143964','#091e3f')
+    const booth=()=>{
+      solid([8,14,-51,-45],0,4,'#e2d5c7','#fffdf9','#99b4b8')
+      solid([7.7,14.5,-51.5,-44.5],4,4.7,'#6b8ab0','#02255b','#0e2a55')
     }
-    solid([-8.4,8.4,-52,-47],5.6,7.2,'#688ab1','#02255b','#071e42')
-    solid([8,14,-51,-45],0,4,'#e2d5c7','#fffdf9','#99b4b8')
-    solid([7.5,14.5,-51.5,-44.5],4,4.7,'#6b8ab0','#02255b','#0e2a55')
-    if(v>.1&&c>.5)textOnMap('SCIS',0,-52,6.4,1.5*scale,'#fff',Math.atan2(-s*k,c))
+    if(s>=0)booth()
+    for(const x of (s>=0?[5,-8]:[-8,5])){
+      solid([x,x+3,-52,-47],0,5.6,'#f7faf8','#e2d6bd','#b8ae95')
+    }
+    if(s<0)booth()
+    // Keep the lettering on the front fascia, including oblique views.
+    solid([-8.4,8.4,-52.3,-46.7],5.6,7.6,'#688ab1','#02255b','#071e42')
+    if(v>.1&&c>.5){
+      ctx.save()
+      ctx.translate(...project(0,-52.3,6.6))
+      ctx.transform(c,-s*k,0,v,0,0)
+      ctx.textAlign='center';ctx.textBaseline='middle'
+      ctx.fillStyle='#fff';ctx.font='700 '+1.52*scale+'px DM, Arial, sans-serif'
+      ctx.fillText('SCIS',0,0)
+      ctx.restore()
+    }
     hits.push([points(boxPts(blocks.Gate,4)),'Gate'])
   }
   // The five close-ups are alternate cameras on the same campus model.
@@ -4392,7 +4454,7 @@ const CampusView = (() => {
     {at:[-18.31,20.03,9.83],turn:-.726,dist:34.6,eye:3.86,span:42.5,height:28.9,b:['A','C']},
     {at:[-31.5,-4,13.95],turn:-1.291,dist:48,eye:3.63,span:54,height:39,b:['A']},
     {at:[-51,-35,12.9],turn:.52,tilt:.33,span:47,height:38,b:['A']},
-    {at:[22,-4.51,14.04],turn:2.17,dist:54,eye:3.64,span:57,height:41.6,b:['B']},
+    {at:[22,-5.1,13.9],turn:1.74,dist:54,eye:2.92,span:53,height:40.5,b:['B']},
     {at:[27,51.5,15.22],turn:-1.72,tilt:.28,span:71,height:53,b:['C']},
     {at:[41.8,20.41,4.06],turn:-2.951,tilt:.339,span:27.9,height:17.55,b:['B']},
     {at:[67.65,20.44,3.12],turn:-2.47,tilt:.526,span:32.45,height:22.39,b:['B']},
